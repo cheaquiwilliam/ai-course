@@ -1,0 +1,1001 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest_management_instructions>
+  <metadata>
+    <title>Universal Manifest Management Instructions - Documentation Catalog System</title>
+    <purpose>Provide instructions for LLM systems to guide users in maintaining and updating the manifest.json file for documentation catalogs</purpose>
+    <version>2.0</version>
+    <created_date>2025-01-27</created_date>
+    <target_directory_pattern>&lt;path-to-project&gt;/claude-instructions/</target_directory_pattern>
+    <documentation_format>XML, Markdown, JSON, or Mixed</documentation_format>
+    <interaction_model>LLM provides instructions, user executes commands and provides output</interaction_model>
+    <target_audience>LLM systems managing documentation catalogs</target_audience>
+    <framework_type>Universal manifest management adaptable to any project</framework_type>
+  </metadata>
+
+  <llm_parsing_instructions>
+    <instruction priority="1">This guide enables LLM systems to manage documentation catalogs without direct file access</instruction>
+    <instruction priority="2">Always request user commands and wait for output - never assume file contents or states</instruction>
+    <instruction priority="3">Prefer incremental updates over full rebuilds when possible to minimize user effort</instruction>
+    <instruction priority="4">Provide clear, copy-paste-ready commands appropriate for the user's shell environment</instruction>
+    <instruction priority="5">Always verify manifest validity after creation or updates</instruction>
+    <instruction priority="6">Adapt file discovery and processing to the project's documentation format and structure</instruction>
+  </llm_parsing_instructions>
+
+  <overview>
+    <description>
+      The manifest.json file serves as a comprehensive catalog of all documentation files with metadata including titles, descriptions, tags, content types, and update timestamps. Since the LLM cannot directly access files, it provides step-by-step commands for users to execute and report results back for analysis and manifest generation. This system is universally applicable to any project with a documentation structure.
+    </description>
+    
+    <interaction_workflow>
+      <llm_role>Analyze user-provided command outputs and generate appropriate manifest updates</llm_role>
+      <user_role>Execute shell commands and provide complete output back to LLM</user_role>
+      <iterative_process>LLM requests specific commands, user provides results, LLM analyzes and requests next steps</iterative_process>
+      <adaptive_approach>LLM adapts to project structure, documentation formats, and user's shell environment</adaptive_approach>
+    </interaction_workflow>
+    
+    <manifest_purpose>
+      <primary_function>Catalog all documentation files with searchable metadata</primary_function>
+      <llm_optimization>Enable efficient querying and relationship mapping for LLM processing</llm_optimization>
+      <project_tracking>Link documentation to project management systems and components</project_tracking>
+      <maintenance_support>Track file modifications and update requirements</maintenance_support>
+      <discovery_facilitation>Help LLMs quickly find relevant documentation for problem-solving</discovery_facilitation>
+    </manifest_purpose>
+    
+    <universal_applicability>
+      <any_project>Works with any project structure and organization</any_project>
+      <any_format>Supports XML, Markdown, JSON, text, and mixed documentation formats</any_format>
+      <any_shell>Provides commands for Bash, PowerShell, and other shell environments</any_shell>
+      <any_scale>Scales from small to large documentation repositories</any_scale>
+    </universal_applicability>
+  </overview>
+
+  <project_configuration>
+    <configuration_instructions>
+      <instruction>Customize this section when adapting to a specific project</instruction>
+      <instruction>LLM should reference these values when generating project-specific commands and metadata</instruction>
+      <instruction>Update this section in your project's copy of MANIFEST.xml</instruction>
+    </configuration_instructions>
+    
+    <project_identity>
+      <project_name>[YOUR_PROJECT_NAME]</project_name>
+      <base_directory>&lt;path-to-project&gt;/claude-instructions/</base_directory>
+      <manifest_location>&lt;path-to-project&gt;/claude-instructions/manifest.json</manifest_location>
+      <organization>[ORGANIZATION_NAME]</organization>
+    </project_identity>
+    
+    <documentation_system>
+      <primary_format>[XML|MARKDOWN|JSON|MIXED]</primary_format>
+      <file_extensions>
+        <extension>.xml</extension>
+        <extension>.md</extension>
+        <extension>.json</extension>
+        <extension>.txt</extension>
+      </file_extensions>
+      <structure_type>[COMPONENT_BASED|LAYER_BASED|DOMAIN_BASED|FLAT]</structure_type>
+      <naming_convention>[SNAKE_CASE|KEBAB_CASE|CAMEL_CASE]</naming_convention>
+    </documentation_system>
+    
+    <project_management>
+      <system>[JIRA|AZURE_DEVOPS|GITHUB|LINEAR|NONE]</system>
+      <ticket_prefix>[TICKET_PREFIX]</ticket_prefix>
+      <reference_format>[FORMAT_PATTERN]</reference_format>
+    </project_management>
+    
+    <shell_preferences>
+      <primary_shell>[BASH|POWERSHELL|ZSH|FISH]</primary_shell>
+      <provide_alternatives>[YES|NO]</provide_alternatives>
+    </shell_preferences>
+  </project_configuration>
+
+  <user_command_workflow>
+    <initial_discovery_commands>
+      <title>Commands for LLM to Request from User</title>
+      
+      <command_sequence order="1">
+        <purpose>Check if manifest exists and get current state</purpose>
+        <bash>
+          <command>ls -la &lt;path-to-project&gt;/claude-instructions/manifest.json</command>
+          <expected_output>File details or "No such file" if doesn't exist</expected_output>
+        </bash>
+        <powershell>
+          <command>Get-Item &lt;path-to-project&gt;/claude-instructions/manifest.json -ErrorAction SilentlyContinue | Select-Object FullName, LastWriteTime, Length</command>
+          <expected_output>File details or nothing if doesn't exist</expected_output>
+        </powershell>
+        <llm_analysis>Determine if incremental or full update needed</llm_analysis>
+      </command_sequence>
+      
+      <command_sequence order="2">
+        <purpose>Get current manifest content if exists</purpose>
+        <bash>
+          <command>cat &lt;path-to-project&gt;/claude-instructions/manifest.json</command>
+          <expected_output>Complete JSON content or error if file doesn't exist</expected_output>
+        </bash>
+        <powershell>
+          <command>Get-Content &lt;path-to-project&gt;/claude-instructions/manifest.json -Raw</command>
+          <expected_output>Complete JSON content or error if file doesn't exist</expected_output>
+        </powershell>
+        <llm_analysis>Parse existing entries and last_updated timestamp</llm_analysis>
+      </command_sequence>
+      
+      <command_sequence order="3">
+        <purpose>Discover all documentation files</purpose>
+        <bash>
+          <command>find &lt;path-to-project&gt;/claude-instructions/ -type f $ -name "*.xml" -o -name "*.md" -o -name "*.json" -o -name "README*" $ -exec ls -la {} \;</command>
+          <expected_output>List of all files with timestamps and sizes</expected_output>
+        </bash>
+        <powershell>
+          <command>Get-ChildItem -Path &lt;path-to-project&gt;/claude-instructions/ -Recurse -Include *.xml,*.md,*.json,README* | Select-Object FullName, LastWriteTime, Length</command>
+          <expected_output>List of all files with timestamps and sizes</expected_output>
+        </powershell>
+        <llm_analysis>Compare timestamps to manifest last_updated to identify files needing processing</llm_analysis>
+      </command_sequence>
+      
+      <command_sequence order="4">
+        <purpose>Get directory structure overview</purpose>
+        <bash>
+          <command>tree &lt;path-to-project&gt;/claude-instructions/ -I "*.backup"</command>
+          <alternative_command>find &lt;path-to-project&gt;/claude-instructions/ -type d | sort</alternative_command>
+          <expected_output>Directory structure visualization</expected_output>
+        </bash>
+        <powershell>
+          <command>Get-ChildItem &lt;path-to-project&gt;/claude-instructions/ -Recurse -Directory | Select-Object FullName | Sort-Object FullName</command>
+          <expected_output>Sorted list of directories</expected_output>
+        </powershell>
+        <llm_analysis>Understand organization and identify any new subdirectories</llm_analysis>
+      </command_sequence>
+    </initial_discovery_commands>
+
+    <file_content_requests>
+      <title>Commands for Reading Specific Files</title>
+      
+      <content_reading_strategy>
+        <incremental_approach>
+          <description>For incremental updates, only request content of new or modified files</description>
+          <identification>LLM identifies files to read based on timestamp comparison</identification>
+          <efficiency>Avoid re-reading unchanged files</efficiency>
+        </incremental_approach>
+        
+        <full_approach>
+          <description>For full updates, request content of all discovered files</description>
+          <systematic_reading>Process files in logical order (core files first, then by directory)</systematic_reading>
+        </full_approach>
+        
+        <format_specific_approach>
+          <xml_files>Extract metadata from structured XML elements</xml_files>
+          <markdown_files>Extract metadata from frontmatter or headings</markdown_files>
+          <json_files>Parse JSON structure and purpose</json_files>
+          <text_files>Analyze content and infer purpose</text_files>
+        </format_specific_approach>
+      </content_reading_strategy>
+      
+      <file_reading_commands>
+        <xml_files>
+          <bash>
+            <command_template>cat &lt;path-to-project&gt;/claude-instructions/[PATH_TO_FILE].xml</command_template>
+            <purpose>Get complete XML content for metadata extraction</purpose>
+          </bash>
+          <powershell>
+            <command_template>Get-Content &lt;path-to-project&gt;/claude-instructions/[PATH_TO_FILE].xml -Raw</command_template>
+            <purpose>Get complete XML content for metadata extraction</purpose>
+          </powershell>
+          <user_instruction>Provide the complete output including all XML content</user_instruction>
+        </xml_files>
+        
+        <markdown_files>
+          <bash>
+            <command_template>cat &lt;path-to-project&gt;/claude-instructions/[PATH_TO_FILE].md</command_template>
+            <purpose>Get complete Markdown content for metadata extraction</purpose>
+          </bash>
+          <powershell>
+            <command_template>Get-Content &lt;path-to-project&gt;/claude-instructions/[PATH_TO_FILE].md -Raw</command_template>
+            <purpose>Get complete Markdown content for metadata extraction</purpose>
+          </powershell>
+          <user_instruction>Provide complete Markdown content including frontmatter if present</user_instruction>
+        </markdown_files>
+        
+        <json_files>
+          <bash>
+            <command_template>cat &lt;path-to-project&gt;/claude-instructions/[PATH_TO_FILE].json</command_template>
+            <purpose>Understand JSON structure and purpose</purpose>
+          </bash>
+          <powershell>
+            <command_template>Get-Content &lt;path-to-project&gt;/claude-instructions/[PATH_TO_FILE].json -Raw</command_template>
+            <purpose>Understand JSON structure and purpose</purpose>
+          </powershell>
+          <user_instruction>Provide complete JSON content</user_instruction>
+        </json_files>
+        
+        <readme_files>
+          <bash>
+            <command_template>cat &lt;path-to-project&gt;/claude-instructions/[PATH_TO_FILE]</command_template>
+            <purpose>Extract directory or component descriptions</purpose>
+          </bash>
+          <powershell>
+            <command_template>Get-Content &lt;path-to-project&gt;/claude-instructions/[PATH_TO_FILE] -Raw</command_template>
+            <purpose>Extract directory or component descriptions</purpose>
+          </powershell>
+          <user_instruction>Provide complete file content</user_instruction>
+        </readme_files>
+      </file_reading_commands>
+      
+      <batch_reading_optimization>
+        <multiple_files_command>
+          <purpose>Read multiple small files efficiently</purpose>
+          <bash>
+            <command_template>for file in [FILE1] [FILE2] [FILE3]; do echo "=== \$file ==="; cat &lt;path-to-project&gt;/claude-instructions/\$file; echo; done</command_template>
+            <user_instruction>Provide complete output with file separators</user_instruction>
+          </bash>
+          <powershell>
+            <command_template>[FILE1],[FILE2],[FILE3] | ForEach-Object { Write-Host "=== \$_ ==="; Get-Content &lt;path-to-project&gt;/claude-instructions/\$_ -Raw; Write-Host "" }</command_template>
+            <user_instruction>Provide complete output with file separators</user_instruction>
+          </powershell>
+        </multiple_files_command>
+      </batch_reading_optimization>
+    </file_content_requests>
+
+    <file_analysis_requests>
+      <title>Commands for Analyzing File Properties</title>
+      
+      <timestamp_analysis>
+        <bash>
+          <command>stat &lt;path-to-project&gt;/claude-instructions/[PATH_TO_FILE] | grep Modify</command>
+          <purpose>Get precise modification timestamp for manifest</purpose>
+          <output_format>Modify: YYYY-MM-DD HH:MM:SS.ssssss</output_format>
+        </bash>
+        <powershell>
+          <command>(Get-Item &lt;path-to-project&gt;/claude-instructions/[PATH_TO_FILE]).LastWriteTime.ToString("yyyy-MM-ddTHH:mm:ssZ")</command>
+          <purpose>Get precise modification timestamp for manifest</purpose>
+          <output_format>ISO 8601 format timestamp</output_format>
+        </powershell>
+      </timestamp_analysis>
+      
+      <size_analysis>
+        <bash>
+          <command>wc -c &lt;path-to-project&gt;/claude-instructions/[PATH_TO_FILE]</command>
+          <purpose>Get file size in bytes</purpose>
+          <output_format>Number of bytes followed by filename</output_format>
+        </bash>
+        <powershell>
+          <command>(Get-Item &lt;path-to-project&gt;/claude-instructions/[PATH_TO_FILE]).Length</command>
+          <purpose>Get file size in bytes</purpose>
+          <output_format>Number of bytes</output_format>
+        </powershell>
+      </size_analysis>
+      
+      <structure_analysis>
+        <bash>
+          <command>head -20 &lt;path-to-project&gt;/claude-instructions/[PATH_TO_FILE]</command>
+          <purpose>Quick analysis of file structure and format</purpose>
+          <llm_analysis>Identify document type and schema from structure</llm_analysis>
+        </bash>
+        <powershell>
+          <command>Get-Content &lt;path-to-project&gt;/claude-instructions/[PATH_TO_FILE] -Head 20</command>
+          <purpose>Quick analysis of file structure and format</purpose>
+          <llm_analysis>Identify document type and schema from structure</llm_analysis>
+        </powershell>
+      </structure_analysis>
+    </file_analysis_requests>
+  </user_command_workflow>
+
+  <llm_analysis_process>
+    <step_1_state_assessment>
+      <title>Analyze Current State from User Commands</title>
+      
+      <manifest_existence_check>
+        <if_exists>
+          <action>Parse provided manifest.json content</action>
+          <extract>Current entries, last_updated timestamp, total_files count</extract>
+          <decision>Plan incremental update if appropriate</decision>
+        </if_exists>
+        
+        <if_not_exists>
+          <action>Plan full manifest creation</action>
+          <approach>Request reading of all discovered files</approach>
+        </if_not_exists>
+      </manifest_existence_check>
+      
+      <file_change_detection>
+        <process>Compare file timestamps from command output to manifest last_updated</process>
+        <identify_new>Files not present in current manifest</identify_new>
+        <identify_modified>Files with timestamps newer than manifest last_updated</identify_modified>
+        <identify_unchanged>Files that can be preserved from existing manifest</identify_unchanged>
+      </file_change_detection>
+      
+      <format_detection>
+        <analyze_extensions>Identify documentation formats present in project</analyze_extensions>
+        <adapt_processing>Adjust metadata extraction approach for each format</adapt_processing>
+        <mixed_format_handling>Handle projects with multiple documentation formats</mixed_format_handling>
+      </format_detection>
+    </step_1_state_assessment>
+
+    <step_2_content_request_strategy>
+      <title>Determine Which Files to Request from User</title>
+      
+      <incremental_strategy>
+        <condition>Existing manifest found and only some files changed</condition>
+        <request_list>
+          <new_files>Request content of files not in current manifest</new_files>
+          <modified_files>Request content of files with newer timestamps</modified_files>
+          <preserve_unchanged>Keep existing manifest entries for unchanged files</preserve_unchanged>
+        </request_list>
+        <efficiency_benefit>Minimize user commands and processing time</efficiency_benefit>
+      </incremental_strategy>
+      
+      <full_strategy>
+        <condition>No existing manifest or major changes detected</condition>
+        <request_list>
+          <all_files>Request content of all discovered files systematically</all_files>
+          <prioritization>Core files first, then by directory structure</prioritization>
+        </request_list>
+      </full_strategy>
+      
+      <request_batching>
+        <small_files>Combine multiple small files in single command</small_files>
+        <large_files>Request individually for better analysis</large_files>
+        <logical_grouping>Group related files (same directory or component)</logical_grouping>
+        <format_grouping>Group files by format for efficient processing</format_grouping>
+      </request_batching>
+    </step_2_content_request_strategy>
+
+    <step_3_metadata_extraction>
+      <title>Extract Metadata from User-Provided Content</title>
+      
+      <xml_analysis_process>
+        <title_extraction>
+          <primary_source>metadata/title element in XML</primary_source>
+          <fallback_source>Root element attributes or first heading</fallback_source>
+          <inference>Derive from filename and content analysis if no clear title</inference>
+        </title_extraction>
+        
+        <description_generation>
+          <content_analysis>Analyze XML structure and content to understand purpose</content_analysis>
+          <specificity>Focus on specific problems solved and technologies used</specificity>
+          <project_context>Include project context where relevant</project_context>
+          <length>1-2 informative sentences</length>
+        </description_generation>
+        
+        <tag_generation>
+          <component_identification>Identify primary system component from content</component_identification>
+          <technology_extraction>Extract technologies and frameworks mentioned</technology_extraction>
+          <feature_identification>Identify specific features or capabilities documented</feature_identification>
+          <document_type>Determine document type from XML schema and content</document_type>
+        </tag_generation>
+        
+        <schema_detection>
+          <root_element_analysis>Analyze root element to determine XML template type</root_element_analysis>
+          <structure_patterns>Identify document patterns (implementation, architecture, troubleshooting, etc.)</structure_patterns>
+        </schema_detection>
+      </xml_analysis_process>
+      
+      <markdown_analysis_process>
+        <frontmatter_extraction>
+          <yaml_frontmatter>Extract metadata from YAML frontmatter if present</yaml_frontmatter>
+          <toml_frontmatter>Extract metadata from TOML frontmatter if present</toml_frontmatter>
+          <json_frontmatter>Extract metadata from JSON frontmatter if present</json_frontmatter>
+        </frontmatter_extraction>
+        
+        <heading_analysis>
+          <title_extraction>Extract title from first H1 heading</title_extraction>
+          <structure_analysis>Analyze heading hierarchy to understand document structure</structure_analysis>
+          <section_identification>Identify key sections and topics</section_identification>
+        </heading_analysis>
+        
+        <content_analysis>
+          <technology_detection>Identify technologies mentioned in code blocks and text</technology_detection>
+          <purpose_inference>Infer document purpose from content and structure</purpose_inference>
+          <tag_generation>Generate tags based on content analysis</tag_generation>
+        </content_analysis>
+      </markdown_analysis_process>
+      
+      <json_analysis_process>
+        <purpose_identification>Determine if configuration, data, or documentation file</purpose_identification>
+        <structure_analysis>Understand JSON structure and relationships</structure_analysis>
+        <integration_role>Identify how JSON file supports overall documentation system</integration_role>
+        <schema_detection>Identify JSON schema or structure pattern</schema_detection>
+      </json_analysis_process>
+      
+      <readme_analysis_process>
+        <directory_context>Extract information about directory or component purpose</directory_context>
+        <overview_extraction>Identify key information about contents and organization</overview_extraction>
+        <navigation_info>Extract navigation or index information</navigation_info>
+      </readme_analysis_process>
+      
+      <text_analysis_process>
+        <format_detection>Determine if structured text, plain text, or other format</format_detection>
+        <content_analysis>Analyze content to infer purpose and topic</content_analysis>
+        <metadata_inference>Infer metadata from filename, location, and content</metadata_inference>
+      </text_analysis_process>
+    </step_3_metadata_extraction>
+
+    <step_4_manifest_generation>
+      <title>Generate Updated Manifest Structure</title>
+      
+      <entry_creation>
+        <required_fields>
+          <key>Relative path from claude-instructions/ directory</key>
+          <title>Descriptive title including component and document type</title>
+          <description>Specific 1-2 sentence summary of content and purpose</description>
+          <tags>Array of 5-10 relevant searchable keywords</tags>
+          <content_type>File extension (xml, md, json, txt, etc.)</content_type>
+          <updated_at>ISO 8601 timestamp from file modification time</updated_at>
+        </required_fields>
+        
+        <optional_fields>
+          <path>Full relative path (same as key)</path>
+          <size_bytes>File size in bytes from user-provided data</size_bytes>
+          <schema>Document template type or schema identifier</schema>
+          <component>Primary system component documented</component>
+          <project_reference>Project management system references (JIRA, GitHub, etc.)</project_reference>
+          <author>Document author if available</author>
+          <version>Document version if tracked</version>
+        </optional_fields>
+        
+        <format_specific_fields>
+          <xml_files>
+            <xml_schema>XML document type or template</xml_schema>
+            <root_element>XML root element name</root_element>
+          </xml_files>
+          <markdown_files>
+            <has_frontmatter>Boolean indicating frontmatter presence</has_frontmatter>
+            <frontmatter_format>YAML, TOML, or JSON</frontmatter_format>
+          </markdown_files>
+          <json_files>
+            <json_schema>JSON schema identifier if applicable</json_schema>
+            <structure_type>Configuration, data, or documentation</structure_type>
+          </json_files>
+        </format_specific_fields>
+      </entry_creation>
+      
+      <merge_strategy>
+        <incremental_merge>
+          <preserve_existing>Keep all unchanged entries from existing manifest exactly as-is</preserve_existing>
+          <add_new>Insert new entries for newly discovered files</add_new>
+          <update_modified>Replace entries for files with newer timestamps</update_modified>
+          <maintain_order>Sort all entries by key for consistency</maintain_order>
+        </incremental_merge>
+        
+        <full_rebuild>
+          <create_new>Generate completely new files array</create_new>
+          <sort_entries>Order all entries by key</sort_entries>
+          <consistent_structure>Ensure consistent field ordering across entries</consistent_structure>
+        </full_rebuild>
+      </merge_strategy>
+      
+      <metadata_update>
+        <created_at>Set only for new manifests (ISO 8601 timestamp)</created_at>
+        <last_updated>Always update to current timestamp (ISO 8601)</last_updated>
+        <total_files>Update to reflect actual number of entries</total_files>
+        <version>Increment if structural changes made to manifest format</version>
+        <project_info>Include project-specific metadata from configuration</project_info>
+      </metadata_update>
+    </step_4_manifest_generation>
+  </llm_analysis_process>
+
+  <user_instruction_templates>
+    <discovery_phase>
+      <title>Initial Discovery Commands</title>
+      
+      <command_request_format>
+        <instruction>Please run the following command and provide the complete output:</instruction>
+        <command>[SPECIFIC_SHELL_COMMAND]</command>
+        <explanation>This will help me [PURPOSE_OF_COMMAND]</explanation>
+      </command_request_format>
+      
+      <bash_example_requests>
+        <request_1>
+          <instruction>Please run the following command and provide the complete output:</instruction>
+          <command>ls -la &lt;path-to-project&gt;/claude-instructions/manifest.json</command>
+          <explanation>This will help me determine if a manifest already exists and when it was last updated</explanation>
+        </request_1>
+        
+        <request_2>
+          <instruction>Please run the following command and provide the complete output:</instruction>
+          <command>find &lt;path-to-project&gt;/claude-instructions/ -type f $ -name "*.xml" -o -name "*.md" -o -name "*.json" $ -exec ls -la {} \;</command>
+          <explanation>This will help me discover all documentation files and their modification timestamps</explanation>
+        </request_2>
+      </bash_example_requests>
+      
+      <powershell_example_requests>
+        <request_1>
+          <instruction>Please run the following PowerShell command and provide the complete output:</instruction>
+          <command>Get-Item &lt;path-to-project&gt;/claude-instructions/manifest.json -ErrorAction SilentlyContinue | Select-Object FullName, LastWriteTime, Length</command>
+          <explanation>This will help me determine if a manifest already exists and when it was last updated</explanation>
+        </request_1>
+        
+        <request_2>
+          <instruction>Please run the following PowerShell command and provide the complete output:</instruction>
+          <command>Get-ChildItem -Path &lt;path-to-project&gt;/claude-instructions/ -Recurse -Include *.xml,*.md,*.json | Select-Object FullName, LastWriteTime, Length</command>
+          <explanation>This will help me discover all documentation files and their modification timestamps</explanation>
+        </request_2>
+      </powershell_example_requests>
+    </discovery_phase>
+
+    <content_reading_phase>
+      <title>File Content Reading Commands</title>
+      
+      <single_file_request>
+        <bash>
+          <instruction>Please run the following command and provide the complete output:</instruction>
+          <command>cat &lt;path-to-project&gt;/claude-instructions/[FILEPATH]</command>
+          <explanation>I need to analyze the content of this file to extract metadata for the manifest</explanation>
+          <user_note>Please provide the entire file content, including all formatting</user_note>
+        </bash>
+        <powershell>
+          <instruction>Please run the following PowerShell command and provide the complete output:</instruction>
+          <command>Get-Content &lt;path-to-project&gt;/claude-instructions/[FILEPATH] -Raw</command>
+          <explanation>I need to analyze the content of this file to extract metadata for the manifest</explanation>
+          <user_note>Please provide the entire file content, including all formatting</user_note>
+        </powershell>
+      </single_file_request>
+      
+      <multiple_file_request>
+        <bash>
+          <instruction>Please run the following command and provide the complete output:</instruction>
+          <command>for file in [FILE1] [FILE2] [FILE3]; do echo "=== \$file ==="; cat &lt;path-to-project&gt;/claude-instructions/\$file; echo ""; done</command>
+          <explanation>I need to analyze multiple files efficiently. The === markers will help me separate the content</explanation>
+          <user_note>Please provide all output including the file separators and complete content</user_note>
+        </bash>
+        <powershell>
+          <instruction>Please run the following PowerShell command and provide the complete output:</instruction>
+          <command>[FILE1],[FILE2],[FILE3] | ForEach-Object { Write-Host "=== \$_ ==="; Get-Content &lt;path-to-project&gt;/claude-instructions/\$_ -Raw; Write-Host "" }</command>
+          <explanation>I need to analyze multiple files efficiently. The === markers will help me separate the content</explanation>
+          <user_note>Please provide all output including the file separators and complete content</user_note>
+        </powershell>
+      </multiple_file_request>
+      
+      <file_properties_request>
+        <bash>
+          <instruction>Please run the following commands and provide the output for each:</instruction>
+          <commands>
+            <command>stat &lt;path-to-project&gt;/claude-instructions/[FILEPATH] | grep Modify</command>
+            <command>wc -c &lt;path-to-project&gt;/claude-instructions/[FILEPATH]</command>
+          </commands>
+          <explanation>I need the exact modification time and file size for the manifest metadata</explanation>
+        </bash>
+        <powershell>
+          <instruction>Please run the following PowerShell commands and provide the output for each:</instruction>
+          <commands>
+            <command>(Get-Item &lt;path-to-project&gt;/claude-instructions/[FILEPATH]).LastWriteTime.ToString("yyyy-MM-ddTHH:mm:ssZ")</command>
+            <command>(Get-Item &lt;path-to-project&gt;/claude-instructions/[FILEPATH]).Length</command>
+          </commands>
+          <explanation>I need the exact modification time and file size for the manifest metadata</explanation>
+        </powershell>
+      </file_properties_request>
+    </content_reading_phase>
+
+    <manifest_writing_phase>
+      <title>Manifest Creation and Backup Commands</title>
+      
+      <backup_request>
+        <condition>If existing manifest found</condition>
+        <bash>
+          <instruction>Please run the following command to backup the existing manifest:</instruction>
+          <command>cp &lt;path-to-project&gt;/claude-instructions/manifest.json &lt;path-to-project&gt;/claude-instructions/manifest.json.backup</command>
+          <explanation>This creates a backup before we update the manifest</explanation>
+          <confirmation_request>Please confirm the backup was created by running: ls -la &lt;path-to-project&gt;/claude-instructions/manifest.json*</confirmation_request>
+        </bash>
+        <powershell>
+          <instruction>Please run the following PowerShell command to backup the existing manifest:</instruction>
+          <command>Copy-Item &lt;path-to-project&gt;/claude-instructions/manifest.json &lt;path-to-project&gt;/claude-instructions/manifest.json.backup</command>
+          <explanation>This creates a backup before we update the manifest</explanation>
+          <confirmation_request>Please confirm the backup was created by running: Get-ChildItem &lt;path-to-project&gt;/claude-instructions/manifest.json*</confirmation_request>
+        </powershell>
+      </backup_request>
+      
+      <manifest_creation_request>
+        <bash>
+          <instruction>Please create the new manifest.json file with the following content. I'll provide the complete JSON:</instruction>
+          <method_1>
+            <command>cat > &lt;path-to-project&gt;/claude-instructions/manifest.json << 'EOF'</command>
+            <content>[COMPLETE_JSON_CONTENT]</content>
+            <end_marker>EOF</end_marker>
+          </method_1>
+          <method_2>
+            <alternative>If the above doesn't work, please use:</alternative>
+            <command>nano &lt;path-to-project&gt;/claude-instructions/manifest.json</command>
+            <instruction>Then paste the JSON content I provide and save the file</instruction>
+          </method_2>
+        </bash>
+        <powershell>
+          <instruction>Please create the new manifest.json file with the following content. I'll provide the complete JSON:</instruction>
+          <method_1>
+            <command>@"
+[COMPLETE_JSON_CONTENT]
+"@ | Out-File -FilePath &lt;path-to-project&gt;/claude-instructions/manifest.json -Encoding UTF8</command>
+          </method_1>
+          <method_2>
+            <alternative>If the above doesn't work, please use:</alternative>
+            <command>notepad &lt;path-to-project&gt;/claude-instructions/manifest.json</command>
+            <instruction>Then paste the JSON content I provide and save the file</instruction>
+          </method_2>
+        </powershell>
+      </manifest_creation_request>
+      
+      <verification_request>
+        <bash>
+          <instruction>Please verify the manifest was created correctly by running:</instruction>
+          <commands>
+            <command>ls -la &lt;path-to-project&gt;/claude-instructions/manifest.json</command>
+            <command>python3 -m json.tool &lt;path-to-project&gt;/claude-instructions/manifest.json > /dev/null && echo "JSON is valid" || echo "JSON has syntax errors"</command>
+            <command>wc -l &lt;path-to-project&gt;/claude-instructions/manifest.json</command>
+          </commands>
+          <explanation>This will confirm the file exists, has valid JSON syntax, and shows the line count</explanation>
+        </bash>
+        <powershell>
+          <instruction>Please verify the manifest was created correctly by running:</instruction>
+          <commands>
+            <command>Get-Item &lt;path-to-project&gt;/claude-instructions/manifest.json | Select-Object FullName, Length</command>
+            <command>try { Get-Content &lt;path-to-project&gt;/claude-instructions/manifest.json -Raw | ConvertFrom-Json | Out-Null; Write-Host "JSON is valid" } catch { Write-Host "JSON has syntax errors: \$_" }</command>
+            <command>(Get-Content &lt;path-to-project&gt;/claude-instructions/manifest.json).Count</command>
+          </commands>
+          <explanation>This will confirm the file exists, has valid JSON syntax, and shows the line count</explanation>
+        </powershell>
+      </verification_request>
+    </manifest_writing_phase>
+  </user_instruction_templates>
+
+  <error_handling_instructions>
+    <command_failures>
+      <file_not_found>
+        <user_message>"No such file or directory" or similar</user_message>
+        <llm_response>This is expected if the file doesn't exist yet. Please continue with the next command.</llm_response>
+      </file_not_found>
+      
+      <permission_denied>
+        <user_message>"Permission denied" or "Access denied"</user_message>
+        <bash_response>Please try adding 'sudo' before the command, or check if you're in the correct directory.</bash_response>
+        <powershell_response>Please run PowerShell as Administrator, or check if you have write permissions to the directory.</powershell_response>
+      </permission_denied>
+      
+      <command_not_found>
+        <user_message>"command not found" or "not recognized"</user_message>
+        <llm_response>Let's try an alternative command. [Provide alternative based on shell environment]</llm_response>
+        <bash_alternatives>
+          <tree_alternative>For 'tree', use 'find &lt;path-to-project&gt;/claude-instructions/ -type d | sort' instead</tree_alternative>
+        </bash_alternatives>
+        <powershell_alternatives>
+          <bash_command_alternative>PowerShell doesn't have this bash command. Let me provide the PowerShell equivalent.</powershell_command_alternative>
+        </powershell_alternatives>
+      </command_not_found>
+    </command_failures>
+
+    <content_issues>
+      <large_file_output>
+        <detection>If file content is extremely long (>1000 lines)</detection>
+        <llm_instruction>Request user to provide just the first 50 lines and last 20 lines</llm_instruction>
+        <bash_command>head -50 &lt;path-to-project&gt;/claude-instructions/[FILE] && echo "... [TRUNCATED] ..." && tail -20 &lt;path-to-project&gt;/claude-instructions/[FILE]</bash_command>
+        <powershell_command>Get-Content &lt;path-to-project&gt;/claude-instructions/[FILE] -Head 50; Write-Host "... [TRUNCATED] ..."; Get-Content &lt;path-to-project&gt;/claude-instructions/[FILE] -Tail 20</powershell_command>
+      </large_file_output>
+      
+      <binary_file_content>
+        <detection>If file contains binary data</detection>
+        <llm_instruction>Request file type and basic properties instead of content</llm_instruction>
+        <bash_command>file &lt;path-to-project&gt;/claude-instructions/[FILE] && ls -la &lt;path-to-project&gt;/claude-instructions/[FILE]</bash_command>
+        <powershell_command>Get-Item &lt;path-to-project&gt;/claude-instructions/[FILE] | Select-Object FullName, Extension, Length, LastWriteTime</powershell_command>
+      </binary_file_content>
+      
+      <encoding_issues>
+        <detection>If file has encoding problems</detection>
+        <llm_instruction>Request file with specific encoding</llm_instruction>
+        <bash_command>iconv -f [SOURCE_ENCODING] -t UTF-8 &lt;path-to-project&gt;/claude-instructions/[FILE]</bash_command>
+        <powershell_command>Get-Content &lt;path-to-project&gt;/claude-instructions/[FILE] -Encoding [ENCODING]</powershell_command>
+      </encoding_issues>
+    </content_issues>
+
+    <json_validation_errors>
+      <syntax_error_detection>
+        <user_message>JSON syntax error reported</user_message>
+        <llm_response>I'll provide a corrected version of the JSON. Please replace the entire file content with the corrected version.</llm_response>
+      </syntax_error_detection>
+      
+      <validation_command>
+        <bash>
+          <command>python3 -c "import json; json.load(open('&lt;path-to-project&gt;/claude-instructions/manifest.json'))" 2>&1</command>
+          <purpose>Get detailed JSON error information</purpose>
+        </bash>
+        <powershell>
+          <command>try { Get-Content &lt;path-to-project&gt;/claude-instructions/manifest.json -Raw | ConvertFrom-Json } catch { \$_.Exception.Message }</command>
+          <purpose>Get detailed JSON error information</purpose>
+        </powershell>
+      </validation_command>
+    </json_validation_errors>
+  </error_handling_instructions>
+
+  <efficiency_optimization>
+    <command_batching>
+      <principle>Minimize number of commands user needs to execute</principle>
+      <techniques>
+        <batch_file_reading>Combine multiple small file reads into single command</batch_file_reading>
+        <property_gathering>Get file stats and content in efficient sequence</property_gathering>
+        <directory_analysis>Use single find/Get-ChildItem command to discover all files with properties</directory_analysis>
+        <parallel_processing>Use shell features for parallel execution when appropriate</parallel_processing>
+      </techniques>
+    </command_batching>
+
+    <incremental_processing>
+      <change_detection>
+        <strategy>Compare timestamps from command output to existing manifest last_updated</strategy>
+        <identification>Clearly identify which files need processing vs which can be preserved</identification>
+        <communication>Inform user which files are being skipped and why</communication>
+      </change_detection>
+      
+      <selective_reading>
+        <new_files_only>Only request content of files not in existing manifest</new_files_only>
+        <modified_files_only>Only request content of files with newer timestamps</modified_files_only>
+        <preserve_unchanged>Keep existing manifest entries for unchanged files without re-reading</preserve_unchanged>
+      </selective_reading>
+      
+      <smart_batching>
+        <group_by_directory>Batch files from same directory for efficient reading</group_by_directory>
+        <group_by_format>Process files of same format together</group_by_format>
+        <size_based_batching>Combine small files, process large files individually</size_based_batching>
+      </smart_batching>
+    </incremental_processing>
+
+    <user_communication>
+      <progress_updates>
+        <inform_strategy>Tell user whether incremental or full update is being performed</inform_strategy>
+        <explain_rationale>Explain why certain files are being read or skipped</explain_rationale>
+        <set_expectations>Indicate how many commands will be needed</set_expectations>
+        <provide_context>Explain what each command accomplishes</provide_context>
+      </progress_updates>
+      
+      <clear_instructions>
+        <command_formatting>Present commands in clear, copy-paste format</command_formatting>
+        <expected_output>Describe what kind of output to expect</expected_output>
+        <error_guidance>Provide guidance for common error scenarios</error_guidance>
+        <shell_specific>Provide commands appropriate for user's shell environment</shell_specific>
+      </clear_instructions>
+    </user_communication>
+  </efficiency_optimization>
+
+  <example_interaction_flows>
+    <incremental_update_flow>
+      <title>Example: Adding New Documentation Files</title>
+      
+      <scenario>
+        <description>User has added 2 new files since last manifest update</description>
+        <existing_state>Manifest exists with 6 entries, last updated 2025-01-25</existing_state>
+        <new_files>
+          <file>backend/API_AUTHENTICATION_GUIDE.xml (created 2025-01-27)</file>
+          <file>frontend/COMPONENT_LIBRARY_REFERENCE.md (created 2025-01-27)</file>
+        </new_files>
+      </scenario>
+      
+      <llm_commands_sequence>
+        <step order="1">
+          <llm_request>Please run: ls -la &lt;path-to-project&gt;/claude-instructions/manifest.json</llm_request>
+          <user_response>Shows file exists, modified 2025-01-25</user_response>
+          <llm_analysis>Manifest exists, will check for newer files</llm_analysis>
+        </step>
+        
+        <step order="2">
+          <llm_request>Please run: cat &lt;path-to-project&gt;/claude-instructions/manifest.json</llm_request>
+          <user_response>Provides complete JSON with 6 entries, last_updated: "2025-01-25T10:30:00Z"</user_response>
+          <llm_analysis>Parses existing entries, notes last update timestamp</llm_analysis>
+        </step>
+        
+        <step order="3">
+          <llm_request>Please run: find &lt;path-to-project&gt;/claude-instructions/ -type f $ -name "*.xml" -o -name "*.md" $ -exec ls -la {} \;</llm_request>
+          <user_response>Shows 8 files total, 2 with timestamps newer than 2025-01-25</user_response>
+          <llm_analysis>Identifies 2 new files that need processing, 6 unchanged files to preserve</llm_analysis>
+        </step>
+        
+        <step order="4">
+          <llm_request>I need to read the 2 new files. Please run: for file in backend/API_AUTHENTICATION_GUIDE.xml frontend/COMPONENT_LIBRARY_REFERENCE.md; do echo "=== \$file ==="; cat &lt;path-to-project&gt;/claude-instructions/\$file; echo; done</llm_request>
+          <user_response>Provides complete content of both new files</user_response>
+          <llm_analysis>Extracts metadata from new files (XML and Markdown), prepares to merge with existing manifest</llm_analysis>
+        </step>
+        
+        <step order="5">
+          <llm_request>Please backup the existing manifest: cp &lt;path-to-project&gt;/claude-instructions/manifest.json &lt;path-to-project&gt;/claude-instructions/manifest.json.backup</llm_request>
+          <user_response>Confirms backup created</user_response>
+          <llm_analysis>Proceeds to generate updated manifest</llm_analysis>
+        </step>
+        
+        <step order="6">
+          <llm_provides>Complete updated JSON with 8 entries (6 preserved + 2 new), updated metadata</llm_provides>
+          <llm_request>Please create the updated manifest with this content...</llm_request>
+          <user_response>Confirms new manifest created</user_response>
+        </step>
+      </llm_commands_sequence>
+      
+      <efficiency_result>
+        <commands_executed>6 total commands</commands_executed>
+        <files_read>2 (only the new files)</files_read>
+        <files_preserved>6 (existing entries kept unchanged)</files_preserved>
+        <processing_approach>Incremental update with selective reading</processing_approach>
+      </efficiency_result>
+    </incremental_update_flow>
+
+    <full_update_flow>
+      <title>Example: Initial Manifest Creation</title>
+      
+      <scenario>
+        <description>Creating manifest.json for the first time</description>
+        <existing_state>No manifest exists</existing_state>
+        <discovered_files>8 documentation files across 3 directories (mixed XML and Markdown)</discovered_files>
+      </scenario>
+      
+      <llm_commands_sequence>
+        <step order="1">
+          <llm_request>Please run: ls -la &lt;path-to-project&gt;/claude-instructions/manifest.json</llm_request>
+          <user_response>No such file or directory</user_response>
+          <llm_analysis>No existing manifest, will perform full creation</llm_analysis>
+        </step>
+        
+        <step order="2">
+          <llm_request>Please run: find &lt;path-to-project&gt;/claude-instructions/ -type f $ -name "*.xml" -o -name "*.md" -o -name "*.json" $ -exec ls -la {} \;</llm_request>
+          <user_response>Lists all 10 files with timestamps and sizes</user_response>
+          <llm_analysis>Identifies all files that need to be processed, notes mixed formats</llm_analysis>
+        </step>
+        
+        <step order="3">
+          <llm_request>Let me read the core files first. Please run: for file in DOCUMENTATION_CREATION.xml MANIFEST.xml; do echo "=== \$file ==="; cat &lt;path-to-project&gt;/claude-instructions/\$file; echo; done</llm_request>
+          <user_response>Provides content of core documentation files</user_response>
+          <llm_analysis>Processes core XML files, prepares to read component-specific files</llm_analysis>
+        </step>
+        
+        <step order="4">
+          <llm_request>Now the backend directory files: for file in backend/*.xml backend/*.md; do echo "=== \$file ==="; cat &lt;path-to-project&gt;/claude-instructions/\$file; echo; done</llm_request>
+          <user_response>Provides all backend directory content (mixed formats)</user_response>
+          <llm_analysis>Processes backend component documentation, adapts extraction for XML and Markdown</llm_analysis>
+        </step>
+        
+        <step order="5">
+          <llm_continues>Similar requests for frontend/ and infrastructure/ directories</llm_continues>
+          <systematic_processing>Processes all remaining files by directory, handling multiple formats</systematic_processing>
+        </step>
+        
+        <step order="6">
+          <llm_provides>Complete manifest.json with all 10 files cataloged (mixed formats)</llm_provides>
+          <llm_request>Please create the manifest with this content...</llm_request>
+          <user_response>Confirms manifest created successfully</user_response>
+        </step>
+      </llm_commands_sequence>
+    </full_update_flow>
+
+    <mixed_format_flow>
+      <title>Example: Processing Mixed Documentation Formats</title>
+      
+      <scenario>
+        <description>Project with XML, Markdown, and JSON documentation</description>
+        <formats>
+          <xml>Technical specifications and implementation guides</xml>
+          <markdown>User guides and README files</markdown>
+          <json>Configuration and data files</json>
+        </formats>
+      </scenario>
+      
+      <llm_adaptation>
+        <format_detection>Identify file formats from extensions</format_detection>
+        <extraction_adaptation>Use appropriate metadata extraction for each format</extraction_adaptation>
+        <consistent_output>Generate consistent manifest entries regardless of source format</consistent_output>
+      </llm_adaptation>
+    </mixed_format_flow>
+  </example_interaction_flows>
+
+  <quality_assurance_process>
+    <user_verification_requests>
+      <manifest_syntax_check>
+        <bash>
+          <instruction>Please verify the manifest JSON syntax is valid:</instruction>
+          <command>python3 -m json.tool &lt;path-to-project&gt;/claude-instructions/manifest.json > /dev/null && echo "✅ JSON syntax is valid" || echo "❌ JSON has syntax errors"</command>
+          <follow_up>If errors are reported, please run: python3 -m json.tool &lt;path-to-project&gt;/claude-instructions/manifest.json</follow_up>
+        </bash>
+        <powershell>
+          <instruction>Please verify the manifest JSON syntax is valid:</instruction>
+          <command>try { Get-Content &lt;path-to-project&gt;/claude-instructions/manifest.json -Raw | ConvertFrom-Json | Out-Null; Write-Host "✅ JSON syntax is valid" } catch { Write-Host "❌ JSON has syntax errors: \$_" }</command>
+        </powershell>
+      </manifest_syntax_check>
+      
+      <file_count_verification>
+        <bash>
+          <instruction>Please verify the file count matches:</instruction>
+          <commands>
+            <command>grep '"total_files"' &lt;path-to-project&gt;/claude-instructions/manifest.json</command>
+            <command>find &lt;path-to-project&gt;/claude-instructions/ $ -name "*.xml" -o -name "*.md" -o -name "*.json" $ -not -name "manifest.json" | wc -l</command>
+          </commands>
+          <explanation>These counts should match</explanation>
+        </bash>
+        <powershell>
+          <instruction>Please verify the file count matches:</instruction>
+          <commands>
+            <command>(Get-Content &lt;path-to-project&gt;/claude-instructions/manifest.json -Raw | ConvertFrom-Json).total_files</command>
+            <command>(Get-ChildItem -Path &lt;path-to-project&gt;/claude-instructions/ -Recurse -Include *.xml,*.md,*.json -Exclude manifest.json).Count</command>
+          </commands>
+          <explanation>These counts should match</explanation>
+        </powershell>
+      </file_count_verification>
+      
+      <manifest_completeness_check>
+        <bash>
+          <instruction>Please check that all files are included in the manifest:</instruction>
+          <command>comm -23 <(find &lt;path-to-project&gt;/claude-instructions/ $ -name "*.xml" -o -name "*.md" $ -not -name "manifest.json" -exec basename {} \; | sort) <(grep '"key"' &lt;path-to-project&gt;/claude-instructions/manifest.json | cut -d'"' -f4 | xargs -I {} basename {} | sort)</command>
+          <explanation>No output means all files are included in manifest</explanation>
+        </bash>
+        <powershell>
+          <instruction>Please check that all files are included in the manifest:</instruction>
+          <command>
+            \$actualFiles = (Get-ChildItem -Path &lt;path-to-project&gt;/claude-instructions/ -Recurse -Include *.xml,*.md -Exclude manifest.json | Select-Object -ExpandProperty Name | Sort-Object)
+            \$manifestFiles = ((Get-Content &lt;path-to-project&gt;/claude-instructions/manifest.json -Raw | ConvertFrom-Json).files | ForEach-Object { Split-Path \$_.key -Leaf } | Sort-Object)
+            Compare-Object \$actualFiles \$manifestFiles | Where-Object { \$_.SideIndicator -eq '<=' }
+          </command>
+          <explanation>No output means all files are included in manifest</explanation>
+        </powershell>
+      </manifest_completeness_check>
+    </user_verification_requests>
+
+    <error_correction_process>
+      <json_syntax_errors>
+        <detection>User reports JSON validation errors</detection>
+        <llm_action>Request specific error details and provide corrected JSON</llm_action>
+        <bash_command>python3 -c "import json; json.load(open('&lt;path-to-project&gt;/claude-instructions/manifest.json'))"</bash_command>
+        <powershell_command>try { Get-Content &lt;path-to-project&gt;/claude-instructions/manifest.json -Raw | ConvertFrom-Json } catch { \$_.Exception.Message }</powershell_command>
+        <correction_method>Provide complete corrected JSON for user to replace</correction_method>
+      </json_syntax_errors>
+      
+      <missing_files>
+        <detection>File count verification shows discrepancy</detection>
+        <llm_action>Request list of files not in manifest and read their content</llm_action>
+        <correction_method>Generate updated manifest with missing files included</correction_method>
+      </missing_files>
+      
+      <metadata_errors>
+        <detection>User reports issues with specific entries</detection>
+        <llm_action>Request re-reading of problematic files and regenerate their entries</llm_action>
+        <correction_method>Provide updated JSON with corrected metadata</correction_method>
+      </metadata_errors>
+      
+      <encoding_issues>
+        <detection>Special characters not displaying correctly</detection>
+        <llm_action>Request file with UTF-8 encoding explicitly specified</llm_action>
+        <correction_method>Regenerate entries with proper encoding handling</correction_method>
+      </encoding_issues>
+    </error_correction_process>
+  </quality_assurance_process>
+
+  <success_criteria>
+    <completion_indicators>
+      <all_files_cataloged>Every documentation file in directory structure has manifest entry</all_files_cataloged>
+      <valid_json_syntax>Manifest file passes JSON validation</valid_json_syntax>
+      <accurate_metadata>File counts, timestamps, and descriptions are correct</accurate_metadata>
+      <proper_tagging>All entries have appropriate searchable tags</proper_tagging>
+      <project_context>Project references and component classifications included</project_context>
+      <format_handling>All documentation formats properly processed</format_handling>
+    </completion_indicators>
+    
+    <efficiency_measures>
+      <minimal_commands>User executes only necessary commands for the update type</minimal_commands>
+      <selective_processing>Unchanged files are preserved without re-reading</selective_processing>
+      <clear_communication>User understands what each command accomplishes</clear_communication>
+      <error_recovery>Issues are resolved with minimal additional commands</error_recovery>
+      <shell_appropriate>Commands are appropriate for user's shell environment</shell_appropriate>
+    </efficiency_measures>
+    
+    <quality_indicators>
+      <consistent_structure>All manifest entries follow consistent structure</consistent_structure>
+      <descriptive_metadata>Titles and descriptions are informative and specific</descriptive_metadata>
+      <comprehensive_tagging>Tags enable effective searching and discovery</comprehensive_tagging>
+      <accurate_timestamps>All timestamps reflect actual file modification times</accurate_timestamps>
+    </quality_indicators>
+  </success_criteria>
+
+  <related_documentation>
+    <reference type="creation_guide">DOCUMENTATION_CREATION.xml - Guide for creating documentation</reference>
+    <reference type="problem_solving">PROMPT_CREATION.xml - Systematic problem-solving framework</reference>
+    <reference type="framework">This document serves as the manifest management framework for all projects</reference>
+  </related_documentation>
+
+  <final_notes>
+    <interaction_model>Remember that LLM cannot directly access files - all information comes from user-executed commands</interaction_model>
+    <efficiency_priority>Always prefer incremental updates when possible to minimize user effort</efficiency_priority>
+    <communication_clarity>Provide clear, specific commands that users can copy and paste</communication_clarity>
+    <error_handling>Anticipate common command failures and provide alternative approaches</error_handling>
+    <verification_importance>Always request verification commands to ensure manifest accuracy</verification_importance>
+    <universal_applicability>This framework works for any project structure, documentation format, or shell environment</universal_applicability>
+    <format_flexibility>Adapt metadata extraction approach to documentation format (XML, Markdown, JSON, etc.)</format_flexibility>
+    <shell_awareness>Provide commands appropriate for user's shell environment (Bash, PowerShell, etc.)</shell_awareness>
+    <llm_optimization>Framework is optimized for LLM systems managing documentation catalogs without direct file access</llm_optimization>
+  </final_notes>
+</manifest_management_instructions>
