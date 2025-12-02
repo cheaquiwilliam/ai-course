@@ -1,0 +1,33 @@
+job_id,title,company,location,salary,url,status,applied_at,error_message
+51a1d444-477e-4385-bf62-dd1c431a1598,Easy Apply,See listing,See listing,,https://www.dice.com/job-detail/51a1d444-477e-4385-bf62-dd1c431a1598,failed,2025-12-02T06:39:13.075502,Could not confirm application submission
+fcab90b2-2f0a-4991-b254-e22366e9143d,Easy Apply,See listing,See listing,,https://www.dice.com/job-detail/fcab90b2-2f0a-4991-b254-e22366e9143d,failed,2025-12-02T06:39:40.558542,'NoneType' object has no attribute 'is_displayed'
+51a1d444-477e-4385-bf62-dd1c431a1598,Senior Data Engineer,See listing,See listing,$70.00 - $75 per hour,https://www.dice.com/job-detail/51a1d444-477e-4385-bf62-dd1c431a1598,failed,2025-12-02T06:48:50.855833,Apply button not found
+51a1d444-477e-4385-bf62-dd1c431a1598,Easy Apply,See listing,See listing,,https://www.dice.com/job-detail/51a1d444-477e-4385-bf62-dd1c431a1598,failed,2025-12-02T06:53:45.275661,Could not confirm application submission
+fcab90b2-2f0a-4991-b254-e22366e9143d,Easy Apply,See listing,See listing,,https://www.dice.com/job-detail/fcab90b2-2f0a-4991-b254-e22366e9143d,failed,2025-12-02T06:54:35.534686,Could not confirm application submission
+9368d185-0e0a-4a77-a94d-e3ac9239a18d,Easy Apply,See listing,See listing,,https://www.dice.com/job-detail/9368d185-0e0a-4a77-a94d-e3ac9239a18d,failed,2025-12-02T06:54:55.008074,"Message: invalid session id: session deleted as the browser has closed the connection
+from disconnected: not connected to DevTools
+  (Session info: chrome=142.0.7444.176); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#invalidsessionidexception
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	0x874103
+	0x874144
+	0x67e71d
+	0x66d910
+	0x68c714
+	0x6f3475
+	0x70e749
+	0x6ec706
+	0x6bda30
+	0x6bed54
+	0xae57b4
+	0xae098a
+	0x89c392
+	0x88c4c8
+	0x89324d
+	0x87c478
+	0x87c63c
+	0x8667ca
+	0x74ae5d49
+	0x770cd6cb
+	0x770cd651
+"

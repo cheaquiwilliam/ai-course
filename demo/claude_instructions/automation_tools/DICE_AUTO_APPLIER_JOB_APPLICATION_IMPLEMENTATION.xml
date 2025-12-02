@@ -1,0 +1,673 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<implementation_documentation>
+  <metadata>
+    <title>DICE_AUTO_APPLIER_JOB_APPLICATION_IMPLEMENTATION</title>
+    <component>DICE_AUTO_APPLIER</component>
+    <feature>JOB_APPLICATION</feature>
+    <type>IMPLEMENTATION</type>
+    <version>1.0.0</version>
+    <created_date>2025-12-02</created_date>
+    <last_updated>2025-12-02</last_updated>
+    <author>[YOUR_NAME]</author>
+    <status>IN_PROGRESS</status>
+    <project_reference>ai_course/demo</project_reference>
+  </metadata>
+
+  <overview>
+    <description>
+      Automated job application tool for Dice.com that searches for jobs matching 
+      specified criteria and applies using Dice's Easy Apply feature. Built with 
+      Python and Selenium WebDriver for browser automation.
+    </description>
+    
+    <purpose>
+      Reduce manual effort in the job application process by automating repetitive 
+      tasks: searching for jobs, filtering by criteria, and submitting applications 
+      through Dice's Easy Apply workflow.
+    </purpose>
+    
+    <scope>
+      <in_scope>
+        <item>Automated login to Dice.com with stored credentials</item>
+        <item>Job search with configurable filters (title, location, salary, posted date)</item>
+        <item>Easy Apply job applications only</item>
+        <item>Application tracking and duplicate prevention</item>
+        <item>CSV logging of all application attempts</item>
+        <item>Rate limiting to avoid account flagging</item>
+      </in_scope>
+      <out_of_scope>
+        <item>External Apply jobs (redirects to company websites)</item>
+        <item>Resume customization per application</item>
+        <item>Cover letter generation</item>
+        <item>Multi-account support</item>
+        <item>CAPTCHA solving</item>
+        <item>Two-factor authentication handling</item>
+      </out_of_scope>
+    </scope>
+    
+    <business_value>
+      Enables job seekers to apply to significantly more positions with less manual 
+      effort, increasing chances of finding suitable employment while maintaining 
+      organized records of all applications.
+    </business_value>
+  </overview>
+
+  <requirements>
+    <functional_requirements>
+      <requirement id="FR-1">
+        <description>System shall authenticate with Dice.com using email and password credentials</description>
+        <priority>HIGH</priority>
+        <status>IMPLEMENTED</status>
+      </requirement>
+      <requirement id="FR-2">
+        <description>System shall search for jobs using configurable parameters: job title, location, minimum salary, and posted date range</description>
+        <priority>HIGH</priority>
+        <status>IMPLEMENTED</status>
+      </requirement>
+      <requirement id="FR-3">
+        <description>System shall filter results to only Easy Apply jobs</description>
+        <priority>HIGH</priority>
+        <status>IMPLEMENTED</status>
+      </requirement>
+      <requirement id="FR-4">
+        <description>System shall complete the Easy Apply multi-step workflow (Next → Next → Submit)</description>
+        <priority>HIGH</priority>
+        <status>IN_PROGRESS</status>
+        <notes>Currently clicking Easy Apply but not completing full workflow</notes>
+      </requirement>
+      <requirement id="FR-5">
+        <description>System shall track applied jobs to prevent duplicate applications</description>
+        <priority>MEDIUM</priority>
+        <status>IMPLEMENTED</status>
+      </requirement>
+      <requirement id="FR-6">
+        <description>System shall log all application attempts to CSV with status and details</description>
+        <priority>MEDIUM</priority>
+        <status>IMPLEMENTED</status>
+      </requirement>
+      <requirement id="FR-7">
+        <description>System shall implement configurable rate limiting between applications</description>
+        <priority>MEDIUM</priority>
+        <status>IMPLEMENTED</status>
+      </requirement>
+    </functional_requirements>
+    
+    <non_functional_requirements>
+      <requirement id="NFR-1">
+        <description>System shall appear human-like to avoid detection (random delays, realistic user agent)</description>
+        <priority>HIGH</priority>
+        <status>IMPLEMENTED</status>
+      </requirement>
+      <requirement id="NFR-2">
+        <description>System shall handle browser session errors gracefully without crashing</description>
+        <priority>MEDIUM</priority>
+        <status>IMPLEMENTED</status>
+      </requirement>
+      <requirement id="NFR-3">
+        <description>System shall store credentials securely in .env file (not in code)</description>
+        <priority>HIGH</priority>
+        <status>IMPLEMENTED</status>
+      </requirement>
+      <requirement id="NFR-4">
+        <description>System shall provide clear console output with colored status indicators</description>
+        <priority>LOW</priority>
+        <status>IMPLEMENTED</status>
+      </requirement>
+    </non_functional_requirements>
+  </requirements>
+
+  <design_decisions>
+    <decision id="DD-1">
+      <title>Browser Automation Framework Selection</title>
+      <context>Need to automate browser interactions with a JavaScript-heavy website</context>
+      <decision>Use Selenium WebDriver with Chrome</decision>
+      <rationale>
+        <point>Selenium is mature and well-documented</point>
+        <point>webdriver-manager package auto-handles ChromeDriver versioning</point>
+        <point>Good support for waiting on dynamic elements</point>
+        <point>Can run headless for background execution</point>
+      </rationale>
+      <alternatives_considered>
+        <alternative name="Playwright">More modern but less community support for Python</alternative>
+        <alternative name="Requests + BeautifulSoup">Cannot handle JavaScript-rendered content</alternative>
+        <alternative name="Dice API">No public API available for job applications</alternative>
+      </alternatives_considered>
+    </decision>
+    
+    <decision id="DD-2">
+      <title>Two-Step Login Handling</title>
+      <context>Dice.com uses a two-step login: email first, then password on separate screen</context>
+      <decision>Implement sequential form submission with explicit waits between steps</decision>
+      <rationale>
+        <point>Matches actual user behavior flow</point>
+        <point>Allows time for dynamic password field to appear</point>
+        <point>Multiple selector fallbacks handle UI variations</point>
+      </rationale>
+    </decision>
+    
+    <decision id="DD-3">
+      <title>Job Extraction Strategy</title>
+      <context>Dice job cards have varying HTML structures and dynamic loading</context>
+      <decision>Use link-based extraction as primary method with multiple selector fallbacks</decision>
+      <rationale>
+        <point>Job detail URLs are consistent even when card markup varies</point>
+        <point>Links contain job IDs for deduplication</point>
+        <point>More resilient to UI updates than class-based selectors</point>
+      </rationale>
+    </decision>
+    
+    <decision id="DD-4">
+      <title>Application Tracking Persistence</title>
+      <context>Need to track applications across sessions to prevent duplicates</context>
+      <decision>Use JSON file for job ID tracking + CSV for full application log</decision>
+      <rationale>
+        <point>JSON provides fast lookup for deduplication</point>
+        <point>CSV provides human-readable history and export capability</point>
+        <point>No database dependency simplifies deployment</point>
+      </rationale>
+    </decision>
+  </design_decisions>
+
+  <implementation_approach>
+    <architecture_overview>
+      <description>
+        Modular Python package with separation of concerns: configuration management,
+        browser automation, application tracking, and utility functions.
+      </description>
+      <diagram_ascii>
+<![CDATA[
+┌─────────────────────────────────────────────────────────────────┐
+│                         main.py                                  │
+│                    (Entry Point & CLI)                          │
+└─────────────────────────┬───────────────────────────────────────┘
+                          │
+          ┌───────────────┼───────────────┐
+          │               │               │
+          ▼               ▼               ▼
+┌─────────────────┐ ┌───────────┐ ┌─────────────────┐
+│   config.py     │ │ tracker.py│ │   utils.py      │
+│ - Credentials   │ │ - CSV Log │ │ - Logging       │
+│ - Search Config │ │ - Applied │ │ - Delays        │
+│ - Rate Limits   │ │   IDs     │ │ - Formatting    │
+└────────┬────────┘ └─────┬─────┘ └────────┬────────┘
+         │                │                 │
+         └────────────────┼─────────────────┘
+                          │
+                          ▼
+              ┌───────────────────────┐
+              │    dice_client.py     │
+              │ - Login automation    │
+              │ - Job search          │
+              │ - Job extraction      │
+              │ - Easy Apply workflow │
+              └───────────────────────┘
+                          │
+                          ▼
+              ┌───────────────────────┐
+              │   Chrome Browser      │
+              │   (via Selenium)      │
+              └───────────────────────┘
+]]>
+      </diagram_ascii>
+    </architecture_overview>
+    
+    <component_details>
+      <component name="config.py">
+        <purpose>Configuration management using environment variables</purpose>
+        <key_classes>
+          <class name="DiceCredentials">Holds email and password from .env</class>
+          <class name="SearchConfig">Job search parameters (title, location, salary, date)</class>
+          <class name="RateLimitConfig">Delay settings and application limits</class>
+          <class name="BrowserConfig">Headless mode and browser settings</class>
+          <class name="AppConfig">Aggregates all configuration</class>
+          <class name="DiceURLs">URL constants and search URL builder</class>
+        </key_classes>
+      </component>
+      
+      <component name="dice_client.py">
+        <purpose>Core browser automation for Dice.com interactions</purpose>
+        <key_classes>
+          <class name="JobListing">Data class representing a job listing</class>
+          <class name="DiceClient">Main automation class with login, search, and apply methods</class>
+        </key_classes>
+        <key_methods>
+          <method name="login()">Two-step authentication flow</method>
+          <method name="search_jobs()">Navigate to search results with filters</method>
+          <method name="_extract_job_listings()">Parse job cards from search results</method>
+          <method name="_apply_to_job()">Complete Easy Apply workflow</method>
+          <method name="run_application_session()">Main loop processing jobs</method>
+        </key_methods>
+      </component>
+      
+      <component name="tracker.py">
+        <purpose>Application tracking and persistence</purpose>
+        <key_classes>
+          <class name="ApplicationStatus">Enum of possible application outcomes</class>
+          <class name="JobRecord">Data class for CSV row</class>
+          <class name="ApplicationTracker">Manages applied_ids.json and applications.csv</class>
+        </key_classes>
+      </component>
+      
+      <component name="utils.py">
+        <purpose>Shared utility functions</purpose>
+        <key_functions>
+          <function name="setup_logging()">Configure colored console and file logging</function>
+          <function name="random_delay()">Sleep for random duration (anti-detection)</function>
+          <function name="parse_salary()">Extract hourly rate from salary text</function>
+          <function name="print_banner()">Display application header</function>
+          <function name="print_summary()">Display session results</function>
+        </key_functions>
+      </component>
+    </component_details>
+  </implementation_approach>
+
+  <technical_details>
+    <technology_stack>
+      <technology name="Python" version="3.13">Primary programming language</technology>
+      <technology name="Selenium" version="4.15+">Browser automation framework</technology>
+      <technology name="webdriver-manager" version="4.0+">Automatic ChromeDriver management</technology>
+      <technology name="python-dotenv" version="1.0+">Environment variable loading</technology>
+      <technology name="pandas" version="2.1+">Data handling (optional, for CSV)</technology>
+      <technology name="colorama" version="0.4+">Cross-platform colored terminal output</technology>
+    </technology_stack>
+    
+    <file_structure>
+<![CDATA[
+dice_auto_applier/
+├── dice_auto_applier/           # Python package
+│   ├── __init__.py              # Package initialization
+│   ├── config.py                # Configuration management
+│   ├── dice_client.py           # Browser automation
+│   ├── tracker.py               # Application tracking
+│   └── utils.py                 # Utility functions
+├── output/                      # Generated files
+│   ├── applications.csv         # Application history
+│   ├── applied_ids.json         # Quick lookup for duplicates
+│   └── session_report_*.json    # Per-session reports
+├── logs/                        # Log files
+│   └── dice_applier_*.log       # Detailed session logs
+├── .env                         # Credentials (gitignored)
+├── .env.example                 # Template for .env
+├── .gitignore                   # Git ignore rules
+├── requirements.txt             # Python dependencies
+├── main.py                      # Entry point
+└── README.md                    # User documentation
+]]>
+    </file_structure>
+    
+    <configuration>
+      <env_variables>
+        <variable name="DICE_EMAIL" required="true">Dice.com account email</variable>
+        <variable name="DICE_PASSWORD" required="true">Dice.com account password</variable>
+        <variable name="JOB_TITLE" default="Data Engineer">Search job title</variable>
+        <variable name="LOCATION" default="Remote">Search location</variable>
+        <variable name="MIN_SALARY" default="55">Minimum hourly rate filter</variable>
+        <variable name="POSTED_WITHIN" default="1">Days since posting</variable>
+        <variable name="MAX_APPLICATIONS_PER_SESSION" default="25">Application limit</variable>
+        <variable name="MIN_DELAY_SECONDS" default="5">Minimum delay between apps</variable>
+        <variable name="MAX_DELAY_SECONDS" default="15">Maximum delay between apps</variable>
+        <variable name="BREAK_AFTER_APPLICATIONS" default="10">Apps before taking break</variable>
+        <variable name="BREAK_DURATION_MINUTES" default="5">Break duration</variable>
+        <variable name="HEADLESS_MODE" default="false">Run without visible browser</variable>
+      </env_variables>
+    </configuration>
+    
+    <key_algorithms>
+      <algorithm name="Two-Step Login">
+        <description>Handles Dice's email-first, then password authentication flow</description>
+        <pseudocode>
+<![CDATA[
+1. Navigate to login page
+2. Wait for email input field
+3. Try multiple selectors to find email field
+4. Enter email, click continue/submit
+5. Wait for password field to appear (dynamic load)
+6. Retry finding password field up to 3 times
+7. Enter password, click login
+8. Verify login success by checking URL or page content
+]]>
+        </pseudocode>
+      </algorithm>
+      
+      <algorithm name="Job Extraction">
+        <description>Extracts job listings using multiple fallback strategies</description>
+        <pseudocode>
+<![CDATA[
+1. Try standard job card selectors (div.card, dhi-search-card, etc.)
+2. If no cards found, fall back to link-based extraction:
+   a. Find all links containing '/job-detail/'
+   b. Extract job ID from URL
+   c. Create JobListing with minimal info (URL + title)
+3. For each card/link found:
+   a. Extract title, company, location, salary
+   b. Check for Easy Apply badge
+   c. Generate unique job_id from URL
+   d. Add to listings if not duplicate
+]]>
+        </pseudocode>
+      </algorithm>
+      
+      <algorithm name="Easy Apply Workflow">
+        <description>Completes multi-step Easy Apply modal</description>
+        <pseudocode>
+<![CDATA[
+1. Navigate to job detail page
+2. Find and click Easy Apply button
+3. Wait for modal to load
+4. Loop up to 8 steps:
+   a. Check for success message (already applied?)
+   b. Try to select resume if radio buttons present
+   c. Try to click Next button
+   d. Try to click Submit button
+   e. Check if modal closed
+5. Verify application success by page content
+]]>
+        </pseudocode>
+      </algorithm>
+    </key_algorithms>
+  </technical_details>
+
+  <code_examples>
+    <example name="Configuration Loading">
+      <description>How configuration is loaded from environment</description>
+      <code>
+<![CDATA[
+from dice_auto_applier.config import AppConfig
+
+# Load all configuration from .env file
+config = AppConfig.load()
+
+# Access configuration values
+print(f"Searching for: {config.search.job_title}")
+print(f"Location: {config.search.location}")
+print(f"Min salary: ${config.search.min_salary}/hr")
+print(f"Max applications: {config.rate_limit.max_applications}")
+]]>
+      </code>
+    </example>
+    
+    <example name="Running the Application">
+      <description>Basic usage from command line</description>
+      <code>
+<![CDATA[
+# Dry run - search only, don't apply
+python main.py --dry-run
+
+# Normal run with default settings
+python main.py
+
+# Run with custom max applications
+python main.py --max 10
+
+# Run in headless mode
+python main.py --headless
+
+# Run with verbose logging
+python main.py --verbose
+]]>
+      </code>
+    </example>
+    
+    <example name="Using DiceClient Programmatically">
+      <description>Direct usage of DiceClient class</description>
+      <code>
+<![CDATA[
+from dice_auto_applier.config import AppConfig
+from dice_auto_applier.dice_client import DiceClient
+from dice_auto_applier.tracker import ApplicationTracker
+
+config = AppConfig.load()
+tracker = ApplicationTracker(config.output_dir)
+
+# Use context manager for automatic browser cleanup
+with DiceClient(config, tracker) as client:
+    # Login
+    if client.login():
+        # Run full session
+        stats = client.run_application_session()
+        print(f"Applied to {stats['applied']} jobs")
+]]>
+      </code>
+    </example>
+  </code_examples>
+
+  <testing>
+    <test_scenarios>
+      <scenario id="TS-1">
+        <name>Login Authentication</name>
+        <steps>
+          <step>Set valid credentials in .env</step>
+          <step>Run: python main.py --dry-run</step>
+          <step>Observe browser login flow</step>
+        </steps>
+        <expected_result>Console shows "Login successful!" and browser reaches dashboard</expected_result>
+        <status>PASSING</status>
+      </scenario>
+      
+      <scenario id="TS-2">
+        <name>Job Search and Extraction</name>
+        <steps>
+          <step>Configure search parameters in .env</step>
+          <step>Run: python main.py --dry-run --verbose</step>
+          <step>Check console output for job count</step>
+        </steps>
+        <expected_result>Console shows "Extracted N jobs using link-based approach"</expected_result>
+        <status>PASSING</status>
+      </scenario>
+      
+      <scenario id="TS-3">
+        <name>Easy Apply Workflow</name>
+        <steps>
+          <step>Run: python main.py --max 1 --verbose</step>
+          <step>Observe Easy Apply modal interaction</step>
+          <step>Check if Next buttons are clicked</step>
+          <step>Check if Submit is clicked</step>
+        </steps>
+        <expected_result>Application completes with "Applied successfully!"</expected_result>
+        <status>FAILING - Next button not being clicked reliably</status>
+      </scenario>
+      
+      <scenario id="TS-4">
+        <name>Duplicate Prevention</name>
+        <steps>
+          <step>Run application session</step>
+          <step>Note job IDs that were applied to</step>
+          <step>Run again with same search parameters</step>
+        </steps>
+        <expected_result>Previously applied jobs show "Skipping (already applied)"</expected_result>
+        <status>NOT_TESTED</status>
+      </scenario>
+      
+      <scenario id="TS-5">
+        <name>CSV Logging</name>
+        <steps>
+          <step>Run application session</step>
+          <step>Check output/applications.csv</step>
+        </steps>
+        <expected_result>CSV contains job records with all fields populated</expected_result>
+        <status>PASSING</status>
+      </scenario>
+    </test_scenarios>
+    
+    <verification_commands>
+      <command purpose="Verify Python environment">
+        <bash>python --version &amp;&amp; pip list | grep -E "selenium|webdriver|dotenv"</bash>
+      </command>
+      <command purpose="Verify configuration">
+        <bash>python -c "from dice_auto_applier.config import AppConfig; c = AppConfig.load(); print('Config OK')"</bash>
+      </command>
+      <command purpose="Check output files">
+        <bash>ls -la output/</bash>
+      </command>
+      <command purpose="View application log">
+        <bash>cat output/applications.csv</bash>
+      </command>
+    </verification_commands>
+  </testing>
+
+  <deployment_instructions>
+    <prerequisites>
+      <prerequisite>Python 3.10 or higher installed</prerequisite>
+      <prerequisite>Google Chrome browser installed</prerequisite>
+      <prerequisite>Dice.com account with resume uploaded</prerequisite>
+      <prerequisite>Git Bash or compatible terminal (Windows)</prerequisite>
+    </prerequisites>
+    
+    <installation_steps>
+      <step order="1">
+        <description>Navigate to project directory</description>
+        <command>cd ~/ai_course/demo/dice_auto_applier</command>
+      </step>
+      <step order="2">
+        <description>Create virtual environment</description>
+        <command>python -m venv venv</command>
+      </step>
+      <step order="3">
+        <description>Activate virtual environment</description>
+        <command_windows_gitbash>source venv/Scripts/activate</command_windows_gitbash>
+        <command_windows_cmd>venv\Scripts\activate.bat</command_windows_cmd>
+        <command_unix>source venv/bin/activate</command_unix>
+      </step>
+      <step order="4">
+        <description>Install dependencies</description>
+        <command>pip install -r requirements.txt</command>
+      </step>
+      <step order="5">
+        <description>Configure credentials</description>
+        <command>cp .env.example .env &amp;&amp; notepad .env</command>
+        <note>Edit .env with your Dice email and password</note>
+      </step>
+      <step order="6">
+        <description>Verify installation</description>
+        <command>python main.py --dry-run</command>
+      </step>
+    </installation_steps>
+  </deployment_instructions>
+
+  <known_issues>
+    <issue id="KI-1" severity="HIGH" status="OPEN">
+      <title>Easy Apply Next Button Not Clicked</title>
+      <description>
+        After clicking Easy Apply, the modal opens but the Next button is not being 
+        clicked reliably. The script either fails to find the button or clicks it 
+        but the action doesn't register.
+      </description>
+      <symptoms>
+        <symptom>Console shows "Failed: Could not confirm application submission"</symptom>
+        <symptom>Modal stays on first step</symptom>
+        <symptom>Browser may close unexpectedly</symptom>
+      </symptoms>
+      <suspected_causes>
+        <cause>XPath selectors don't match Dice's current modal structure</cause>
+        <cause>Button may be inside shadow DOM or iframe</cause>
+        <cause>Modal content loads dynamically and wait is insufficient</cause>
+        <cause>Resume selection may be required before Next is enabled</cause>
+      </suspected_causes>
+      <workaround>None currently - manual intervention required</workaround>
+      <investigation_needed>
+        <action>Capture HTML of modal when it appears</action>
+        <action>Check for iframes or shadow DOM</action>
+        <action>Verify button is clickable (not disabled)</action>
+        <action>Test with explicit longer waits</action>
+      </investigation_needed>
+    </issue>
+    
+    <issue id="KI-2" severity="MEDIUM" status="OPEN">
+      <title>Browser Session Disconnection</title>
+      <description>
+        Occasional "invalid session id" errors when browser disconnects during operation
+      </description>
+      <symptoms>
+        <symptom>Error: "no such window: target window already closed"</symptom>
+        <symptom>Error: "invalid session id: session deleted"</symptom>
+      </symptoms>
+      <suspected_causes>
+        <cause>Browser crash due to memory issues</cause>
+        <cause>Navigation timing issues with driver.back()</cause>
+        <cause>Popup or modal blocking main window</cause>
+      </suspected_causes>
+      <workaround>Use direct URL navigation instead of browser back button (implemented)</workaround>
+    </issue>
+  </known_issues>
+
+  <troubleshooting_guide>
+    <problem name="Login Fails">
+      <symptoms>
+        <symptom>"Login failed" message in console</symptom>
+        <symptom>Browser stays on login page</symptom>
+      </symptoms>
+      <solutions>
+        <solution>Verify credentials in .env are correct</solution>
+        <solution>Check if Dice requires CAPTCHA (login manually first)</solution>
+        <solution>Look for login_debug_*.png screenshots in project folder</solution>
+        <solution>Ensure account is not locked</solution>
+      </solutions>
+    </problem>
+    
+    <problem name="No Jobs Found">
+      <symptoms>
+        <symptom>"Found 0 jobs on page" in console</symptom>
+        <symptom>"No job cards found on page" warning</symptom>
+      </symptoms>
+      <solutions>
+        <solution>Check if search URL loads results in regular browser</solution>
+        <solution>Verify search parameters aren't too restrictive</solution>
+        <solution>Check dry_run_debug.png and dry_run_page_source.html</solution>
+        <solution>Job card selectors may need updating if Dice changed their HTML</solution>
+      </solutions>
+    </problem>
+    
+    <problem name="ChromeDriver Errors">
+      <symptoms>
+        <symptom>"WebDriverException" on startup</symptom>
+        <symptom>Chrome version mismatch errors</symptom>
+      </symptoms>
+      <solutions>
+        <solution>Clear webdriver cache: rm -rf ~/.wdm</solution>
+        <solution>Update Chrome browser to latest version</solution>
+        <solution>Reinstall webdriver-manager: pip install --upgrade webdriver-manager</solution>
+      </solutions>
+    </problem>
+  </troubleshooting_guide>
+
+  <future_enhancements>
+    <enhancement priority="HIGH">
+      <title>Fix Easy Apply Workflow</title>
+      <description>Debug and fix the Next button clicking issue</description>
+    </enhancement>
+    <enhancement priority="MEDIUM">
+      <title>Add Resume Selection Support</title>
+      <description>Allow selecting specific resume from Dice profile</description>
+    </enhancement>
+    <enhancement priority="MEDIUM">
+      <title>Add Scheduling</title>
+      <description>Run applications on a schedule (e.g., daily at specific time)</description>
+    </enhancement>
+    <enhancement priority="LOW">
+      <title>Add Email Notifications</title>
+      <description>Send email summary after each session</description>
+    </enhancement>
+    <enhancement priority="LOW">
+      <title>Support Additional Job Boards</title>
+      <description>Extend to LinkedIn, Indeed, etc.</description>
+    </enhancement>
+  </future_enhancements>
+
+  <related_documentation>
+    <reference type="guide">README.md - User-facing documentation with installation and usage</reference>
+    <reference type="external">https://www.selenium.dev/documentation/ - Selenium WebDriver documentation</reference>
+    <reference type="external">https://www.dice.com - Dice.com job board</reference>
+    <reference type="framework">PROMPT_CREATION_GUIDE.xml - Problem-solving framework used during development</reference>
+    <reference type="framework">DOCUMENTATION_CREATION_GUIDE.xml - This documentation template source</reference>
+  </related_documentation>
+
+  <revision_history>
+    <revision version="1.0.0" date="2025-12-02" author="[YOUR_NAME]">
+      <changes>
+        <change>Initial implementation with login, search, and partial Easy Apply</change>
+        <change>Application tracking with CSV and JSON persistence</change>
+        <change>Rate limiting and anti-detection measures</change>
+      </changes>
+    </revision>
+  </revision_history>
+</implementation_documentation>

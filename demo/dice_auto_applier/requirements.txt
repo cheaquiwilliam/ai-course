@@ -1,0 +1,20 @@
+# Dice Auto-Applier Dependencies
+# Install with: pip install -r requirements.txt
+
+# Browser automation
+selenium>=4.15.0
+
+# Auto-manages ChromeDriver downloads
+webdriver-manager>=4.0.1
+
+# Environment variable management
+python-dotenv>=1.0.0
+
+# HTTP requests (backup/API calls)
+requests>=2.31.0
+
+# Data handling for CSV tracking
+pandas>=2.1.0
+
+# Better logging
+colorama>=0.4.6
