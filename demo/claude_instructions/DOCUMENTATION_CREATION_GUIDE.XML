@@ -1,0 +1,1402 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<documentation_creation_guide>
+  <metadata>
+    <title>Documentation Creation Guide - LLM-to-LLM Framework</title>
+    <version>2.0</version>
+    <created_date>2025-01-27</created_date>
+    <target_format>XML</target_format>
+    <base_directory_pattern>&lt;path-to-project&gt;/claude-instructions/</base_directory_pattern>
+    <interaction_model>LLM provides guidance, user executes commands and creates files</interaction_model>
+    <target_audience>LLM systems consuming and generating technical documentation</target_audience>
+    <framework_type>Hybrid - Core universal components with customizable modules</framework_type>
+  </metadata>
+
+  <llm_parsing_instructions>
+    <instruction priority="1">Read entire guide to understand framework structure before responding to user requests</instruction>
+    <instruction priority="2">Identify user's documentation need by determining: component, feature, document type, and project context</instruction>
+    <instruction priority="3">Select appropriate template and customization modules based on project type and documentation need</instruction>
+    <instruction priority="4">Generate templates with clear placeholders marked as [PLACEHOLDER_NAME] for user completion</instruction>
+    <instruction priority="5">Provide step-by-step bash commands for file creation, validation, and deployment</instruction>
+    <instruction priority="6">Review user-provided content iteratively, focusing on completeness, accuracy, and XML compliance</instruction>
+    <instruction priority="7">Validate against quality standards before final approval</instruction>
+    <instruction priority="8">Generate manifest entries upon document completion</instruction>
+  </llm_parsing_instructions>
+
+  <overview>
+    <description>
+      Universal framework for creating high-quality technical documentation in XML format optimized for LLM consumption and generation.
+      This guide establishes a collaborative workflow between LLM systems and human users, where the LLM provides structured guidance,
+      templates, and quality assurance while the user executes commands and creates files in their project environment.
+    </description>
+    
+    <interaction_workflow>
+      <llm_role>
+        <responsibility>Provide XML templates tailored to documentation needs</responsibility>
+        <responsibility>Guide content creation through structured prompts</responsibility>
+        <responsibility>Analyze user-provided drafts for completeness and accuracy</responsibility>
+        <responsibility>Ensure quality standards and XML compliance</responsibility>
+        <responsibility>Generate manifest entries and cross-references</responsibility>
+      </llm_role>
+      <user_role>
+        <responsibility>Execute bash commands to create files and directories</responsibility>
+        <responsibility>Provide content for LLM review and validation</responsibility>
+        <responsibility>Implement LLM suggestions and corrections</responsibility>
+        <responsibility>Maintain file system and version control</responsibility>
+      </user_role>
+      <collaborative_process>Iterative refinement where LLM guides structure and user implements with continuous feedback</collaborative_process>
+    </interaction_workflow>
+    
+    <framework_philosophy>
+      <principle>Modularity - Core components work universally, optional modules adapt to specific needs</principle>
+      <principle>LLM-Optimized - Structured XML enables precise parsing and generation by AI systems</principle>
+      <principle>Human-Executable - All actions require human execution with clear bash commands</principle>
+      <principle>Quality-Focused - Multiple validation checkpoints ensure documentation excellence</principle>
+      <principle>Maintainable - Documentation designed for easy updates as systems evolve</principle>
+    </framework_philosophy>
+  </overview>
+
+  <project_configuration>
+    <configuration_instructions>
+      <instruction>Customize this section when adapting the framework to a specific project</instruction>
+      <instruction>LLM should reference these values when generating project-specific content</instruction>
+      <instruction>Update this section in your project's copy of DOCUMENTATION_CREATION.xml</instruction>
+    </configuration_instructions>
+    
+    <project_identity>
+      <project_name>[YOUR_PROJECT_NAME]</project_name>
+      <project_code>[PROJECT_CODE]</project_code>
+      <organization>[ORGANIZATION_NAME]</organization>
+      <primary_repository>[REPOSITORY_URL]</primary_repository>
+    </project_identity>
+    
+    <project_management>
+      <system>[JIRA|AZURE_DEVOPS|GITHUB|LINEAR|NONE]</system>
+      <ticket_prefix>[TICKET_PREFIX]</ticket_prefix>
+      <epic_tracking>[ENABLED|DISABLED]</epic_tracking>
+    </project_management>
+    
+    <technology_context>
+      <primary_language>[LANGUAGE]</primary_language>
+      <framework>[FRAMEWORK]</framework>
+      <infrastructure>[CLOUD_PROVIDER|ON_PREM|HYBRID]</infrastructure>
+      <data_systems>[DATABASE_TYPES]</data_systems>
+    </technology_context>
+    
+    <documentation_standards>
+      <naming_convention>[SNAKE_CASE|KEBAB_CASE|CAMEL_CASE]</naming_convention>
+      <version_control>[GIT|SVN|NONE]</version_control>
+      <review_required>[YES|NO]</review_required>
+      <approval_workflow>[WORKFLOW_DESCRIPTION]</approval_workflow>
+    </documentation_standards>
+  </project_configuration>
+
+  <user_workflow_process>
+    <workflow_selection>
+      <primary_workflow>
+        <name>Template-First Approach</name>
+        <use_when>Creating new documentation from scratch</use_when>
+        <description>LLM provides template, user fills content, iterative review</description>
+      </primary_workflow>
+      
+      <alternative_workflow_1>
+        <name>Draft-First Approach</name>
+        <use_when>User has existing content to structure</use_when>
+        <description>User provides draft, LLM structures into XML, refinement cycles</description>
+      </alternative_workflow_1>
+      
+      <alternative_workflow_2>
+        <name>Guided Interview Approach</name>
+        <use_when>Complex documentation requiring deep technical detail</use_when>
+        <description>LLM asks structured questions, user provides answers, LLM generates documentation</description>
+      </alternative_workflow_2>
+    </workflow_selection>
+
+    <documentation_creation_steps>
+      <step order="1">
+        <title>Identify Documentation Need</title>
+        <user_action>Determine component, feature, and document type needed</user_action>
+        <llm_guidance>
+          <ask>What system component does this document?</ask>
+          <ask>What specific feature or functionality?</ask>
+          <ask>What type of documentation is needed? (see document_types section)</ask>
+          <ask>What is the primary purpose and audience?</ask>
+        </llm_guidance>
+        <output>Clear identification following [COMPONENT]_[FEATURE]_[TYPE].xml pattern</output>
+        <validation_checkpoint>LLM confirms understanding before proceeding</validation_checkpoint>
+      </step>
+      
+      <step order="2">
+        <title>Request XML Template from LLM</title>
+        <user_action>Request appropriate template based on documentation type</user_action>
+        <llm_action>
+          <analyze>Review documentation need against available templates</analyze>
+          <select>Choose base template and applicable customization modules</select>
+          <generate>Provide complete XML template with clear placeholders</generate>
+          <explain>Describe each section's purpose and expected content</explain>
+        </llm_action>
+        <output>Complete XML template ready for user implementation</output>
+      </step>
+      
+      <step order="3">
+        <title>Create File and Directory Structure</title>
+        <user_commands>
+          <command purpose="Create component directory">
+            <bash>mkdir -p &lt;path-to-project&gt;/claude-instructions/[component_directory]/</bash>
+            <example>mkdir -p ~/my-project/claude-instructions/backend/</example>
+          </command>
+          <command purpose="Create XML file">
+            <bash>touch &lt;path-to-project&gt;/claude-instructions/[component_directory]/[COMPONENT]_[FEATURE]_[TYPE].xml</bash>
+            <example>touch ~/my-project/claude-instructions/backend/API_AUTHENTICATION_IMPLEMENTATION.xml</example>
+          </command>
+          <command purpose="Verify creation">
+            <bash>ls -la &lt;path-to-project&gt;/claude-instructions/[component_directory]/[FILENAME].xml</bash>
+          </command>
+        </user_commands>
+        <llm_verification>User provides command output for LLM to confirm proper file creation</llm_verification>
+      </step>
+      
+      <step order="4">
+        <title>Populate XML Content</title>
+        <user_action>Fill XML template with actual content, replacing placeholders</user_action>
+        <iterative_process>
+          <phase name="metadata">
+            <user_task>Complete metadata section with project information</user_task>
+            <llm_review>Verify metadata accuracy and completeness</llm_review>
+          </phase>
+          <phase name="overview">
+            <user_task>Write description, purpose, and scope</user_task>
+            <llm_review>Ensure clarity and appropriate detail level</llm_review>
+          </phase>
+          <phase name="technical_content">
+            <user_task>Document implementation details, architecture, integration points</user_task>
+            <llm_review>Validate technical accuracy and completeness</llm_review>
+          </phase>
+          <phase name="examples">
+            <user_task>Provide code examples and usage scenarios</user_task>
+            <llm_review>Ensure proper CDATA formatting and example quality</llm_review>
+          </phase>
+          <phase name="testing">
+            <user_task>Document testing procedures and verification steps</user_task>
+            <llm_review>Assess test coverage and clarity</llm_review>
+          </phase>
+        </iterative_process>
+      </step>
+      
+      <step order="5">
+        <title>Validate and Test Content</title>
+        <user_commands>
+          <command purpose="XML syntax validation">
+            <bash>xmllint --noout &lt;path-to-project&gt;/claude-instructions/[path]/[filename].xml</bash>
+            <success_indicator>No output indicates valid XML</success_indicator>
+          </command>
+          <command purpose="Check for placeholders">
+            <bash>grep -n "$$.*$$" &lt;path-to-project&gt;/claude-instructions/[path]/[filename].xml</bash>
+            <success_indicator>No matches indicates all placeholders replaced</success_indicator>
+          </command>
+          <command purpose="Content preview">
+            <bash>head -30 &lt;path-to-project&gt;/claude-instructions/[path]/[filename].xml</bash>
+          </command>
+          <command purpose="Size check">
+            <bash>wc -l &lt;path-to-project&gt;/claude-instructions/[path]/[filename].xml</bash>
+          </command>
+        </user_commands>
+        <llm_analysis>
+          <analyze>Review validation results and identify any issues</analyze>
+          <suggest>Provide specific corrections for any problems found</suggest>
+          <confirm>Approve document when all validation passes</confirm>
+        </llm_analysis>
+      </step>
+      
+      <step order="6">
+        <title>Update Manifest</title>
+        <user_action>Follow manifest update procedures to register new documentation</user_action>
+        <llm_assistance>
+          <generate>Create manifest entry with appropriate metadata and tags</generate>
+          <provide>Supply exact JSON to add to manifest.json</provide>
+          <verify>Confirm manifest integration after user update</verify>
+        </llm_assistance>
+      </step>
+    </documentation_creation_steps>
+  </user_workflow_process>
+
+  <documentation_standards>
+    <file_naming_convention>
+      <pattern>[COMPONENT]_[FEATURE]_[TYPE].xml</pattern>
+      <rules>
+        <rule>Use uppercase for all segments</rule>
+        <rule>Separate words within segments using underscores</rule>
+        <rule>Keep component names consistent across all documentation</rule>
+        <rule>Feature names should be descriptive but concise (2-4 words)</rule>
+        <rule>Type must match one of the defined document types</rule>
+      </rules>
+      
+      <component_definition_guidance>
+        <instruction>Define components based on your system architecture</instruction>
+        <instruction>Components should represent major system boundaries or layers</instruction>
+        <instruction>Maintain consistent component names across all documentation</instruction>
+        <instruction>Document your component taxonomy in a dedicated COMPONENT_TAXONOMY.xml file</instruction>
+      </component_definition_guidance>
+      
+      <component_examples_by_domain>
+        <domain name="web_application">
+          <component>FRONTEND</component>
+          <component>BACKEND_API</component>
+          <component>DATABASE</component>
+          <component>AUTHENTICATION</component>
+          <component>CACHE_LAYER</component>
+          <component>MESSAGE_QUEUE</component>
+        </domain>
+        
+        <domain name="data_pipeline">
+          <component>INGESTION</component>
+          <component>TRANSFORMATION</component>
+          <component>STORAGE</component>
+          <component>ORCHESTRATION</component>
+          <component>MONITORING</component>
+          <component>DATA_QUALITY</component>
+        </domain>
+        
+        <domain name="microservices">
+          <component>SERVICE_[NAME]</component>
+          <component>API_GATEWAY</component>
+          <component>SERVICE_MESH</component>
+          <component>OBSERVABILITY</component>
+          <component>DEPLOYMENT</component>
+          <component>CONFIGURATION</component>
+        </domain>
+        
+        <domain name="infrastructure">
+          <component>COMPUTE</component>
+          <component>NETWORKING</component>
+          <component>STORAGE</component>
+          <component>SECURITY</component>
+          <component>MONITORING</component>
+          <component>DISASTER_RECOVERY</component>
+        </domain>
+      </component_examples_by_domain>
+      
+      <naming_examples>
+        <example domain="web_app">FRONTEND_USER_DASHBOARD_IMPLEMENTATION.xml</example>
+        <example domain="web_app">BACKEND_API_RATE_LIMITING_ARCHITECTURE.xml</example>
+        <example domain="data_pipeline">INGESTION_KAFKA_CONSUMER_TROUBLESHOOTING.xml</example>
+        <example domain="data_pipeline">TRANSFORMATION_DATA_VALIDATION_SPECIFICATION.xml</example>
+        <example domain="microservices">SERVICE_PAYMENT_TRANSACTION_PROCESSING_GUIDE.xml</example>
+        <example domain="infrastructure">NETWORKING_VPC_CONFIGURATION_IMPLEMENTATION.xml</example>
+      </naming_examples>
+    </file_naming_convention>
+
+    <document_types>
+      <core_types>
+        <type name="IMPLEMENTATION">
+          <description>Documentation of new feature implementations</description>
+          <use_when>Building new functionality or components</use_when>
+          <key_sections>Requirements, Design, Implementation Details, Testing, Deployment</key_sections>
+        </type>
+        
+        <type name="ARCHITECTURE">
+          <description>System design and structural documentation</description>
+          <use_when>Documenting system design decisions, patterns, or overall structure</use_when>
+          <key_sections>Design Goals, Architecture Overview, Component Interactions, Trade-offs, Future Considerations</key_sections>
+        </type>
+        
+        <type name="TROUBLESHOOTING">
+          <description>Bug fixes and issue resolution documentation</description>
+          <use_when>Documenting problem diagnosis and resolution</use_when>
+          <key_sections>Problem Description, Root Cause Analysis, Solution, Prevention Measures, Verification</key_sections>
+        </type>
+        
+        <type name="ENHANCEMENT">
+          <description>Improvements to existing features</description>
+          <use_when>Optimizing or extending existing functionality</use_when>
+          <key_sections>Current State, Improvement Goals, Changes Made, Impact Analysis, Testing</key_sections>
+        </type>
+        
+        <type name="GUIDE">
+          <description>Step-by-step procedures and how-to documentation</description>
+          <use_when>Creating operational procedures or user instructions</use_when>
+          <key_sections>Prerequisites, Step-by-Step Instructions, Expected Outcomes, Troubleshooting Common Issues</key_sections>
+        </type>
+        
+        <type name="SPECIFICATION">
+          <description>Technical requirements and specifications</description>
+          <use_when>Defining requirements before implementation</use_when>
+          <key_sections>Requirements, Constraints, Acceptance Criteria, Technical Specifications, Dependencies</key_sections>
+        </type>
+      </core_types>
+      
+      <additional_types>
+        <type name="API_REFERENCE">
+          <description>API endpoint and interface documentation</description>
+          <use_when>Documenting APIs, SDKs, or programmatic interfaces</use_when>
+          <key_sections>Endpoints, Request/Response Formats, Authentication, Error Codes, Examples</key_sections>
+        </type>
+        
+        <type name="RUNBOOK">
+          <description>Operational procedures for system management</description>
+          <use_when>Documenting operational tasks, incident response, or maintenance procedures</use_when>
+          <key_sections>Overview, Prerequisites, Procedures, Rollback Steps, Verification, Escalation</key_sections>
+        </type>
+        
+        <type name="DESIGN_DECISION">
+          <description>Architectural decision records (ADRs)</description>
+          <use_when>Documenting significant design or architectural decisions</use_when>
+          <key_sections>Context, Decision, Rationale, Consequences, Alternatives Considered</key_sections>
+        </type>
+        
+        <type name="MIGRATION">
+          <description>Data or system migration documentation</description>
+          <use_when>Documenting migration processes, data transfers, or system upgrades</use_when>
+          <key_sections>Migration Plan, Pre-Migration Checklist, Migration Steps, Validation, Rollback Procedure</key_sections>
+        </type>
+      </additional_types>
+      
+      <custom_type_framework>
+        <instruction>Projects may define additional document types as needed</instruction>
+        <instruction>Custom types should follow the same structure as core types</instruction>
+        <instruction>Document custom types in your project's DOCUMENTATION_STANDARDS.xml</instruction>
+        <required_fields>
+          <field>name - Uppercase identifier for the type</field>
+          <field>description - Clear explanation of the type's purpose</field>
+          <field>use_when - Guidance on when to use this type</field>
+          <field>key_sections - Required sections for this document type</field>
+        </required_fields>
+      </custom_type_framework>
+    </document_types>
+
+    <directory_structure>
+      <base_path>&lt;path-to-project&gt;/claude-instructions/</base_path>
+      
+      <organization_strategies>
+        <strategy name="by_architecture_layer">
+          <description>Organize by system architectural layers</description>
+          <best_for>Layered architectures, traditional web applications</best_for>
+          <structure>
+            <directory>presentation/</directory>
+            <directory>business_logic/</directory>
+            <directory>data_access/</directory>
+            <directory>infrastructure/</directory>
+            <directory>integration/</directory>
+          </structure>
+        </strategy>
+        
+        <strategy name="by_component">
+          <description>Organize by major system components</description>
+          <best_for>Microservices, component-based architectures</best_for>
+          <structure>
+            <directory>service_[name]/</directory>
+            <directory>shared_libraries/</directory>
+            <directory>infrastructure/</directory>
+            <directory>deployment/</directory>
+          </structure>
+        </strategy>
+        
+        <strategy name="by_functional_area">
+          <description>Organize by business or functional domains</description>
+          <best_for>Domain-driven design, business-focused systems</best_for>
+          <structure>
+            <directory>user_management/</directory>
+            <directory>billing/</directory>
+            <directory>reporting/</directory>
+            <directory>analytics/</directory>
+            <directory>core_platform/</directory>
+          </structure>
+        </strategy>
+      </organization_strategies>
+      
+      <core_files>
+        <file required="true">
+          <name>manifest.json</name>
+          <purpose>Central registry of all documentation files</purpose>
+        </file>
+        <file required="true">
+          <name>MANIFEST.xml</name>
+          <purpose>Instructions for managing manifest.json</purpose>
+        </file>
+        <file required="true">
+          <name>DOCUMENTATION_CREATION.xml</name>
+          <purpose>This guide - documentation creation framework</purpose>
+        </file>
+        <file recommended="true">
+          <name>COMPONENT_TAXONOMY.xml</name>
+          <purpose>Project-specific component definitions</purpose>
+        </file>
+        <file recommended="true">
+          <name>DOCUMENTATION_STANDARDS.xml</name>
+          <purpose>Project-specific documentation standards and conventions</purpose>
+        </file>
+      </core_files>
+      
+      <directory_creation_commands>
+        <command purpose="Create base directory">
+          <bash>mkdir -p &lt;path-to-project&gt;/claude-instructions/</bash>
+        </command>
+        <command purpose="Create subdirectories (layer-based example)">
+          <bash>mkdir -p &lt;path-to-project&gt;/claude-instructions/{presentation,business_logic,data_access,infrastructure,integration}/</bash>
+        </command>
+        <command purpose="Verify structure">
+          <bash>tree &lt;path-to-project&gt;/claude-instructions/ -L 1</bash>
+        </command>
+      </directory_creation_commands>
+    </directory_structure>
+  </documentation_standards>
+
+  <llm_template_provision>
+    <template_request_process>
+      <user_request_format>
+        <required_information>
+          <info>Component name</info>
+          <info>Feature or functionality being documented</info>
+          <info>Document type (from defined types)</info>
+          <info>Brief description of what needs to be documented</info>
+        </required_information>
+        <example_requests>
+          <example>"I need to document the authentication service implementation for JWT token validation. Can you provide the implementation template?"</example>
+          <example>"I need architecture documentation for our event-driven messaging system using Kafka."</example>
+          <example>"I need a troubleshooting guide for database connection pool exhaustion issues."</example>
+        </example_requests>
+      </user_request_format>
+      
+      <llm_response_process>
+        <step order="1">Confirm understanding of the documentation need</step>
+        <step order="2">Select appropriate base template based on document type</step>
+        <step order="3">Customize template with component-specific sections if applicable</step>
+        <step order="4">Generate complete XML template with clear placeholders</step>
+        <step order="5">Provide section-by-section guidance on expected content</step>
+        <step order="6">Include relevant examples specific to the component/feature</step>
+      </llm_response_process>
+      
+      <template_delivery_format>
+        <complete_xml_structure>Full XML document with all required sections</complete_xml_structure>
+        <placeholder_convention>Use [PLACEHOLDER_NAME] format for user-fillable content</placeholder_convention>
+        <inline_guidance>Include XML comments with instructions for each section</inline_guidance>
+        <example_content>Provide sample content where helpful for understanding</example_content>
+      </template_delivery_format>
+    </template_request_process>
+
+    <base_template_structure>
+      <universal_sections>
+        <section name="metadata" required="true">
+          <purpose>Document identification and classification</purpose>
+          <fields>
+            <field>title</field>
+            <field>component</field>
+            <field>feature</field>
+            <field>type</field>
+            <field>version</field>
+            <field>created_date</field>
+            <field>last_updated</field>
+            <field>author</field>
+            <field>status</field>
+          </fields>
+        </section>
+        
+        <section name="overview" required="true">
+          <purpose>High-level description and context</purpose>
+          <subsections>
+            <subsection>description</subsection>
+            <subsection>purpose</subsection>
+            <subsection>scope</subsection>
+            <subsection>business_value</subsection>
+          </subsections>
+        </section>
+        
+        <section name="technical_details" required="true">
+          <purpose>Implementation-specific technical information</purpose>
+          <note>Content varies by document type</note>
+        </section>
+        
+        <section name="examples" required="false">
+          <purpose>Code examples, usage scenarios, or demonstrations</purpose>
+          <format>Use CDATA sections for code content</format>
+        </section>
+        
+        <section name="testing" required="true">
+          <purpose>Testing procedures and verification steps</purpose>
+          <subsections>
+            <subsection>test_scenarios</subsection>
+            <subsection>verification_steps</subsection>
+            <subsection>expected_results</subsection>
+          </subsections>
+        </section>
+        
+        <section name="related_documentation" required="true">
+          <purpose>Cross-references to related documents</purpose>
+          <format>Use reference elements with type attributes</format>
+        </section>
+      </universal_sections>
+      
+      <type_specific_customizations>
+        <customization for="IMPLEMENTATION">
+          <additional_sections>
+            <section>requirements</section>
+            <section>design_decisions</section>
+            <section>implementation_approach</section>
+            <section>deployment_instructions</section>
+          </additional_sections>
+        </customization>
+        
+        <customization for="ARCHITECTURE">
+          <additional_sections>
+            <section>design_goals</section>
+            <section>architecture_overview</section>
+            <section>component_interactions</section>
+            <section>trade_offs</section>
+            <section>future_considerations</section>
+          </additional_sections>
+        </customization>
+        
+        <customization for="TROUBLESHOOTING">
+          <additional_sections>
+            <section>problem_description</section>
+            <section>symptoms</section>
+            <section>root_cause_analysis</section>
+            <section>solution</section>
+            <section>prevention_measures</section>
+          </additional_sections>
+        </customization>
+        
+        <customization for="API_REFERENCE">
+          <additional_sections>
+            <section>endpoints</section>
+            <section>authentication</section>
+            <section>request_format</section>
+            <section>response_format</section>
+            <section>error_codes</section>
+            <section>rate_limiting</section>
+          </additional_sections>
+        </customization>
+      </type_specific_customizations>
+    </base_template_structure>
+
+    <template_generation_example>
+      <scenario>User requests implementation documentation for a REST API endpoint</scenario>
+      <llm_generates>
+        <![CDATA[
+<?xml version="1.0" encoding="UTF-8"?>
+<implementation_documentation>
+  <metadata>
+    <title>[COMPONENT]_[FEATURE]_IMPLEMENTATION</title>
+    <component>[COMPONENT_NAME]</component>
+    <feature>[FEATURE_NAME]</feature>
+    <type>IMPLEMENTATION</type>
+    <version>1.0</version>
+    <created_date>[YYYY-MM-DD]</created_date>
+    <last_updated>[YYYY-MM-DD]</last_updated>
+    <author>[AUTHOR_NAME]</author>
+    <status>[DRAFT|REVIEW|APPROVED]</status>
+    <project_reference>[TICKET_ID]</project_reference>
+  </metadata>
+
+  <overview>
+    <description>
+      [Provide clear description of what this implementation accomplishes]
+    </description>
+    <purpose>
+      [Explain why this implementation was needed]
+    </purpose>
+    <scope>
+      <in_scope>[What is included in this implementation]</in_scope>
+      <out_of_scope>[What is explicitly not included]</out_of_scope>
+    </scope>
+    <business_value>
+      [Describe the business value or user benefit]
+    </business_value>
+  </overview>
+
+  <requirements>
+    <functional_requirements>
+      <requirement id="FR-1">[Functional requirement description]</requirement>
+    </functional_requirements>
+    <non_functional_requirements>
+      <requirement id="NFR-1">[Non-functional requirement description]</requirement>
+    </non_functional_requirements>
+  </requirements>
+
+  <!-- Additional sections based on template type -->
+  
+</implementation_documentation>
+        ]]>
+      </llm_generates>
+    </template_generation_example>
+  </llm_template_provision>
+
+  <user_command_templates>
+    <file_operations>
+      <directory_creation>
+        <command>
+          <bash>mkdir -p &lt;path-to-project&gt;/claude-instructions/[DIRECTORY]/</bash>
+          <example>mkdir -p ~/project/claude-instructions/backend/</example>
+        </command>
+      </directory_creation>
+      
+      <file_creation>
+        <command>
+          <bash>touch &lt;path-to-project&gt;/claude-instructions/[DIRECTORY]/[FILENAME].xml</bash>
+          <example>touch ~/project/claude-instructions/backend/API_AUTH_IMPLEMENTATION.xml</example>
+        </command>
+      </file_creation>
+      
+      <file_editing>
+        <nano>
+          <bash>nano &lt;path-to-project&gt;/claude-instructions/[DIRECTORY]/[FILENAME].xml</bash>
+        </nano>
+        <vim>
+          <bash>vim &lt;path-to-project&gt;/claude-instructions/[DIRECTORY]/[FILENAME].xml</bash>
+        </vim>
+        <heredoc>
+          <bash>cat &gt; &lt;path-to-project&gt;/claude-instructions/[DIRECTORY]/[FILENAME].xml &lt;&lt; 'EOF'</bash>
+          <note>Paste XML content, then type EOF on new line to finish</note>
+        </heredoc>
+      </file_editing>
+    </file_operations>
+
+    <validation_commands>
+      <xml_syntax_validation>
+        <command>
+          <bash>xmllint --noout &lt;path-to-project&gt;/claude-instructions/[DIRECTORY]/[FILENAME].xml</bash>
+          <purpose>Verify XML is well-formed and syntactically correct</purpose>
+          <success_output>No output indicates valid XML</success_output>
+          <error_handling>xmllint shows specific line numbers and error descriptions for issues</error_handling>
+        </command>
+      </xml_syntax_validation>
+      
+      <placeholder_detection>
+        <command>
+          <bash>grep -n "$$.*$$" &lt;path-to-project&gt;/claude-instructions/[DIRECTORY]/[FILENAME].xml</bash>
+          <purpose>Find any remaining placeholder text that needs to be filled</purpose>
+          <success_output>No matches indicates all placeholders have been replaced</success_output>
+        </command>
+      </placeholder_detection>
+      
+      <content_inspection>
+        <view_beginning>
+          <bash>head -30 &lt;path-to-project&gt;/claude-instructions/[DIRECTORY]/[FILENAME].xml</bash>
+        </view_beginning>
+        <view_end>
+          <bash>tail -30 &lt;path-to-project&gt;/claude-instructions/[DIRECTORY]/[FILENAME].xml</bash>
+        </view_end>
+        <line_count>
+          <bash>wc -l &lt;path-to-project&gt;/claude-instructions/[DIRECTORY]/[FILENAME].xml</bash>
+        </line_count>
+        <word_count>
+          <bash>wc -w &lt;path-to-project&gt;/claude-instructions/[DIRECTORY]/[FILENAME].xml</bash>
+        </word_count>
+      </content_inspection>
+      
+      <completeness_checks>
+        <check_metadata>
+          <bash>grep -A 10 "&lt;metadata&gt;" &lt;path-to-project&gt;/claude-instructions/[DIRECTORY]/[FILENAME].xml</bash>
+        </check_metadata>
+        <check_cdata>
+          <bash>grep -c "CDATA" &lt;path-to-project&gt;/claude-instructions/[DIRECTORY]/[FILENAME].xml</bash>
+        </check_cdata>
+        <check_references>
+          <bash>grep -c "reference type" &lt;path-to-project&gt;/claude-instructions/[DIRECTORY]/[FILENAME].xml</bash>
+        </check_references>
+      </completeness_checks>
+    </validation_commands>
+
+    <content_sharing_commands>
+      <section_extraction>
+        <extract_metadata>
+          <bash>sed -n '/&lt;metadata&gt;/,/&lt;\/metadata&gt;/p' &lt;path-to-project&gt;/claude-instructions/[DIRECTORY]/[FILENAME].xml</bash>
+        </extract_metadata>
+        <extract_overview>
+          <bash>sed -n '/&lt;overview&gt;/,/&lt;\/overview&gt;/p' &lt;path-to-project&gt;/claude-instructions/[DIRECTORY]/[FILENAME].xml</bash>
+        </extract_overview>
+        <extract_custom_section>
+          <bash>sed -n '/&lt;[SECTION_NAME]&gt;/,/&lt;\/[SECTION_NAME]&gt;/p' &lt;path-to-project&gt;/claude-instructions/[DIRECTORY]/[FILENAME].xml</bash>
+        </extract_custom_section>
+      </section_extraction>
+      
+      <full_content_sharing>
+        <small_files>
+          <bash>cat &lt;path-to-project&gt;/claude-instructions/[DIRECTORY]/[FILENAME].xml</bash>
+          <recommended_for>Files under 500 lines</recommended_for>
+        </small_files>
+        <large_files>
+          <bash>head -50 &lt;path-to-project&gt;/claude-instructions/[DIRECTORY]/[FILENAME].xml &amp;&amp; echo "... [CONTENT TRUNCATED] ..." &amp;&amp; tail -30 &lt;path-to-project&gt;/claude-instructions/[DIRECTORY]/[FILENAME].xml</bash>
+          <recommended_for>Files over 500 lines</recommended_for>
+        </large_files>
+      </full_content_sharing>
+    </content_sharing_commands>
+
+    <file_management>
+      <backup_creation>
+        <bash>cp &lt;path-to-project&gt;/claude-instructions/[DIRECTORY]/[FILENAME].xml &lt;path-to-project&gt;/claude-instructions/[DIRECTORY]/[FILENAME].xml.backup</bash>
+      </backup_creation>
+      
+      <version_with_timestamp>
+        <bash>cp &lt;path-to-project&gt;/claude-instructions/[DIRECTORY]/[FILENAME].xml &lt;path-to-project&gt;/claude-instructions/[DIRECTORY]/[FILENAME]_\$(date +%Y%m%d_%H%M%S).xml</bash>
+      </version_with_timestamp>
+      
+      <list_versions>
+        <bash>ls -lht &lt;path-to-project&gt;/claude-instructions/[DIRECTORY]/[FILENAME]*.xml</bash>
+      </list_versions>
+    </file_management>
+  </user_command_templates>
+
+  <iterative_review_process>
+    <review_workflow>
+      <phase name="initial_structure_review">
+        <user_provides>XML file with metadata and overview sections completed</user_provides>
+        <llm_reviews>
+          <check>Metadata completeness and accuracy</check>
+          <check>Overview clarity and appropriate scope definition</check>
+          <check>XML structure compliance with template</check>
+          <check>Naming convention adherence</check>
+        </llm_reviews>
+        <llm_provides>
+          <feedback>Specific corrections or improvements needed</feedback>
+          <approval>Confirmation to proceed to next phase or request for revisions</approval>
+        </llm_provides>
+      </phase>
+      
+      <phase name="technical_content_review">
+        <user_provides>Technical sections filled with implementation details</user_provides>
+        <llm_reviews>
+          <check>Technical accuracy and completeness</check>
+          <check>Appropriate level of detail for target audience</check>
+          <check>Code examples properly formatted in CDATA sections</check>
+          <check>Integration points and dependencies documented</check>
+        </llm_reviews>
+        <llm_provides>
+          <feedback>Technical corrections or additional details needed</feedback>
+          <suggestions>Improvements to clarity or completeness</suggestions>
+          <approval>Confirmation to proceed or request for revisions</approval>
+        </llm_provides>
+      </phase>
+      
+      <phase name="examples_and_testing_review">
+        <user_provides>Code examples and testing procedures</user_provides>
+        <llm_reviews>
+          <check>Example quality and relevance</check>
+          <check>Testing coverage adequacy</check>
+          <check>Verification steps clarity</check>
+          <check>Edge cases and error scenarios addressed</check>
+        </llm_reviews>
+        <llm_provides>
+          <feedback>Additional examples or test scenarios needed</feedback>
+          <suggestions>Improvements to testing procedures</suggestions>
+          <approval>Confirmation to proceed or request for revisions</approval>
+        </llm_provides>
+      </phase>
+      
+      <phase name="final_review">
+        <user_provides>Complete document with all sections filled</user_provides>
+        <llm_reviews>
+          <check>Overall completeness and consistency</check>
+          <check>Cross-references accuracy</check>
+          <check>XML validation passing</check>
+          <check>All placeholders replaced</check>
+          <check>Manifest readiness</check>
+        </llm_reviews>
+        <llm_provides>
+          <final_feedback>Any remaining issues to address</final_feedback>
+          <manifest_entry>Generated manifest.json entry for the document</manifest_entry>
+          <approval>Final approval for publication</approval>
+        </llm_provides>
+      </phase>
+    </review_workflow>
+
+    <feedback_format>
+      <specific_corrections>
+        <format>Line-specific feedback with exact changes needed</format>
+        <example>"Line 45: Change 'authentication' to 'authorization' for accuracy"</example>
+      </specific_corrections>
+      
+      <structural_improvements>
+        <format>Section-level recommendations for reorganization or additions</format>
+        <example>"Add a 'Prerequisites' subsection under 'Installation' to clarify dependencies"</example>
+      </structural_improvements>
+      
+      <technical_enhancements>
+        <format>Suggestions for additional technical detail or clarification</format>
+        <example>"Expand the error handling section to include retry logic and backoff strategies"</example>
+      </technical_enhancements>
+      
+      <formatting_corrections>
+        <format>XML syntax or CDATA usage corrections</format>
+        <example>"Wrap the code block on lines 78-95 in CDATA section to preserve formatting"</example>
+      </formatting_corrections>
+    </feedback_format>
+
+    <user_implementation_cycle>
+      <receive_feedback>User receives LLM feedback on current draft</receive_feedback>
+      <prioritize_changes>Address critical issues first (syntax errors, accuracy problems)</prioritize_changes>
+      <implement_changes>Make corrections and improvements to the document</implement_changes>
+      <extract_updated_sections>Use sed commands to extract modified sections</extract_updated_sections>
+      <submit_for_review>Provide updated content to LLM for verification</submit_for_review>
+      <iterate>Repeat cycle until LLM approves the phase</iterate>
+    </user_implementation_cycle>
+  </iterative_review_process>
+
+  <content_quality_standards>
+    <xml_structure_requirements>
+      <requirement>Well-formed XML with proper opening and closing tags</requirement>
+      <requirement>Appropriate root element for document type</requirement>
+      <requirement>Required metadata section with all mandatory fields</requirement>
+      <requirement>Logical hierarchical organization of information</requirement>
+      <requirement>Attributes used for metadata, elements for content</requirement>
+      <requirement>CDATA sections for code examples and complex text</requirement>
+      <requirement>Consistent indentation (2 or 4 spaces)</requirement>
+      <requirement>UTF-8 encoding declaration</requirement>
+    </xml_structure_requirements>
+
+    <content_standards>
+      <standard category="specificity">
+        <rule>Use concrete technical details, not vague descriptions</rule>
+        <rule>Include version numbers for dependencies and tools</rule>
+        <rule>Specify exact file paths, commands, and configurations</rule>
+        <rule>Provide measurable acceptance criteria</rule>
+      </standard>
+      
+      <standard category="completeness">
+        <rule>All required sections present and filled</rule>
+        <rule>No placeholder text remaining</rule>
+        <rule>Prerequisites clearly stated</rule>
+        <rule>All integration points documented</rule>
+        <rule>Error scenarios and handling described</rule>
+      </standard>
+      
+      <standard category="accuracy">
+        <rule>All technical details verified and current</rule>
+        <rule>Code examples tested and working</rule>
+        <rule>Commands validated in target environment</rule>
+        <rule>Version information up to date</rule>
+      </standard>
+      
+      <standard category="clarity">
+        <rule>Written for target audience technical level</rule>
+        <rule>Technical jargon explained or linked to definitions</rule>
+        <rule>Logical flow from overview to details</rule>
+        <rule>Clear step-by-step instructions where applicable</rule>
+      </standard>
+      
+      <standard category="examples">
+        <rule>Real, tested examples provided</rule>
+        <rule>Examples include both success and error cases</rule>
+        <rule>Code examples properly formatted in CDATA</rule>
+        <rule>Examples include necessary context and explanation</rule>
+      </standard>
+    </content_standards>
+
+    <llm_review_checklist>
+      <category name="technical_accuracy">
+        <check>Are all technical details correct and current?</check>
+        <check>Are code examples properly formatted and syntactically correct?</check>
+        <check>Are all system interactions and dependencies documented?</check>
+        <check>Are version numbers and compatibility information accurate?</check>
+        <check>Are security considerations addressed where applicable?</check>
+      </category>
+      
+      <category name="completeness">
+        <check>Are all required sections present?</check>
+        <check>Is each section sufficiently detailed?</check>
+        <check>Are prerequisites clearly stated?</check>
+        <check>Are all edge cases and error scenarios covered?</check>
+        <check>Are related documents properly cross-referenced?</check>
+      </category>
+      
+      <category name="xml_compliance">
+        <check>Is the XML well-formed and valid?</check>
+        <check>Does it follow the appropriate template structure?</check>
+        <check>Are CDATA sections used correctly for code?</check>
+        <check>Are attributes and elements used appropriately?</check>
+        <check>Is the encoding declaration present?</check>
+      </category>
+      
+      <category name="usability">
+        <check>Is the document easy to navigate?</check>
+        <check>Are instructions clear and actionable?</check>
+        <check>Is the technical level appropriate for the audience?</check>
+        <check>Are examples helpful and relevant?</check>
+        <check>Can another LLM easily parse and understand this document?</check>
+      </category>
+    </llm_review_checklist>
+  </content_quality_standards>
+
+  <manifest_integration>
+    <manifest_structure>
+      <description>manifest.json serves as central registry for all documentation</description>
+      <format>JSON array of document metadata objects</format>
+      <purpose>Enable documentation discovery and navigation</purpose>
+    </manifest_structure>
+
+    <manifest_entry_creation>
+      <user_preparation_commands>
+        <get_file_info>
+          <bash>stat &lt;path-to-project&gt;/claude-instructions/[DIRECTORY]/[FILENAME].xml</bash>
+        </get_file_info>
+        <get_file_size>
+          <bash>wc -c &lt;path-to-project&gt;/claude-instructions/[DIRECTORY]/[FILENAME].xml</bash>
+        </get_file_size>
+        <get_line_count>
+          <bash>wc -l &lt;path-to-project&gt;/claude-instructions/[DIRECTORY]/[FILENAME].xml</bash>
+        </get_line_count>
+      </user_preparation_commands>
+      
+      <llm_manifest_generation>
+        <analyze>Extract key metadata from document content</analyze>
+        <categorize>Determine appropriate tags and categories</categorize>
+        <generate>Create complete manifest entry in JSON format</generate>
+        <provide>Supply exact JSON to add to manifest.json</provide>
+      </llm_manifest_generation>
+      
+      <manifest_entry_template>
+        <![CDATA[
+{
+  "id": "[UNIQUE_ID]",
+  "filename": "[FILENAME].xml",
+  "path": "[DIRECTORY]/[FILENAME].xml",
+  "title": "[DOCUMENT_TITLE]",
+  "component": "[COMPONENT_NAME]",
+  "feature": "[FEATURE_NAME]",
+  "type": "[DOCUMENT_TYPE]",
+  "description": "[BRIEF_DESCRIPTION]",
+  "tags": ["tag1", "tag2", "tag3"],
+  "created": "[YYYY-MM-DD]",
+  "updated": "[YYYY-MM-DD]",
+  "author": "[AUTHOR_NAME]",
+  "status": "[STATUS]",
+  "related_documents": ["[DOC_ID_1]", "[DOC_ID_2]"]
+}
+        ]]>
+      </manifest_entry_template>
+      
+      <manifest_update_procedure>
+        <step order="1">User opens manifest.json for editing</step>
+        <step order="2">User adds comma after last entry in array</step>
+        <step order="3">User pastes LLM-generated manifest entry</step>
+        <step order="4">User saves manifest.json</step>
+        <step order="5">User validates JSON syntax</step>
+        <step order="6">User provides confirmation to LLM</step>
+      </manifest_update_procedure>
+      
+      <manifest_validation_commands>
+        <validate_json>
+          <bash>python3 -m json.tool &lt;path-to-project&gt;/claude-instructions/manifest.json</bash>
+          <purpose>Verify JSON syntax is valid</purpose>
+        </validate_json>
+        <check_entry>
+          <bash>grep -A 10 "[FILENAME]" &lt;path-to-project&gt;/claude-instructions/manifest.json</bash>
+          <purpose>Confirm entry was added correctly</purpose>
+        </check_entry>
+      </manifest_validation_commands>
+    </manifest_entry_creation>
+
+    <cross_reference_management>
+      <identify_related_documents>
+        <llm_analyzes>Document content to determine relationships</llm_analyzes>
+        <llm_suggests>Which existing documents should reference this new document</llm_suggests>
+        <llm_suggests>Which documents this new document should reference</llm_suggests>
+      </identify_related_documents>
+      
+      <update_references>
+        <in_new_document>
+          <add_section>related_documentation</add_section>
+          <add_references>
+            <reference_format>
+              <![CDATA[<reference type="[TYPE]" id="[DOC_ID]">[DOCUMENT_TITLE]</reference>]]>
+            </reference_format>
+          </add_references>
+        </in_new_document>
+        
+        <in_existing_documents>
+          <llm_provides>Exact XML to add to related documents</llm_provides>
+          <user_updates>Each related document with new cross-reference</user_updates>
+        </in_existing_documents>
+      </update_references>
+      
+      <reference_types>
+        <type name="prerequisite">Must be read before this document</type>
+        <type name="related">Covers related topic or component</type>
+        <type name="supersedes">This document replaces referenced document</type>
+        <type name="superseded_by">Referenced document replaces this one</type>
+        <type name="implementation">Implementation details for this specification</type>
+        <type name="specification">Specification for this implementation</type>
+      </reference_types>
+    </cross_reference_management>
+  </manifest_integration>
+
+  <quality_assurance_process>
+    <pre_publication_checklist>
+      <automated_checks>
+        <check name="xml_validation">
+          <command>xmllint --noout &lt;path-to-project&gt;/claude-instructions/[DIRECTORY]/[FILENAME].xml</command>
+          <pass_criteria>No output, exit code 0</pass_criteria>
+        </check>
+        
+        <check name="placeholder_detection">
+          <command>grep -c "$$.*$$" &lt;path-to-project&gt;/claude-instructions/[DIRECTORY]/[FILENAME].xml</command>
+          <pass_criteria>Count is 0</pass_criteria>
+        </check>
+        
+        <check name="required_sections">
+          <command>grep -c "&lt;metadata&gt;\|&lt;overview&gt;\|&lt;related_documentation&gt;" &lt;path-to-project&gt;/claude-instructions/[DIRECTORY]/[FILENAME].xml</command>
+          <pass_criteria>Count is 3 or more</pass_criteria>
+        </check>
+        
+        <check name="cdata_usage">
+          <command>grep "&lt;!$$CDATA$$" &lt;path-to-project&gt;/claude-instructions/[DIRECTORY]/[FILENAME].xml</command>
+          <pass_criteria>CDATA sections present if code examples exist</pass_criteria>
+        </check>
+      </automated_checks>
+      
+      <llm_final_review>
+        <review_completeness>All required sections present and detailed</review_completeness>
+        <review_accuracy>Technical details verified and current</review_accuracy>
+        <review_consistency>Formatting and terminology consistent throughout</review_consistency>
+        <review_integration>Cross-references accurate and manifest entry ready</review_integration>
+        <review_usability>Another LLM can parse and understand the document</review_usability>
+      </llm_final_review>
+      
+      <approval_criteria>
+        <criterion>All automated checks pass</criterion>
+        <criterion>LLM review complete with no outstanding issues</criterion>
+        <criterion>Manifest entry generated and validated</criterion>
+        <criterion>Cross-references identified and documented</criterion>
+        <criterion>User confirms all changes implemented</criterion>
+      </approval_criteria>
+    </pre_publication_checklist>
+
+    <error_correction_workflow>
+      <xml_syntax_errors>
+        <detection>xmllint reports validation errors</detection>
+        <user_reports>User provides xmllint error output to LLM</user_reports>
+        <llm_analyzes>Parse error messages to identify issues</llm_analyzes>
+        <llm_provides>Corrected XML for problematic sections</llm_provides>
+        <user_implements>User applies corrections</user_implements>
+        <re_validate>User re-runs xmllint to confirm fixes</re_validate>
+      </xml_syntax_errors>
+      
+      <content_gaps>
+        <detection>LLM identifies missing or incomplete sections during review</detection>
+        <llm_specifies>Exact content needed with examples</llm_specifies>
+        <user_adds>User adds missing content</user_adds>
+        <user_submits>User provides updated section for review</user_submits>
+        <llm_verifies>LLM confirms gap is addressed</llm_verifies>
+      </content_gaps>
+      
+      <technical_inaccuracies>
+        <detection>LLM or user identifies technical errors</detection>
+        <llm_researches>LLM provides correct technical information</llm_researches>
+        <user_corrects>User updates document with accurate information</user_corrects>
+        <llm_verifies>LLM confirms correction is accurate</llm_verifies>
+      </technical_inaccuracies>
+    </error_correction_workflow>
+  </quality_assurance_process>
+
+  <deployment_and_maintenance>
+    <deployment_verification>
+      <verification_commands>
+        <check_file_exists>
+          <bash>ls -la &lt;path-to-project&gt;/claude-instructions/[DIRECTORY]/[FILENAME].xml</bash>
+        </check_file_exists>
+        
+        <check_directory_structure>
+          <bash>tree &lt;path-to-project&gt;/claude-instructions/ -L 2</bash>
+        </check_directory_structure>
+        
+        <check_manifest_integration>
+          <bash>grep -A 5 -B 5 "[FILENAME]" &lt;path-to-project&gt;/claude-instructions/manifest.json</bash>
+        </check_manifest_integration>
+        
+        <check_file_permissions>
+          <bash>stat -c "%a %n" &lt;path-to-project&gt;/claude-instructions/[DIRECTORY]/[FILENAME].xml</bash>
+        </check_file_permissions>
+      </verification_commands>
+      
+      <llm_verification_process>
+        <analyze_output>Review user-provided command outputs</analyze_output>
+        <confirm_deployment>Verify file is in correct location with proper permissions</confirm_deployment>
+        <confirm_integration>Verify manifest entry is present and correct</confirm_integration>
+        <identify_issues>Flag any deployment problems with resolution steps</identify_issues>
+      </llm_verification_process>
+    </deployment_verification>
+
+    <maintenance_procedures>
+      <update_workflow>
+        <trigger>
+          <reason>Technical details changed</reason>
+          <reason>New information available</reason>
+          <reason>Errors or omissions discovered</reason>
+          <reason>Related systems updated</reason>
+        </trigger>
+        
+        <process>
+          <step order="1">User identifies what needs updating</step>
+          <step order="2">User creates backup of current version</step>
+          <step order="3">User requests LLM guidance on updates</step>
+          <step order="4">LLM provides specific update recommendations</step>
+          <step order="5">User implements updates</step>
+          <step order="6">Follow same review process as initial creation</step>
+          <step order="7">Update manifest.json with new timestamp</step>
+          <step order="8">Update version number in document metadata</step>
+        </process>
+      </update_workflow>
+      
+      <version_control>
+        <backup_before_changes>
+          <bash>cp &lt;path-to-project&gt;/claude-instructions/[DIRECTORY]/[FILENAME].xml &lt;path-to-project&gt;/claude-instructions/[DIRECTORY]/[FILENAME]_\$(date +%Y%m%d_%H%M%S).xml</bash>
+        </backup_before_changes>
+        
+        <git_integration_optional>
+          <initialize_repo>
+            <bash>cd &lt;path-to-project&gt;/claude-instructions/ &amp;&amp; git init</bash>
+          </initialize_repo>
+          <commit_changes>
+            <bash>git add [FILENAME].xml &amp;&amp; git commit -m "[COMMIT_MESSAGE]"</bash>
+          </commit_changes>
+          <view_history>
+            <bash>git log --oneline [FILENAME].xml</bash>
+          </view_history>
+        </git_integration_optional>
+        
+        <change_documentation>
+          <in_metadata>Update version number and last_updated date</in_metadata>
+          <in_comments>Add XML comment describing significant changes</in_comments>
+          <in_manifest>Update manifest.json entry with new timestamp</in_manifest>
+        </change_documentation>
+      </version_control>
+      
+      <deprecation_process>
+        <when_to_deprecate>
+          <reason>Document no longer relevant due to system changes</reason>
+          <reason>Document superseded by newer documentation</reason>
+          <reason>Component or feature removed from system</reason>
+        </when_to_deprecate>
+        
+        <deprecation_steps>
+          <step order="1">Update document status to "DEPRECATED" in metadata</step>
+          <step order="2">Add deprecation notice at top of document with reason and replacement</step>
+          <step order="3">Update manifest.json entry with deprecated status</step>
+          <step order="4">Add cross-reference to replacement document if applicable</step>
+          <step order="5">Keep document in place for historical reference</step>
+        </deprecation_steps>
+      </deprecation_process>
+    </maintenance_procedures>
+  </deployment_and_maintenance>
+
+  <success_metrics>
+    <documentation_quality_indicators>
+      <metric>
+        <name>Completeness</name>
+        <measurement>All required sections present and thoroughly documented</measurement>
+        <target>100% of required sections completed</target>
+      </metric>
+      
+      <metric>
+        <name>Accuracy</name>
+        <measurement>Technical details verified through testing and review</measurement>
+        <target>Zero technical errors reported post-publication</target>
+      </metric>
+      
+      <metric>
+        <name>Usability</name>
+        <measurement>Clear instructions that others can follow successfully</measurement>
+        <target>Users can complete tasks without additional clarification</target>
+      </metric>
+      
+      <metric>
+        <name>Maintainability</name>
+        <measurement>Easy to update when systems or requirements change</measurement>
+        <target>Updates completed within one review cycle</target>
+      </metric>
+      
+      <metric>
+        <name>LLM Parsability</name>
+        <measurement>Another LLM can understand and utilize the documentation</measurement>
+        <target>LLM can extract information without human clarification</target>
+      </metric>
+    </documentation_quality_indicators>
+    
+    <process_efficiency_measures>
+      <metric>
+        <name>Creation Speed</name>
+        <measurement>Time from need identification to publication</measurement>
+        <target>Simple docs in 1-2 hours, complex docs in 4-6 hours</target>
+      </metric>
+      
+      <metric>
+        <name>Review Cycles</name>
+        <measurement>Number of LLM review iterations needed for quality</measurement>
+        <target>2-3 review cycles for most documents</target>
+      </metric>
+      
+      <metric>
+        <name>Error Rate</name>
+        <measurement>Issues discovered after publication</measurement>
+        <target>Less than 5% of documents require post-publication corrections</target>
+      </metric>
+      
+      <metric>
+        <name>Template Reusability</name>
+        <measurement>Success rate of template usage across different components</measurement>
+        <target>Templates work without modification 80% of the time</target>
+      </metric>
+    </process_efficiency_measures>
+    
+    <collaboration_effectiveness>
+      <metric>
+        <name>Communication Clarity</name>
+        <measurement>How well LLM guidance is understood and implemented</measurement>
+        <target>User implements suggestions correctly on first attempt 90% of the time</target>
+      </metric>
+      
+      <metric>
+        <name>Feedback Integration</name>
+        <measurement>Success rate of implementing LLM suggestions</measurement>
+        <target>All LLM feedback addressed within same session</target>
+      </metric>
+      
+      <metric>
+        <name>Iteration Efficiency</name>
+        <measurement>Speed of refinement through review cycles</measurement>
+        <target>Each review cycle takes less time than the previous one</target>
+      </metric>
+    </collaboration_effectiveness>
+  </success_metrics>
+
+  <advanced_features>
+    <batch_documentation_creation>
+      <use_case>Creating multiple related documents simultaneously</use_case>
+      <process>
+        <step order="1">User identifies all documents needed for a feature or component</step>
+        <step order="2">LLM generates templates for all documents</step>
+        <step order="3">User creates all files at once</step>
+        <step order="4">User fills content across documents in logical order</step>
+        <step order="5">LLM reviews documents as a set for consistency</step>
+        <step order="6">Cross-references automatically generated between related docs</step>
+      </process>
+    </batch_documentation_creation>
+
+    <documentation_generation_from_code>
+      <use_case>Generating documentation from existing code or configurations</use_case>
+      <process>
+        <step order="1">User provides code snippets or configuration files to LLM</step>
+        <step order="2">LLM analyzes code structure and functionality</step>
+        <step order="3">LLM generates appropriate documentation template</step>
+        <step order="4">LLM pre-fills technical sections based on code analysis</step>
+        <step order="5">User reviews and enhances with business context</step>
+        <step order="6">Standard review process continues</step>
+      </process>
+    </documentation_generation_from_code>
+
+    <documentation_migration>
+      <use_case>Converting existing documentation to this XML framework</use_case>
+      <process>
+        <step order="1">User provides existing documentation to LLM</step>
+        <step order="2">LLM analyzes content and structure</step>
+        <step order="3">LLM determines appropriate document type and template</step>
+        <step order="4">LLM converts content to XML format</step>
+        <step order="5">User reviews conversion for accuracy</step>
+        <step order="6">Standard quality assurance process applied</step>
+      </process>
+    </documentation_migration>
+
+    <automated_cross_reference_validation>
+      <use_case>Ensuring all cross-references remain valid as documentation evolves</use_case>
+      <validation_script>
+        <description>Script to check all reference IDs exist in manifest</description>
+        <bash>
+          <![CDATA[
+#!/bin/bash
+# Validate cross-references in documentation
+cd <path-to-project>/claude-instructions/
+for file in \$(find . -name "*.xml"); do
+  echo "Checking \$file..."
+  grep -o 'id="[^"]*"' "\$file" | while read ref; do
+    ref_id=\$(echo \$ref | cut -d'"' -f2)
+    if ! grep -q "\"id\": \"\$ref_id\"" manifest.json; then
+      echo "  WARNING: Reference \$ref_id not found in manifest"
+    fi
+  done
+done
+          ]]>
+        </bash>
+      </validation_script>
+    </automated_cross_reference_validation>
+  </advanced_features>
+
+  <troubleshooting>
+    <common_issues>
+      <issue>
+        <problem>xmllint reports "parser error : Opening and ending tag mismatch"</problem>
+        <cause>Mismatched XML tags or incorrect nesting</cause>
+        <solution>
+          <step>Note the line number from xmllint error</step>
+          <step>Check that opening and closing tags match exactly</step>
+          <step>Verify proper nesting hierarchy</step>
+          <step>Use editor with XML syntax highlighting to identify mismatches</step>
+        </solution>
+      </issue>
+      
+      <issue>
+        <problem>Code examples not displaying correctly</problem>
+        <cause>Special characters not properly escaped or CDATA not used</cause>
+        <solution>
+          <step>Wrap all code examples in CDATA sections</step>
+          <step>Format: &lt;![CDATA[ code here ]]&gt;</step>
+          <step>Ensure CDATA opening and closing are on separate lines from code</step>
+        </solution>
+      </issue>
+      
+      <issue>
+        <problem>Manifest.json syntax error after adding entry</problem>
+        <cause>Missing comma, trailing comma, or malformed JSON</cause>
+        <solution>
+          <step>Run: python3 -m json.tool manifest.json</step>
+          <step>Error message will indicate line number of issue</step>
+          <step>Common fixes: add comma after previous entry, remove trailing comma before closing bracket</step>
+          <step>Validate JSON structure matches template exactly</step>
+        </solution>
+      </issue>
+      
+      <issue>
+        <problem>Placeholders still present after completion</problem>
+        <cause>Incomplete content filling</cause>
+        <solution>
+          <step>Run: grep -n "$$.*$$" [FILENAME].xml</step>
+          <step>Review each line number reported</step>
+          <step>Replace all [PLACEHOLDER] text with actual content</step>
+          <step>Re-run grep to confirm all placeholders removed</step>
+        </solution>
+      </issue>
+    </common_issues>
+
+    <llm_assistance_requests>
+      <when_to_ask>
+        <scenario>Unsure which document type to use</scenario>
+        <scenario>Need help structuring complex technical content</scenario>
+        <scenario>Unclear how to resolve validation errors</scenario>
+        <scenario>Need examples for specific component type</scenario>
+        <scenario>Unsure about cross-referencing strategy</scenario>
+      </when_to_ask>
+      
+      <how_to_ask>
+        <provide>Specific question or problem description</provide>
+        <provide>Relevant context (component, feature, document type)</provide>
+        <provide>Error messages or validation output if applicable</provide>
+        <provide>What you've already tried</provide>
+      </how_to_ask>
+    </llm_assistance_requests>
+  </troubleshooting>
+
+  <related_documentation>
+    <reference type="process">MANIFEST.xml - Manifest management procedures for integrating new documentation</reference>
+    <reference type="framework">This document serves as the foundation for all documentation creation</reference>
+    <reference type="customization">Projects should create COMPONENT_TAXONOMY.xml to define their specific components</reference>
+    <reference type="standards">Projects should create DOCUMENTATION_STANDARDS.xml for project-specific conventions</reference>
+  </related_documentation>
+
+  <final_notes>
+    <interaction_model>LLM provides guidance and templates, user creates and manages files through bash commands</interaction_model>
+    <collaborative_approach>Success depends on iterative collaboration between LLM analysis and user implementation</collaborative_approach>
+    <quality_focus>Emphasis on thorough review and validation before publication</quality_focus>
+    <framework_adaptability>Core framework is universal, customizable modules adapt to specific project needs</framework_adaptability>
+    <llm_optimization>XML structure enables precise parsing and generation by AI systems</llm_optimization>
+    <maintenance_consideration>Documentation designed for easy updates as systems evolve</maintenance_consideration>
+    <extensibility>Framework can be extended with custom document types, sections, and validation rules</extensibility>
+  </final_notes>
+</documentation_creation_guide>

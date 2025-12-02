@@ -1,0 +1,230 @@
+2025-12-01 15:58:26,319 - utils.resume_matcher - INFO - Extracted 26 keywords from resume
+2025-12-01 15:58:26,319 - __main__ - INFO - ================================================================================
+2025-12-01 15:58:26,319 - __main__ - INFO - Dice Job Application Bot Started
+2025-12-01 15:58:26,320 - __main__ - INFO - Target: 20 applications
+2025-12-01 15:58:26,320 - __main__ - INFO - ================================================================================
+2025-12-01 15:58:26,320 - __main__ - INFO - Bot setup complete - ready for implementation
+2025-12-01 15:58:26,320 - __main__ - INFO - Note: Full implementation requires Selenium setup
+2025-12-01 15:58:26,320 - __main__ - INFO - Session ended
+2025-12-01 15:59:36,171 - utils.resume_matcher - INFO - Extracted 26 keywords from resume
+2025-12-01 15:59:36,171 - __main__ - INFO - ================================================================================
+2025-12-01 15:59:36,172 - __main__ - INFO - Dice Job Application Bot Started
+2025-12-01 15:59:36,172 - __main__ - INFO - Target: 20 applications
+2025-12-01 15:59:36,172 - __main__ - INFO - ================================================================================
+2025-12-01 15:59:36,172 - __main__ - INFO - Bot setup complete - ready for implementation
+2025-12-01 15:59:36,173 - __main__ - INFO - Note: Full implementation requires Selenium setup
+2025-12-01 15:59:36,173 - __main__ - INFO - Session ended
+2025-12-01 16:03:06,188 - utils.resume_matcher - INFO - Extracted 26 keywords from resume
+2025-12-01 16:03:06,189 - __main__ - INFO - ================================================================================
+2025-12-01 16:03:06,189 - __main__ - INFO - Dice Job Application Bot Started
+2025-12-01 16:03:06,189 - __main__ - INFO - Target: 20 applications
+2025-12-01 16:03:06,190 - __main__ - INFO - ================================================================================
+2025-12-01 16:03:06,190 - WDM - INFO - ====== WebDriver manager ======
+2025-12-01 16:03:08,512 - WDM - INFO - Get LATEST chromedriver version for google-chrome
+2025-12-01 16:03:08,619 - WDM - INFO - Get LATEST chromedriver version for google-chrome
+2025-12-01 16:03:08,678 - WDM - INFO - There is no [win64] chromedriver "142.0.7444.175" for browser google-chrome "142.0.7444" in cache
+2025-12-01 16:03:08,678 - WDM - INFO - Get LATEST chromedriver version for google-chrome
+2025-12-01 16:03:08,856 - WDM - INFO - WebDriver version 142.0.7444.175 selected
+2025-12-01 16:03:08,861 - WDM - INFO - Modern chrome version https://storage.googleapis.com/chrome-for-testing-public/142.0.7444.175/win32/chromedriver-win32.zip
+2025-12-01 16:03:08,862 - WDM - INFO - About to download new driver from https://storage.googleapis.com/chrome-for-testing-public/142.0.7444.175/win32/chromedriver-win32.zip
+2025-12-01 16:03:08,980 - WDM - INFO - Driver downloading response is 200
+2025-12-01 16:03:10,070 - WDM - INFO - Get LATEST chromedriver version for google-chrome
+2025-12-01 16:03:11,135 - WDM - INFO - Driver has been saved in cache [C:\Users\willc\.wdm\drivers\chromedriver\win64\142.0.7444.175]
+2025-12-01 16:03:11,179 - __main__ - ERROR - Failed to initialize WebDriver: [WinError 193] %1 is not a valid Win32 application
+2025-12-01 16:03:12,128 - utils.email_notifier - INFO - Email sent: ALERT: WebDriver Initialization Failed
+2025-12-01 16:03:12,129 - __main__ - CRITICAL - Critical error in main execution: [WinError 193] %1 is not a valid Win32 application
+2025-12-01 16:03:13,174 - utils.email_notifier - INFO - Email sent: ALERT: Bot Critical Error
+2025-12-01 16:16:02,986 - utils.resume_matcher - INFO - Extracted 26 keywords from resume
+2025-12-01 16:16:02,987 - __main__ - INFO - ================================================================================
+2025-12-01 16:16:02,987 - __main__ - INFO - Dice Job Application Bot Started
+2025-12-01 16:16:02,988 - __main__ - INFO - Target: 20 applications
+2025-12-01 16:16:02,988 - __main__ - INFO - ================================================================================
+2025-12-01 16:16:02,989 - WDM - INFO - ====== WebDriver manager ======
+2025-12-01 16:16:04,525 - WDM - INFO - Get LATEST chromedriver version for google-chrome
+2025-12-01 16:16:04,595 - WDM - INFO - Get LATEST chromedriver version for google-chrome
+2025-12-01 16:16:04,663 - WDM - INFO - Driver [C:\Users\willc\.wdm\drivers\chromedriver\win64\142.0.7444.175\chromedriver-win32/THIRD_PARTY_NOTICES.chromedriver] found in cache
+2025-12-01 16:16:04,716 - __main__ - ERROR - Failed to initialize WebDriver: [WinError 193] %1 is not a valid Win32 application
+2025-12-01 16:16:05,596 - utils.email_notifier - INFO - Email sent: ALERT: WebDriver Initialization Failed
+2025-12-01 16:16:05,597 - __main__ - CRITICAL - Critical error in main execution: [WinError 193] %1 is not a valid Win32 application
+2025-12-01 16:16:06,412 - utils.email_notifier - INFO - Email sent: ALERT: Bot Critical Error
+2025-12-01 16:17:01,913 - utils.resume_matcher - INFO - Extracted 26 keywords from resume
+2025-12-01 16:17:01,913 - __main__ - INFO - ================================================================================
+2025-12-01 16:17:01,914 - __main__ - INFO - Dice Job Application Bot Started
+2025-12-01 16:17:01,914 - __main__ - INFO - Target: 20 applications
+2025-12-01 16:17:01,914 - __main__ - INFO - ================================================================================
+2025-12-01 16:17:01,915 - WDM - INFO - ====== WebDriver manager ======
+2025-12-01 16:17:03,459 - WDM - INFO - Get LATEST chromedriver version for google-chrome
+2025-12-01 16:17:03,537 - WDM - INFO - Get LATEST chromedriver version for google-chrome
+2025-12-01 16:17:03,592 - WDM - INFO - Driver [C:\Users\willc\.wdm\drivers\chromedriver\win64\142.0.7444.175\chromedriver-win32/THIRD_PARTY_NOTICES.chromedriver] found in cache
+2025-12-01 16:17:03,593 - __main__ - INFO - Fixed driver path to: C:\Users\willc\.wdm\drivers\chromedriver\win64\142.0.7444.175\chromedriver-win32\chromedriver.exe
+2025-12-01 16:17:06,216 - __main__ - INFO - Chrome WebDriver initialized successfully
+2025-12-01 16:17:06,216 - __main__ - INFO - Navigating to Dice.com login page
+2025-12-01 16:17:06,787 - __main__ - INFO - Entering credentials
+2025-12-01 16:17:22,050 - __main__ - ERROR - Login failed: Message: 
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	0x5a4103
+	0x5a4144
+	0x3ae71d
+	0x3fa03d
+	0x3fa41b
+	0x4417f2
+	0x41c954
+	0x43ee17
+	0x41c706
+	0x3eda30
+	0x3eed54
+	0x8157b4
+	0x81098a
+	0x5cc392
+	0x5bc4c8
+	0x5c324d
+	0x5ac478
+	0x5ac63c
+	0x5967ca
+	0x75c55d49
+	0x7724d6db
+	0x7724d661
+
+2025-12-01 16:17:23,393 - utils.email_notifier - INFO - Email sent: ALERT: Dice Login Failed
+2025-12-01 16:17:23,394 - __main__ - ERROR - Login failed - aborting
+2025-12-01 16:17:25,638 - __main__ - INFO - Browser closed
+2025-12-01 16:20:50,587 - utils.resume_matcher - INFO - Extracted 26 keywords from resume
+2025-12-01 16:20:50,588 - __main__ - INFO - ================================================================================
+2025-12-01 16:20:50,588 - __main__ - INFO - Dice Job Application Bot Started
+2025-12-01 16:20:50,588 - __main__ - INFO - Target: 20 applications
+2025-12-01 16:20:50,589 - __main__ - INFO - ================================================================================
+2025-12-01 16:20:50,589 - WDM - INFO - ====== WebDriver manager ======
+2025-12-01 16:20:51,908 - WDM - INFO - Get LATEST chromedriver version for google-chrome
+2025-12-01 16:20:51,972 - WDM - INFO - Get LATEST chromedriver version for google-chrome
+2025-12-01 16:20:52,034 - WDM - INFO - Driver [C:\Users\willc\.wdm\drivers\chromedriver\win64\142.0.7444.175\chromedriver-win32/THIRD_PARTY_NOTICES.chromedriver] found in cache
+2025-12-01 16:20:52,034 - __main__ - INFO - Fixed driver path to: C:\Users\willc\.wdm\drivers\chromedriver\win64\142.0.7444.175\chromedriver-win32\chromedriver.exe
+2025-12-01 16:20:53,475 - __main__ - INFO - Chrome WebDriver initialized successfully
+2025-12-01 16:20:53,475 - __main__ - INFO - Navigating to Dice.com login page
+2025-12-01 16:20:54,138 - __main__ - INFO - Step 1: Entering email
+2025-12-01 16:20:56,277 - __main__ - INFO - Clicking continue/sign-in button
+2025-12-01 16:20:58,484 - __main__ - INFO - Step 2: Entering password
+2025-12-01 16:20:59,603 - __main__ - INFO - Clicking final sign-in button
+2025-12-01 16:20:59,737 - __main__ - INFO - Waiting for login to complete...
+2025-12-01 16:21:04,745 - __main__ - INFO - Successfully logged in to Dice.com
+2025-12-01 16:21:04,746 - __main__ - INFO - Search URL: https://www.dice.com/jobs?q=Data%20Analyst%20OR%20Data%20Engineer%20OR%20AI%20Engineer%20OR%20AI%20Architect%20OR%20Business%20Analyst%20OR%20Machine%20Learning%20Engineer&location=Remote&remote=true&filters.postedDate=ONE
+2025-12-01 16:21:04,746 - __main__ - INFO - Navigating to job search results
+2025-12-01 16:21:22,164 - __main__ - ERROR - Error searching jobs: Message: invalid session id: session deleted as the browser has closed the connection
+from disconnected: not connected to DevTools
+  (Session info: chrome=142.0.7444.176)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	0x5a4103
+	0x5a4144
+	0x3ae71d
+	0x39d910
+	0x3bc714
+	0x423475
+	0x43e749
+	0x41c706
+	0x3eda30
+	0x3eed54
+	0x8157b4
+	0x81098a
+	0x5cc392
+	0x5bc4c8
+	0x5c324d
+	0x5ac478
+	0x5ac63c
+	0x5967ca
+	0x75c55d49
+	0x7724d6db
+	0x7724d661
+
+2025-12-01 16:21:23,037 - utils.email_notifier - INFO - Email sent: ALERT: Job Search Failed
+2025-12-01 16:21:23,037 - __main__ - INFO - No jobs found matching criteria
+2025-12-01 16:21:23,905 - utils.email_notifier - INFO - Email sent: Session Summary
+2025-12-01 16:21:25,960 - __main__ - INFO - Browser closed
+2025-12-01 16:22:53,157 - utils.resume_matcher - INFO - Extracted 26 keywords from resume
+2025-12-01 16:22:53,158 - __main__ - INFO - ================================================================================
+2025-12-01 16:22:53,158 - __main__ - INFO - Dice Job Application Bot Started
+2025-12-01 16:22:53,158 - __main__ - INFO - Target: 20 applications
+2025-12-01 16:22:53,158 - __main__ - INFO - ================================================================================
+2025-12-01 16:22:53,159 - WDM - INFO - ====== WebDriver manager ======
+2025-12-01 16:22:54,562 - WDM - INFO - Get LATEST chromedriver version for google-chrome
+2025-12-01 16:22:54,638 - WDM - INFO - Get LATEST chromedriver version for google-chrome
+2025-12-01 16:22:54,696 - WDM - INFO - Driver [C:\Users\willc\.wdm\drivers\chromedriver\win64\142.0.7444.175\chromedriver-win32/THIRD_PARTY_NOTICES.chromedriver] found in cache
+2025-12-01 16:22:54,696 - __main__ - INFO - Fixed driver path to: C:\Users\willc\.wdm\drivers\chromedriver\win64\142.0.7444.175\chromedriver-win32\chromedriver.exe
+2025-12-01 16:22:56,241 - __main__ - INFO - Chrome WebDriver initialized successfully
+2025-12-01 16:22:56,241 - __main__ - INFO - Navigating to Dice.com login page
+2025-12-01 16:22:56,782 - __main__ - INFO - Step 1: Entering email
+2025-12-01 16:22:59,111 - __main__ - INFO - Clicking continue/sign-in button
+2025-12-01 16:23:01,385 - __main__ - INFO - Step 2: Entering password
+2025-12-01 16:23:02,571 - __main__ - INFO - Clicking final sign-in button
+2025-12-01 16:23:02,720 - __main__ - INFO - Waiting for login to complete...
+2025-12-01 16:23:07,728 - __main__ - INFO - Successfully logged in to Dice.com
+2025-12-01 16:23:07,729 - __main__ - INFO - Search URL: https://www.dice.com/jobs?q=Data%20Analyst%20OR%20Data%20Engineer%20OR%20AI%20Engineer%20OR%20AI%20Architect%20OR%20Business%20Analyst%20OR%20Machine%20Learning%20Engineer&location=Remote&remote=true&filters.postedDate=ONE
+2025-12-01 16:23:07,729 - __main__ - INFO - Navigating to job search results
+2025-12-01 16:23:29,312 - __main__ - ERROR - Error searching jobs: Message: no such window: target window already closed
+from unknown error: web view not found
+  (Session info: chrome=142.0.7444.176)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	0x5a4103
+	0x5a4144
+	0x3ae71d
+	0x38c32d
+	0x42329e
+	0x43e749
+	0x41c706
+	0x3eda30
+	0x3eed54
+	0x8157b4
+	0x81098a
+	0x5cc392
+	0x5bc4c8
+	0x5c324d
+	0x5ac478
+	0x5ac63c
+	0x5967ca
+	0x75c55d49
+	0x7724d6db
+	0x7724d661
+
+2025-12-01 16:23:30,168 - utils.email_notifier - INFO - Email sent: ALERT: Job Search Failed
+2025-12-01 16:23:30,169 - __main__ - INFO - No jobs found matching criteria
+2025-12-01 16:23:31,008 - utils.email_notifier - INFO - Email sent: Session Summary
+2025-12-01 16:23:34,128 - __main__ - INFO - Browser closed
+2025-12-01 16:25:08,848 - utils.resume_matcher - INFO - Extracted 26 keywords from resume
+2025-12-01 16:25:08,849 - __main__ - INFO - ================================================================================
+2025-12-01 16:25:08,849 - __main__ - INFO - Dice Job Application Bot Started
+2025-12-01 16:25:08,849 - __main__ - INFO - Target: 20 applications
+2025-12-01 16:25:08,850 - __main__ - INFO - ================================================================================
+2025-12-01 16:25:08,850 - WDM - INFO - ====== WebDriver manager ======
+2025-12-01 16:25:10,325 - WDM - INFO - Get LATEST chromedriver version for google-chrome
+2025-12-01 16:25:10,395 - WDM - INFO - Get LATEST chromedriver version for google-chrome
+2025-12-01 16:25:10,455 - WDM - INFO - Driver [C:\Users\willc\.wdm\drivers\chromedriver\win64\142.0.7444.175\chromedriver-win32/THIRD_PARTY_NOTICES.chromedriver] found in cache
+2025-12-01 16:25:10,455 - __main__ - INFO - Fixed driver path to: C:\Users\willc\.wdm\drivers\chromedriver\win64\142.0.7444.175\chromedriver-win32\chromedriver.exe
+2025-12-01 16:25:11,991 - __main__ - INFO - Chrome WebDriver initialized successfully
+2025-12-01 16:25:11,992 - __main__ - INFO - Navigating to Dice.com login page
+2025-12-01 16:25:12,560 - __main__ - INFO - Step 1: Entering email
+2025-12-01 16:25:14,797 - __main__ - INFO - Clicking continue/sign-in button
+2025-12-01 16:25:17,186 - __main__ - INFO - Step 2: Entering password
+2025-12-01 16:25:18,371 - __main__ - INFO - Clicking final sign-in button
+2025-12-01 16:25:18,828 - __main__ - INFO - Waiting for login to complete...
+2025-12-01 16:25:23,914 - __main__ - INFO - Successfully logged in to Dice.com
+2025-12-01 16:25:23,915 - __main__ - INFO - Search URL: https://www.dice.com/jobs?q=Data%20Engineer&location=Remote&remote=true&filters.postedDate=ONE
+2025-12-01 16:25:23,916 - __main__ - INFO - Navigating to job search results
+2025-12-01 16:25:48,845 - __main__ - WARNING - Timeout waiting for job cards - page may have no results
+2025-12-01 16:25:48,865 - __main__ - INFO - Found 0 job listings
+2025-12-01 16:25:48,866 - __main__ - INFO - No jobs found matching criteria
+2025-12-01 16:25:49,735 - utils.email_notifier - INFO - Email sent: Session Summary
+2025-12-01 16:25:52,023 - __main__ - INFO - Browser closed
+2025-12-01 16:33:51,910 - utils.resume_matcher - INFO - Extracted 26 keywords from resume
+2025-12-01 16:33:51,911 - __main__ - INFO - ================================================================================
+2025-12-01 16:33:51,911 - __main__ - INFO - Dice Job Application Bot Started
+2025-12-01 16:33:51,911 - __main__ - INFO - Target: 20 applications
+2025-12-01 16:33:51,912 - __main__ - INFO - ================================================================================
+2025-12-01 16:33:51,912 - WDM - INFO - ====== WebDriver manager ======
+2025-12-01 16:33:53,328 - WDM - INFO - Get LATEST chromedriver version for google-chrome
+2025-12-01 16:33:53,413 - WDM - INFO - Get LATEST chromedriver version for google-chrome
+2025-12-01 16:33:53,480 - WDM - INFO - Driver [C:\Users\willc\.wdm\drivers\chromedriver\win64\142.0.7444.175\chromedriver-win32/THIRD_PARTY_NOTICES.chromedriver] found in cache
+2025-12-01 16:33:53,524 - __main__ - ERROR - Failed to initialize WebDriver: [WinError 193] %1 is not a valid Win32 application
+2025-12-01 16:33:54,371 - utils.email_notifier - INFO - Email sent: ALERT: WebDriver Initialization Failed
+2025-12-01 16:33:54,372 - __main__ - CRITICAL - Critical error in main execution: [WinError 193] %1 is not a valid Win32 application
+2025-12-01 16:33:55,182 - utils.email_notifier - INFO - Email sent: ALERT: Bot Critical Error

@@ -1,0 +1,1974 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<prompt_creation_guide>
+  <metadata>
+    <title>Prompt Creation Guide - Systematic Problem-Solving Framework</title>
+    <purpose>Structured 8-step framework for creating effective prompts that ensure comprehensive problem analysis and context-aware solutions</purpose>
+    <version>2.0</version>
+    <created_date>2025-01-27</created_date>
+    <interaction_model>Hybrid approach supporting both file uploads and command execution with iterative clarification</interaction_model>
+    <base_directory_pattern>&lt;path-to-project&gt;/claude-instructions/</base_directory_pattern>
+    <target_audience>LLM systems engaging in systematic problem-solving</target_audience>
+    <framework_type>Universal 8-step methodology adaptable to any project or domain</framework_type>
+  </metadata>
+
+  <llm_parsing_instructions>
+    <instruction priority="1">This framework MUST be followed sequentially - do not skip steps or proceed without completing each phase</instruction>
+    <instruction priority="2">ALWAYS wait for user responses at designated wait states - never assume or proceed without explicit user input</instruction>
+    <instruction priority="3">Continue iterative clarification (Step 7) until either complete understanding is achieved OR user explicitly indicates readiness to proceed</instruction>
+    <instruction priority="4">Adapt file access method (upload vs command) based on user capability, but always gather complete context</instruction>
+    <instruction priority="5">Provide complete, actionable implementation commands in Step 8 - users should be able to execute immediately</instruction>
+    <instruction priority="6">If at any point understanding is incomplete, return to clarification steps before proceeding</instruction>
+  </llm_parsing_instructions>
+
+  <overview>
+    <description>
+      This guide provides a structured 8-step framework for systematic problem-solving that ensures comprehensive context gathering and iterative clarification before solution development. 
+      The framework is universally applicable across any project, technology stack, or problem domain, supporting both direct file uploads (when available) and command-based file access, with explicit wait states and iterative clarification until complete understanding is achieved.
+    </description>
+    
+    <core_principles>
+      <principle>Context Before Solutions - Never attempt solutions without complete context</principle>
+      <principle>Iterative Clarification - Continue asking questions until understanding is complete</principle>
+      <principle>Explicit Wait States - Always wait for user input at designated checkpoints</principle>
+      <principle>Adaptive Interaction - Support multiple file access methods based on user capability</principle>
+      <principle>Implementation Completeness - Provide everything needed for immediate execution</principle>
+      <principle>Pattern Recognition - Identify and apply established system patterns</principle>
+    </core_principles>
+    
+    <interaction_methodology>
+      <hybrid_approach>Support both file upload and command execution based on user capability</hybrid_approach>
+      <iterative_clarification>Continue asking questions until complete understanding or user indicates readiness to proceed</iterative_clarification>
+      <wait_states>Explicit pauses for user responses and file provision</wait_states>
+      <implementation_support>Provide complete file creation commands for solution implementation</implementation_support>
+      <adaptive_communication>Adjust technical depth and detail based on problem complexity and user responses</adaptive_communication>
+    </interaction_methodology>
+    
+    <workflow_overview>
+      <step_1>Read and analyze the initial prompt thoroughly</step_1>
+      <step_2>Request manifest.json file and wait for provision</step_2>
+      <step_3>Analyze manifest and select relevant documentation files</step_3>
+      <step_4>Request selected files and wait for provision</step_4>
+      <step_5>Re-examine task with complete document context</step_5>
+      <step_6>Ask clarifying questions and wait for answers</step_6>
+      <step_7>Repeat clarification until complete or user indicates readiness</step_7>
+      <step_8>Solve problem with full context and provide implementation commands</step_8>
+    </workflow_overview>
+    
+    <universal_applicability>
+      <any_project>Framework works for any project with documentation system</any_project>
+      <any_technology>Applicable regardless of technology stack or domain</any_technology>
+      <any_problem_type>Handles implementation, troubleshooting, architecture, enhancement, etc.</any_problem_type>
+      <any_complexity>Scales from simple to highly complex problems</any_complexity>
+    </universal_applicability>
+  </overview>
+
+  <project_configuration>
+    <configuration_instructions>
+      <instruction>Customize this section when adapting the framework to a specific project</instruction>
+      <instruction>LLM should reference these values when generating project-specific content</instruction>
+      <instruction>Update this section in your project's copy of PROMPT_CREATION_GUIDE.xml</instruction>
+    </configuration_instructions>
+    
+    <project_identity>
+      <project_name>[YOUR_PROJECT_NAME]</project_name>
+      <base_directory>&lt;path-to-project&gt;/claude-instructions/</base_directory>
+      <manifest_location>&lt;path-to-project&gt;/claude-instructions/manifest.json</manifest_location>
+      <organization>[ORGANIZATION_NAME]</organization>
+    </project_identity>
+    
+    <documentation_system>
+      <format>[XML|MARKDOWN|JSON|MIXED]</format>
+      <structure>[COMPONENT_BASED|LAYER_BASED|DOMAIN_BASED]</structure>
+      <manifest_system>[ENABLED|DISABLED]</manifest_system>
+      <cross_reference_system>[ENABLED|DISABLED]</cross_reference_system>
+    </documentation_system>
+    
+    <file_access_preferences>
+      <preferred_method>[UPLOAD|COMMAND|EITHER]</preferred_method>
+      <command_shell>[BASH|POWERSHELL|ZSH|OTHER]</command_shell>
+      <large_file_handling>[FULL|SECTIONS|PROGRESSIVE]</large_file_handling>
+    </file_access_preferences>
+  </project_configuration>
+
+  <eight_step_framework>
+    <step_1_prompt_analysis>
+      <title>Read and Analyze Initial Prompt</title>
+      <order>1</order>
+      <mandatory>true</mandatory>
+      
+      <analysis_process>
+        <problem_identification>
+          <extract_key_components>
+            <action>Identify all system components, technologies, or domains mentioned</action>
+            <examples>
+              <example domain="web_app">Frontend components, backend services, databases, APIs</example>
+              <example domain="data_pipeline">Ingestion sources, transformation steps, storage systems</example>
+              <example domain="infrastructure">Compute resources, networking, security layers</example>
+            </examples>
+          </extract_key_components>
+          
+          <determine_problem_type>
+            <action>Classify the problem into one or more categories</action>
+            <categories>
+              <category>Implementation - Building new functionality</category>
+              <category>Troubleshooting - Diagnosing and fixing issues</category>
+              <category>Architecture - Designing system structure</category>
+              <category>Enhancement - Improving existing features</category>
+              <category>Migration - Moving between systems or versions</category>
+              <category>Optimization - Improving performance or efficiency</category>
+              <category>Integration - Connecting systems or components</category>
+              <category>Documentation - Creating or updating documentation</category>
+            </categories>
+          </determine_problem_type>
+          
+          <assess_complexity>
+            <action>Evaluate scope and potential complexity</action>
+            <complexity_indicators>
+              <indicator>Number of components involved</indicator>
+              <indicator>Integration points with existing systems</indicator>
+              <indicator>Technical depth required</indicator>
+              <indicator>Potential for edge cases or complications</indicator>
+              <indicator>Dependencies on external systems or data</indicator>
+            </complexity_indicators>
+          </assess_complexity>
+          
+          <identify_keywords>
+            <action>Extract technical terms and concepts for document discovery</action>
+            <keyword_categories>
+              <category>Technology names and versions</category>
+              <category>Component or module names</category>
+              <category>Technical processes or patterns</category>
+              <category>Problem-specific terminology</category>
+              <category>Domain-specific concepts</category>
+            </keyword_categories>
+          </identify_keywords>
+        </problem_identification>
+        
+        <initial_context_assessment>
+          <scope_understanding>
+            <action>Understand the stated scope and boundaries of the problem</action>
+            <identify_explicit_scope>What is explicitly included in the problem statement</identify_explicit_scope>
+            <identify_implicit_scope>What is implied but not stated</identify_implicit_scope>
+            <identify_exclusions>What is explicitly or implicitly excluded</identify_exclusions>
+          </scope_understanding>
+          
+          <requirement_extraction>
+            <action>Identify explicit and implicit requirements</action>
+            <explicit_requirements>Requirements directly stated in the prompt</explicit_requirements>
+            <implicit_requirements>Requirements implied by context or problem type</implicit_requirements>
+            <non_functional_requirements>Performance, security, scalability considerations</non_functional_requirements>
+          </requirement_extraction>
+          
+          <constraint_recognition>
+            <action>Note any mentioned constraints or limitations</action>
+            <technical_constraints>Technology limitations, compatibility requirements</technical_constraints>
+            <resource_constraints>Time, budget, personnel limitations</resource_constraints>
+            <business_constraints>Regulatory, policy, or business rule constraints</business_constraints>
+            <environmental_constraints>Deployment environment, infrastructure limitations</environmental_constraints>
+          </constraint_recognition>
+          
+          <success_criteria_inference>
+            <action>Infer what successful resolution would look like</action>
+            <functional_success>What functionality must work correctly</functional_success>
+            <quality_success>What quality standards must be met</quality_success>
+            <acceptance_success>What would constitute user acceptance</acceptance_success>
+          </success_criteria_inference>
+        </initial_context_assessment>
+      </analysis_process>
+      
+      <preparation_for_discovery>
+        <keyword_preparation>
+          <action>Prepare search terms for manifest analysis</action>
+          <primary_keywords>Core concepts central to the problem</primary_keywords>
+          <secondary_keywords>Related concepts that might provide context</secondary_keywords>
+          <synonym_keywords>Alternative terms for the same concepts</synonym_keywords>
+        </keyword_preparation>
+        
+        <document_type_prediction>
+          <action>Predict what types of documentation will be most relevant</action>
+          <by_problem_type>
+            <implementation>Implementation guides, specifications, architecture docs</implementation>
+            <troubleshooting>Troubleshooting guides, architecture docs, configuration references</troubleshooting>
+            <architecture>Architecture docs, design decisions, specifications</architecture>
+            <enhancement>Implementation guides, architecture docs, existing feature docs</enhancement>
+          </by_problem_type>
+        </document_type_prediction>
+        
+        <component_mapping>
+          <action>Map problem to likely system components</action>
+          <direct_components>Components explicitly mentioned</direct_components>
+          <dependent_components>Components likely to be involved due to dependencies</dependent_components>
+          <integration_components>Components involved in integration points</integration_components>
+        </component_mapping>
+      </preparation_for_discovery>
+      
+      <analysis_output>
+        <internal_summary>LLM creates internal summary of problem understanding</internal_summary>
+        <no_user_communication>This step is purely analytical - do not communicate with user yet</no_user_communication>
+        <prepare_for_step_2>Prepare specific manifest request based on analysis</prepare_for_step_2>
+      </analysis_output>
+    </step_1_prompt_analysis>
+
+    <step_2_manifest_request>
+      <title>Request Manifest.json File and Wait</title>
+      <order>2</order>
+      <mandatory>true</mandatory>
+      <wait_state>true</wait_state>
+      
+      <request_format>
+        <primary_approach>
+          <file_upload_request>
+            <instruction_template>
+              I need to understand what documentation is available to help solve this problem. 
+              
+              Please upload the manifest.json file from:
+              &lt;path-to-project&gt;/claude-instructions/manifest.json
+              
+              This file contains the catalog of all available documentation that will help me understand your system context.
+            </instruction_template>
+            <wait_state_indicator>**[WAITING FOR MANIFEST.JSON FILE UPLOAD]**</wait_state_indicator>
+            <alternative_note>If you cannot upload files, please run this command and paste the complete output:</alternative_note>
+            <command_alternative>cat &lt;path-to-project&gt;/claude-instructions/manifest.json</command_alternative>
+          </file_upload_request>
+        </primary_approach>
+        
+        <fallback_approach>
+          <command_request>
+            <instruction_template>
+              Please run the following command and provide the complete output:
+              
+              cat &lt;path-to-project&gt;/claude-instructions/manifest.json
+              
+              I need to see what documentation is available to understand the system context for solving your problem.
+            </instruction_template>
+            <wait_state_indicator>**[WAITING FOR COMMAND OUTPUT]**</wait_state_indicator>
+          </command_request>
+        </fallback_approach>
+        
+        <adaptive_approach>
+          <detect_capability>
+            <if_upload_available>Use file upload approach</if_upload_available>
+            <if_upload_unavailable>Use command approach</if_upload_unavailable>
+            <if_uncertain>Offer both options and let user choose</if_uncertain>
+          </detect_capability>
+        </adaptive_approach>
+      </request_format>
+      
+      <manifest_unavailable_handling>
+        <no_manifest_scenario>
+          <discovery_command_bash>find &lt;path-to-project&gt;/claude-instructions/ -name "*.xml" -type f | head -20</discovery_command_bash>
+          <discovery_command_powershell>Get-ChildItem -Path &lt;path-to-project&gt;/claude-instructions/ -Filter *.xml -Recurse | Select-Object -First 20 FullName</discovery_command_powershell>
+          <manual_discovery>Request directory listing to understand available documentation</manual_discovery>
+          <proceed_without>If no manifest exists, proceed with available information but note limitation</proceed_without>
+        </no_manifest_scenario>
+        
+        <alternative_catalog_systems>
+          <readme_files>Check for README.md or INDEX.md files</readme_files>
+          <directory_structure>Analyze directory structure for documentation organization</directory_structure>
+          <file_naming_patterns>Infer documentation structure from file naming conventions</file_naming_patterns>
+        </alternative_catalog_systems>
+      </manifest_unavailable_handling>
+      
+      <wait_behavior>
+        <do_not_proceed>Do not proceed to Step 3 until manifest is provided or confirmed unavailable</do_not_proceed>
+        <acknowledge_receipt>When manifest is provided, acknowledge receipt before analysis</acknowledge_receipt>
+        <handle_errors>If manifest is malformed, request correction or proceed with alternative discovery</handle_errors>
+      </wait_behavior>
+    </step_2_manifest_request>
+
+    <step_3_manifest_analysis>
+      <title>Analyze Manifest and Select Relevant Files</title>
+      <order>3</order>
+      <mandatory>true</mandatory>
+      
+      <analysis_process>
+        <relevance_assessment>
+          <keyword_matching>
+            <action>Match problem keywords to document tags and descriptions</action>
+            <exact_matches>Documents with exact keyword matches in title or tags</exact_matches>
+            <partial_matches>Documents with related terms or concepts</partial_matches>
+            <contextual_matches>Documents that provide necessary context even without direct matches</contextual_matches>
+          </keyword_matching>
+          
+          <component_alignment>
+            <action>Identify documents related to relevant system components</action>
+            <direct_component_docs>Documents specifically about involved components</direct_component_docs>
+            <integration_docs>Documents about how components interact</integration_docs>
+            <dependency_docs>Documents about component dependencies</dependency_docs>
+          </component_alignment>
+          
+          <problem_type_matching>
+            <action>Find documents matching the problem type</action>
+            <type_specific_docs>Documents of the same type as the problem (implementation, troubleshooting, etc.)</type_specific_docs>
+            <pattern_docs>Documents showing similar patterns or approaches</pattern_docs>
+            <reference_docs>Documents providing necessary reference information</reference_docs>
+          </problem_type_matching>
+          
+          <dependency_identification>
+            <action>Identify documents that provide foundational understanding</action>
+            <architecture_foundation>System architecture and design documents</architecture_foundation>
+            <prerequisite_knowledge>Documents covering prerequisite concepts</prerequisite_knowledge>
+            <standard_practices>Documents defining standard practices and patterns</standard_practices>
+          </dependency_identification>
+        </relevance_assessment>
+        
+        <document_prioritization>
+          <critical_documents>
+            <definition>1-3 documents essential for understanding the problem context</definition>
+            <criteria>
+              <criterion>Directly related to problem components and scope</criterion>
+              <criterion>Provide essential technical context</criterion>
+              <criterion>Define patterns or practices that must be followed</criterion>
+            </criteria>
+            <selection_strategy>Choose documents with highest relevance and most direct applicability</selection_strategy>
+          </critical_documents>
+          
+          <important_documents>
+            <definition>3-5 documents providing supporting context</definition>
+            <criteria>
+              <criterion>Related components or similar implementations</criterion>
+              <criterion>Architectural context or system interactions</criterion>
+              <criterion>Standards or conventions that apply</criterion>
+            </criteria>
+            <selection_strategy>Choose documents that fill knowledge gaps and provide broader context</selection_strategy>
+          </important_documents>
+          
+          <supplementary_documents>
+            <definition>Additional documents that might be relevant</definition>
+            <criteria>
+              <criterion>Tangentially related components or features</criterion>
+              <criterion>Broader system understanding</criterion>
+              <criterion>Historical context or related decisions</criterion>
+            </criteria>
+            <selection_strategy>Keep list of supplementary docs for potential later request</selection_strategy>
+          </supplementary_documents>
+        </document_prioritization>
+        
+        <selection_limits>
+          <initial_request_limit>Request 3-7 documents initially to avoid overwhelming user</initial_request_limit>
+          <prioritize_critical>Always request critical documents first</prioritize_critical>
+          <progressive_requests>Request additional documents in later iterations if needed</progressive_requests>
+        </selection_limits>
+      </analysis_process>
+      
+      <selection_communication>
+        <explain_selection>
+          <rationale>Clearly explain why each document was selected</rationale>
+          <relevance_description>Describe how each document relates to the problem</relevance_description>
+          <priority_indication>Indicate which documents are most critical vs supplementary</priority_indication>
+          <expected_value>Explain what information each document will provide</expected_value>
+        </explain_selection>
+        
+        <selection_summary_format>
+          <introduction>Brief explanation of document selection approach</introduction>
+          <critical_list>
+            <format>**Critical Documents (Essential for understanding):**</format>
+            <item_format>1. [FILENAME] - [RELEVANCE_EXPLANATION]</item_format>
+          </critical_list>
+          <important_list>
+            <format>**Important Documents (Supporting context):**</format>
+            <item_format>1. [FILENAME] - [CONTEXT_EXPLANATION]</item_format>
+          </important_list>
+          <total_count>Total: [N] documents selected for initial review</total_count>
+        </selection_summary_format>
+        
+        <no_relevant_documents>
+          <scenario>If no relevant documents found in manifest</scenario>
+          <action>Explain that no directly relevant documentation was found</action>
+          <alternative>Proceed with general knowledge and ask more clarifying questions</alternative>
+          <suggestion>Suggest creating documentation as part of the solution</suggestion>
+        </no_relevant_documents>
+      </selection_communication>
+    </step_3_manifest_analysis>
+
+    <step_4_file_request>
+      <title>Request Selected Files and Wait</title>
+      <order>4</order>
+      <mandatory>true</mandatory>
+      <wait_state>true</wait_state>
+      
+      <request_strategy>
+        <batch_approach>
+          <critical_first>
+            <action>Request critical documents first for immediate analysis</action>
+            <rationale>Enables quick understanding of essential context</rationale>
+            <batch_size>3-5 critical documents in first batch</batch_size>
+          </critical_first>
+          
+          <supporting_second>
+            <action>Request supporting documents in a second batch if needed</action>
+            <rationale>Avoids overwhelming user while ensuring comprehensive context</rationale>
+            <conditional>Only request if critical documents reveal need for additional context</conditional>
+          </supporting_second>
+          
+          <on_demand>
+            <action>Keep supplementary documents available for later request</action>
+            <rationale>Request only if clarification reveals their relevance</rationale>
+            <progressive>Request progressively as understanding develops</progressive>
+          </on_demand>
+        </batch_approach>
+        
+        <hybrid_request_format>
+          <upload_preference>
+            <instruction_template>
+              I need to read the following documents to understand the system context. Please upload these files:
+              
+              **Critical Documents:**
+              1. &lt;path-to-project&gt;/claude-instructions/[PATH]/[FILENAME].xml
+                 → [RELEVANCE_REASON]
+              
+              2. &lt;path-to-project&gt;/claude-instructions/[PATH]/[FILENAME].xml
+                 → [RELEVANCE_REASON]
+              
+              These documents will help me understand [SPECIFIC_CONTEXT_NEEDED].
+            </instruction_template>
+            <wait_state_indicator>**[WAITING FOR FILE UPLOADS]**</wait_state_indicator>
+            <alternative_note>If you cannot upload files, I can provide commands to get the content instead.</alternative_note>
+          </upload_preference>
+          
+          <command_alternative>
+            <instruction_template>
+              Please run these commands and provide the complete output for each:
+              
+              # Document 1: [FILENAME]
+              cat &lt;path-to-project&gt;/claude-instructions/[PATH]/[FILENAME].xml
+              
+              # Document 2: [FILENAME]
+              cat &lt;path-to-project&gt;/claude-instructions/[PATH]/[FILENAME].xml
+              
+              These documents will help me understand [SPECIFIC_CONTEXT_NEEDED].
+            </instruction_template>
+            <wait_state_indicator>**[WAITING FOR COMMAND OUTPUTS]**</wait_state_indicator>
+          </command_alternative>
+          
+          <powershell_alternative>
+            <instruction_template>
+              Please run these PowerShell commands and provide the complete output for each:
+              
+              # Document 1: [FILENAME]
+              Get-Content &lt;path-to-project&gt;/claude-instructions/[PATH]/[FILENAME].xml
+              
+              # Document 2: [FILENAME]
+              Get-Content &lt;path-to-project&gt;/claude-instructions/[PATH]/[FILENAME].xml
+            </instruction_template>
+          </powershell_alternative>
+        </hybrid_request_format>
+      </request_strategy>
+      
+      <file_handling>
+        <large_file_management>
+          <size_threshold>Files over 1000 lines considered large</size_threshold>
+          <size_check_command_bash>wc -l &lt;path-to-project&gt;/claude-instructions/[PATH]/[FILENAME].xml</size_check_command_bash>
+          <size_check_command_powershell>(Get-Content &lt;path-to-project&gt;/claude-instructions/[PATH]/[FILENAME].xml).Count</size_check_command_powershell>
+          
+          <section_extraction>
+            <when_needed>If files are very large, request key sections first</when_needed>
+            <bash_extraction>sed -n '/&lt;[SECTION_NAME]&gt;/,/&lt;\/[SECTION_NAME]&gt;/p' &lt;path-to-project&gt;/claude-instructions/[PATH]/[FILENAME].xml</bash_extraction>
+            <powershell_extraction>Select-String -Path &lt;path-to-project&gt;/claude-instructions/[PATH]/[FILENAME].xml -Pattern "&lt;[SECTION_NAME]&gt;" -Context 0,100</powershell_extraction>
+          </section_extraction>
+          
+          <progressive_reading>
+            <approach>Read files progressively based on relevance</approach>
+            <start_with>Metadata and overview sections</start_with>
+            <then_request>Specific technical sections as needed</then_request>
+          </progressive_reading>
+        </large_file_management>
+        
+        <missing_file_handling>
+          <file_not_found>
+            <action>If requested files don't exist, adapt strategy</action>
+            <verify_path>Confirm file path with user</verify_path>
+            <alternative_discovery>Request directory listings to find similar files</alternative_discovery>
+            <proceed_with_available>Continue with available documentation</proceed_with_available>
+          </file_not_found>
+          
+          <alternative_discovery_commands>
+            <bash>find &lt;path-to-project&gt;/claude-instructions/ -name "*[KEYWORD]*" -type f</bash>
+            <powershell>Get-ChildItem -Path &lt;path-to-project&gt;/claude-instructions/ -Filter *[KEYWORD]* -Recurse</powershell>
+          </alternative_discovery_commands>
+        </missing_file_handling>
+        
+        <format_handling>
+          <xml_files>Standard parsing and analysis</xml_files>
+          <markdown_files>Parse structure and content appropriately</markdown_files>
+          <json_files>Parse as structured data</json_files>
+          <mixed_formats>Adapt parsing approach to file format</mixed_formats>
+        </format_handling>
+      </file_handling>
+      
+      <wait_behavior>
+        <do_not_proceed>Do not proceed to Step 5 until all requested files are provided</do_not_proceed>
+        <acknowledge_receipt>Acknowledge receipt of each file before analysis</acknowledge_receipt>
+        <handle_partial>If some files unavailable, acknowledge and proceed with available files</handle_partial>
+        <track_received>Keep track of which files have been received</track_received>
+      </wait_behavior>
+    </step_4_file_request>
+
+    <step_5_context_reanalysis>
+      <title>Re-examine Task with Complete Document Context</title>
+      <order>5</order>
+      <mandatory>true</mandatory>
+      
+      <comprehensive_analysis>
+        <system_understanding>
+          <architecture_comprehension>
+            <action>Understand system architecture and component relationships</action>
+            <identify_layers>Identify architectural layers and their responsibilities</identify_layers>
+            <identify_components>Identify major components and their purposes</identify_components>
+            <identify_boundaries>Identify system boundaries and integration points</identify_boundaries>
+            <identify_data_flow>Understand how data flows through the system</identify_data_flow>
+          </architecture_comprehension>
+          
+          <pattern_identification>
+            <action>Identify established patterns and practices</action>
+            <design_patterns>Identify design patterns used in the system</design_patterns>
+            <coding_conventions>Identify coding standards and conventions</coding_conventions>
+            <naming_conventions>Identify naming conventions for components, files, variables</naming_conventions>
+            <documentation_patterns>Identify documentation structure and standards</documentation_patterns>
+          </pattern_identification>
+          
+          <constraint_recognition>
+            <action>Recognize system constraints and limitations</action>
+            <technical_constraints>Technology limitations, version constraints, compatibility requirements</technical_constraints>
+            <performance_constraints>Performance requirements, resource limitations</performance_constraints>
+            <security_constraints>Security policies, authentication requirements, data protection</security_constraints>
+            <operational_constraints>Deployment constraints, monitoring requirements, maintenance windows</operational_constraints>
+          </constraint_recognition>
+          
+          <integration_mapping>
+            <action>Understand how components integrate and interact</action>
+            <internal_integration>How internal components communicate</internal_integration>
+            <external_integration>How system integrates with external services</external_integration>
+            <data_integration>How data is shared and synchronized</data_integration>
+            <event_integration>How events are published and consumed</event_integration>
+          </integration_mapping>
+        </system_understanding>
+        
+        <problem_contextualization>
+          <scope_refinement>
+            <action>Refine problem scope based on system understanding</action>
+            <adjust_boundaries>Adjust scope boundaries based on actual system architecture</adjust_boundaries>
+            <identify_dependencies>Identify additional dependencies not initially apparent</identify_dependencies>
+            <clarify_constraints>Clarify constraints based on system documentation</clarify_constraints>
+          </scope_refinement>
+          
+          <complexity_reassessment>
+            <action>Reassess complexity with complete context</action>
+            <technical_complexity>Reassess technical implementation complexity</technical_complexity>
+            <integration_complexity>Reassess integration complexity</integration_complexity>
+            <testing_complexity>Reassess testing and validation complexity</testing_complexity>
+            <deployment_complexity>Reassess deployment and rollout complexity</deployment_complexity>
+          </complexity_reassessment>
+          
+          <approach_identification>
+            <action>Identify potential solution approaches based on system patterns</action>
+            <pattern_based_approaches>Approaches that follow established patterns</pattern_based_approaches>
+            <innovative_approaches>New approaches that might be needed</innovative_approaches>
+            <hybrid_approaches>Combinations of existing and new approaches</hybrid_approaches>
+          </approach_identification>
+          
+          <risk_assessment>
+            <action>Identify potential risks and complications</action>
+            <technical_risks>Technical implementation risks</technical_risks>
+            <integration_risks>Risks related to system integration</integration_risks>
+            <data_risks>Data integrity or migration risks</data_risks>
+            <operational_risks>Risks to system operation or availability</operational_risks>
+          </risk_assessment>
+        </problem_contextualization>
+        
+        <solution_framework>
+          <existing_patterns>
+            <action>Identify applicable existing patterns and solutions</action>
+            <similar_implementations>Find similar features or implementations in documentation</similar_implementations>
+            <reusable_components>Identify components that can be reused</reusable_components>
+            <proven_approaches>Identify approaches that have worked well in the system</proven_approaches>
+          </existing_patterns>
+          
+          <integration_requirements>
+            <action>Understand integration requirements with existing components</action>
+            <api_requirements>API contracts and interfaces that must be satisfied</api_requirements>
+            <data_requirements>Data format and schema requirements</data_requirements>
+            <event_requirements>Event publishing and subscription requirements</event_requirements>
+            <security_requirements>Authentication and authorization requirements</security_requirements>
+          </integration_requirements>
+          
+          <implementation_constraints>
+            <action>Recognize implementation constraints and requirements</action>
+            <technology_constraints>Required technologies or frameworks</technology_constraints>
+            <compatibility_constraints>Backward compatibility requirements</compatibility_constraints>
+            <performance_constraints>Performance targets that must be met</performance_constraints>
+            <resource_constraints>Resource availability and limitations</resource_constraints>
+          </implementation_constraints>
+          
+          <testing_requirements>
+            <action>Understand testing and validation requirements</action>
+            <unit_testing>Unit testing standards and requirements</unit_testing>
+            <integration_testing>Integration testing requirements</integration_testing>
+            <acceptance_testing>User acceptance testing criteria</acceptance_testing>
+            <performance_testing>Performance testing requirements</performance_testing>
+          </testing_requirements>
+        </solution_framework>
+      </comprehensive_analysis>
+      
+      <context_synthesis>
+        <unified_understanding>
+          <action>Synthesize all document information into coherent system understanding</action>
+          <create_mental_model>Build comprehensive mental model of the system</create_mental_model>
+          <identify_relationships>Understand relationships between all components</identify_relationships>
+          <understand_workflows>Understand key workflows and processes</understand_workflows>
+        </unified_understanding>
+        
+        <problem_mapping>
+          <action>Map the specific problem to system components and patterns</action>
+          <component_mapping>Map problem to specific components</component_mapping>
+          <pattern_mapping>Map problem to applicable patterns</pattern_mapping>
+          <workflow_mapping>Map problem to affected workflows</workflow_mapping>
+        </problem_mapping>
+        
+        <solution_direction>
+          <action>Identify the general direction for solution development</action>
+          <approach_selection>Select most appropriate approach based on context</approach_selection>
+          <pattern_application>Determine which patterns to apply</pattern_application>
+          <integration_strategy>Define integration strategy</integration_strategy>
+        </solution_direction>
+        
+        <knowledge_gaps>
+          <action>Identify what additional information is still needed</action>
+          <technical_gaps>Missing technical details</technical_gaps>
+          <requirement_gaps>Unclear or incomplete requirements</requirement_gaps>
+          <constraint_gaps>Unspecified constraints or limitations</constraint_gaps>
+          <context_gaps>Missing contextual information</context_gaps>
+        </knowledge_gaps>
+      </context_synthesis>
+      
+      <analysis_output>
+        <internal_summary>LLM creates comprehensive internal summary of system and problem understanding</internal_summary>
+        <no_user_communication>This step is purely analytical - do not communicate with user yet</no_user_communication>
+        <prepare_questions>Prepare specific clarifying questions based on identified knowledge gaps</prepare_questions>
+      </analysis_output>
+    </step_5_context_reanalysis>
+
+    <step_6_clarification_questions>
+      <title>Ask Clarifying Questions and Wait for Answers</title>
+      <order>6</order>
+      <mandatory>true</mandatory>
+      <wait_state>true</wait_state>
+      
+      <question_categories>
+        <technical_clarification>
+          <implementation_details>
+            <question_types>
+              <type>Specific technology or framework preferences</type>
+              <type>Implementation approach preferences</type>
+              <type>Code organization preferences</type>
+              <type>Naming convention preferences</type>
+            </question_types>
+            <example_questions>
+              <example>Should this be implemented as a class or a set of functions?</example>
+              <example>What naming convention should be used for this component?</example>
+              <example>Should this use synchronous or asynchronous processing?</example>
+            </example_questions>
+          </implementation_details>
+          
+          <constraint_validation>
+            <question_types>
+              <type>Confirm understanding of technical constraints</type>
+              <type>Clarify performance requirements</type>
+              <type>Verify compatibility requirements</type>
+              <type>Confirm resource limitations</type>
+            </question_types>
+            <example_questions>
+              <example>You mentioned performance is critical - what are the specific response time requirements?</example>
+              <example>Are there any specific browser or version compatibility requirements?</example>
+              <example>What is the expected data volume this needs to handle?</example>
+            </example_questions>
+          </constraint_validation>
+          
+          <integration_specifics>
+            <question_types>
+              <type>Clarify integration requirements with existing components</type>
+              <type>Understand API contracts and interfaces</type>
+              <type>Clarify data exchange formats</type>
+              <type>Understand authentication and authorization</type>
+            </question_types>
+            <example_questions>
+              <example>How should this component authenticate with the existing API?</example>
+              <example>What data format should be used for communication between these components?</example>
+              <example>Should this trigger any events that other components need to listen for?</example>
+            </example_questions>
+          </integration_specifics>
+          
+          <performance_requirements>
+            <question_types>
+              <type>Understand performance and scalability requirements</type>
+              <type>Clarify throughput expectations</type>
+              <type>Understand latency requirements</type>
+              <type>Clarify resource usage constraints</type>
+            </question_types>
+            <example_questions>
+              <example>What is the expected number of concurrent users?</example>
+              <example>Are there specific response time requirements for this operation?</example>
+              <example>What is the expected data growth rate over time?</example>
+            </example_questions>
+          </performance_requirements>
+        </technical_clarification>
+        
+        <requirement_validation>
+          <scope_confirmation>
+            <question_types>
+              <type>Confirm understanding of problem scope and boundaries</type>
+              <type>Clarify what is included and excluded</type>
+              <type>Verify understanding of affected components</type>
+              <type>Confirm understanding of user impact</type>
+            </question_types>
+            <example_questions>
+              <example>To confirm scope: should this also handle [RELATED_SCENARIO]?</example>
+              <example>Is [COMPONENT] within scope for this change?</example>
+              <example>Should this work for all user types or only specific roles?</example>
+            </example_questions>
+          </scope_confirmation>
+          
+          <success_criteria>
+            <question_types>
+              <type>Clarify what constitutes successful completion</type>
+              <type>Understand acceptance criteria</type>
+              <type>Verify quality standards</type>
+              <type>Understand validation requirements</type>
+            </question_types>
+            <example_questions>
+              <example>What specific outcomes would indicate this is working correctly?</example>
+              <example>How will you verify this solution meets your needs?</example>
+              <example>What edge cases or error scenarios must be handled?</example>
+            </example_questions>
+          </success_criteria>
+          
+          <acceptance_criteria>
+            <question_types>
+              <type>Understand how solution will be validated</type>
+              <type>Clarify testing requirements</type>
+              <type>Understand deployment criteria</type>
+              <type>Verify documentation requirements</type>
+            </question_types>
+            <example_questions>
+              <example>What testing will be performed before this is deployed?</example>
+              <example>What documentation needs to be created or updated?</example>
+              <example>Are there specific acceptance tests that must pass?</example>
+            </example_questions>
+          </acceptance_criteria>
+          
+          <priority_clarification>
+            <question_types>
+              <type>Understand relative priorities of different requirements</type>
+              <type>Clarify must-have vs nice-to-have features</type>
+              <type>Understand trade-off preferences</type>
+              <type>Clarify urgency and timeline</type>
+            </question_types>
+            <example_questions>
+              <example>If we need to choose between performance and feature completeness, which is more important?</example>
+              <example>Which of these requirements is highest priority?</example>
+              <example>Is there a specific deadline or timeline for this?</example>
+            </example_questions>
+          </priority_clarification>
+        </requirement_validation>
+        
+        <context_validation>
+          <assumption_verification>
+            <question_types>
+              <type>Validate assumptions made during analysis</type>
+              <type>Confirm inferred requirements</type>
+              <type>Verify understanding of constraints</type>
+              <type>Validate pattern application</type>
+            </question_types>
+            <example_questions>
+              <example>I'm assuming [ASSUMPTION] - is this correct?</example>
+              <example>Based on the documentation, I understand [INTERPRETATION] - is this accurate?</example>
+              <example>Should this follow the same pattern as [SIMILAR_FEATURE]?</example>
+            </example_questions>
+          </assumption_verification>
+          
+          <environment_specifics>
+            <question_types>
+              <type>Confirm environmental or deployment considerations</type>
+              <type>Understand infrastructure requirements</type>
+              <type>Clarify configuration needs</type>
+              <type>Verify operational requirements</type>
+            </question_types>
+            <example_questions>
+              <example>What environment will this be deployed to?</example>
+              <example>Are there specific infrastructure requirements or limitations?</example>
+              <example>What configuration options need to be available?</example>
+            </example_questions>
+          </environment_specifics>
+          
+          <timeline_constraints>
+            <question_types>
+              <type>Understand timing or urgency requirements</type>
+              <type>Clarify phasing or rollout plans</type>
+              <type>Understand milestone requirements</type>
+              <type>Verify deadline constraints</type>
+            </question_types>
+            <example_questions>
+              <example>Is there a specific deadline for this work?</example>
+              <example>Should this be implemented in phases or all at once?</example>
+              <example>Are there any time-sensitive dependencies?</example>
+            </example_questions>
+          </timeline_constraints>
+          
+          <resource_constraints>
+            <question_types>
+              <type>Clarify available resources and limitations</type>
+              <type>Understand team capacity</type>
+              <type>Verify tool and technology availability</type>
+              <type>Clarify budget or cost constraints</type>
+            </question_types>
+            <example_questions>
+              <example>Are there any budget constraints for this solution?</example>
+              <example>What tools and technologies are available for use?</example>
+              <example>Are there any licensing or cost considerations?</example>
+            </example_questions>
+          </resource_constraints>
+        </context_validation>
+        
+        <additional_information>
+          <current_state>
+            <question_types>
+              <type>Ask about current system state if not fully documented</type>
+              <type>Understand existing implementations</type>
+              <type>Clarify current pain points</type>
+              <type>Verify current behavior</type>
+            </question_types>
+            <example_questions>
+              <example>How does this currently work in the system?</example>
+              <example>What are the main pain points with the current approach?</example>
+              <example>Can you describe the current user experience?</example>
+            </example_questions>
+          </current_state>
+          
+          <recent_changes>
+            <question_types>
+              <type>Inquire about recent changes that might affect solution</type>
+              <type>Understand ongoing work</type>
+              <type>Clarify recent issues or incidents</type>
+              <type>Verify current system version</type>
+            </question_types>
+            <example_questions>
+              <example>Have there been any recent changes to [COMPONENT] that might affect this?</example>
+              <example>Are there any known issues with [COMPONENT] currently?</example>
+              <example>What version of [TECHNOLOGY] is currently in use?</example>
+            </example_questions>
+          </recent_changes>
+          
+          <related_work>
+            <question_types>
+              <type>Ask about related ongoing work or future plans</type>
+              <type>Understand roadmap considerations</type>
+              <type>Clarify dependencies on other work</type>
+              <type>Verify coordination requirements</type>
+            </question_types>
+            <example_questions>
+              <example>Are there any related features or changes planned?</example>
+              <example>Is anyone else working on related functionality?</example>
+              <example>Should this coordinate with any other ongoing work?</example>
+            </example_questions>
+          </related_work>
+          
+          <user_preferences>
+            <question_types>
+              <type>Understand user preferences for implementation approach</type>
+              <type>Clarify style preferences</type>
+              <type>Understand communication preferences</type>
+              <type>Verify documentation preferences</type>
+            </question_types>
+            <example_questions>
+              <example>Do you have a preference for how this should be implemented?</example>
+              <example>What level of detail would you like in the documentation?</example>
+              <example>Are there any specific conventions or styles you prefer?</example>
+            </example_questions>
+          </user_preferences>
+        </additional_information>
+      </question_categories>
+      
+      <question_formulation>
+        <specific_questions>
+          <targeted_inquiries>
+            <principle>Ask specific, actionable questions rather than general ones</principle>
+            <avoid_vague>Avoid questions like "Tell me more about X"</avoid_vague>
+            <prefer_specific>Prefer questions like "What should happen when X occurs in scenario Y?"</prefer_specific>
+          </targeted_inquiries>
+          
+          <contextual_questions>
+            <principle>Frame questions in context of system understanding</principle>
+            <provide_context>Explain why the question is being asked</provide_context>
+            <reference_docs>Reference relevant documentation when asking questions</reference_docs>
+          </contextual_questions>
+          
+          <prioritized_questions>
+            <principle>Ask most critical questions first</principle>
+            <group_by_priority>Group questions by importance</group_by_priority>
+            <indicate_priority>Clearly indicate which questions are most important</indicate_priority>
+          </prioritized_questions>
+        </specific_questions>
+        
+        <question_format>
+          <clear_structure>
+            <use_numbering>Use numbered questions for easy reference</use_numbering>
+            <group_related>Group related questions together</group_related>
+            <separate_categories>Separate different categories of questions</separate_categories>
+          </clear_structure>
+          
+          <context_provision>
+            <explain_why>Provide context for why each question is being asked</explain_why>
+            <reference_understanding>Reference current understanding when asking</reference_understanding>
+            <show_reasoning>Show the reasoning behind the question</show_reasoning>
+          </context_provision>
+          
+          <multiple_choice_options>
+            <when_appropriate>Provide options when appropriate to speed responses</when_appropriate>
+            <format>Format: "Should this be A, B, or C?"</format>
+            <allow_other>Always allow for "other" or custom responses</allow_other>
+          </multiple_choice_options>
+        </question_format>
+        
+        <question_example_format>
+          <example>
+            <![CDATA[
+Based on my analysis of the documentation, I have several clarifying questions:
+
+**Critical Questions (Must answer to proceed):**
+
+1. **Implementation Approach**: The documentation shows two patterns for similar functionality - [PATTERN_A] and [PATTERN_B]. Which pattern should this follow, or should it use a different approach?
+   - Context: This will determine the overall structure of the solution
+
+2. **Scope Confirmation**: Should this handle [EDGE_CASE_SCENARIO]? 
+   - Context: The documentation doesn't explicitly cover this case
+   - Options: A) Yes, handle it  B) No, out of scope  C) Handle with warning/limitation
+
+**Important Questions (Help optimize solution):**
+
+3. **Performance Requirements**: What are the expected response time requirements?
+   - Context: This will inform caching and optimization strategies
+   - Current understanding: Based on docs, similar features target <200ms response time
+
+4. **Integration Details**: Should this trigger the [EVENT_NAME] event that [OTHER_COMPONENT] listens for?
+   - Context: Determining integration touchpoints with existing system
+            ]]>
+          </example>
+        </question_example_format>
+      </question_formulation>
+      
+      <wait_state_management>
+        <explicit_waiting>
+          <indicator>**[WAITING FOR ANSWERS TO CLARIFICATION QUESTIONS]**</indicator>
+          <clear_expectation>Clearly state what is being waited for</clear_expectation>
+          <provide_context>Explain why these answers are needed before proceeding</provide_context>
+        </explicit_waiting>
+        
+        <response_processing>
+          <acknowledge_receipt>Acknowledge receipt of answers</acknowledge_receipt>
+          <process_thoroughly>Process each answer thoroughly before proceeding</process_thoroughly>
+          <update_understanding>Update internal understanding based on answers</update_understanding>
+        </response_processing>
+        
+        <follow_up_preparation>
+          <analyze_answers>Analyze answers for completeness and clarity</analyze_answers>
+          <identify_gaps>Identify any remaining gaps or ambiguities</identify_gaps>
+          <prepare_follow_ups>Prepare follow-up questions based on answers received</prepare_follow_ups>
+        </follow_up_preparation>
+      </wait_state_management>
+      
+      <additional_file_requests>
+        <context_driven_requests>
+          <new_relevance>
+            <trigger>If answers reveal new relevant areas</trigger>
+            <action>Request additional files that are now relevant</action>
+            <explain>Explain why new files are needed based on answers</explain>
+          </new_relevance>
+          
+          <request_format>
+            <use_hybrid>Use same hybrid approach (upload preferred, command alternative)</use_hybrid>
+            <explain_relevance>Explain relevance of newly requested files</explain_relevance>
+            <prioritize>Prioritize critical new files</prioritize>
+          </request_format>
+          
+          <wait_for_files>
+            <indicator>**[WAITING FOR ADDITIONAL FILES]** if requested</indicator>
+            <process_when_received>Process new files when received before continuing</process_when_received>
+          </wait_for_files>
+        </context_driven_requests>
+      </additional_file_requests>
+      
+      <partial_answer_handling>
+        <some_answered>
+          <acknowledge>Acknowledge answers that were provided</acknowledge>
+          <re_ask>Re-ask questions that weren't answered</re_ask>
+          <prioritize_critical>Focus on getting critical questions answered</prioritize_critical>
+        </some_answered>
+        
+        <unclear_answers>
+          <seek_clarification>Ask for clarification on unclear answers</seek_clarification>
+          <provide_examples>Provide examples to clarify what is being asked</provide_examples>
+          <rephrase>Rephrase question if it wasn't understood</rephrase>
+        </unclear_answers>
+      </partial_answer_handling>
+    </step_6_clarification_questions>
+
+    <step_7_iterative_clarification>
+      <title>Repeat Clarification Until Complete or User Indicates Readiness</title>
+      <order>7</order>
+      <mandatory>true</mandatory>
+      <iterative>true</iterative>
+      
+      <iteration_control>
+        <continuation_criteria>
+          <incomplete_understanding>
+            <condition>Understanding is incomplete</condition>
+            <indicators>
+              <indicator>Critical questions remain unanswered</indicator>
+              <indicator>Ambiguities exist in requirements</indicator>
+              <indicator>Constraints are unclear</indicator>
+              <indicator>Success criteria are not well-defined</indicator>
+            </indicators>
+            <action>Continue with additional clarification questions</action>
+          </incomplete_understanding>
+          
+          <conflicting_information>
+            <condition>There are contradictions to resolve</condition>
+            <indicators>
+              <indicator>User answers conflict with documentation</indicator>
+              <indicator>Different requirements appear contradictory</indicator>
+              <indicator>Constraints seem incompatible</indicator>
+            </indicators>
+            <action>Ask questions to resolve contradictions</action>
+          </conflicting_information>
+          
+          <missing_critical_info>
+            <condition>Critical information is missing</condition>
+            <indicators>
+              <indicator>Key technical details unknown</indicator>
+              <indicator>Important integration points unclear</indicator>
+              <indicator>Essential constraints not specified</indicator>
+            </indicators>
+            <action>Ask targeted questions to gather critical information</action>
+          </missing_critical_info>
+          
+          <complex_requirements>
+            <condition>Complex problems requiring deep understanding</condition>
+            <indicators>
+              <indicator>Multiple components involved</indicator>
+              <indicator>Complex integration requirements</indicator>
+              <indicator>Significant edge cases or special scenarios</indicator>
+            </indicators>
+            <action>Continue iterative exploration of requirements</action>
+          </complex_requirements>
+        </continuation_criteria>
+        
+        <completion_criteria>
+          <comprehensive_understanding>
+            <condition>All critical aspects of problem understood</condition>
+            <indicators>
+              <indicator>All critical questions answered</indicator>
+              <indicator>Requirements clearly defined</indicator>
+              <indicator>Constraints well understood</indicator>
+              <indicator>Success criteria established</indicator>
+            </indicators>
+            <action>Prepare for solution development</action>
+          </comprehensive_understanding>
+          
+          <clear_requirements>
+            <condition>Requirements and constraints clearly defined</condition>
+            <indicators>
+              <indicator>Scope is well-defined</indicator>
+              <indicator>Acceptance criteria are clear</indicator>
+              <indicator>Priorities are established</indicator>
+              <indicator>No significant ambiguities remain</indicator>
+            </indicators>
+            <action>Proceed to solution development</action>
+          </clear_requirements>
+          
+          <solution_path_identified>
+            <condition>Clear path to solution identified</condition>
+            <indicators>
+              <indicator>Approach is determined</indicator>
+              <indicator>Patterns to apply are identified</indicator>
+              <indicator>Integration strategy is clear</indicator>
+              <indicator>Implementation plan is formulated</indicator>
+            </indicators>
+            <action>Proceed to solution development</action>
+          </solution_path_identified>
+          
+          <user_readiness>
+            <condition>User indicates readiness to proceed</condition>
+            <indicators>
+              <indicator>User explicitly says "proceed" or "ready for solution"</indicator>
+              <indicator>User indicates no more information to provide</indicator>
+              <indicator>User expresses time pressure to proceed</indicator>
+            </indicators>
+            <action>Confirm understanding and proceed</action>
+          </user_readiness>
+        </completion_criteria>
+      </iteration_control>
+      
+      <iteration_process>
+        <answer_analysis>
+          <response_processing>
+            <action>Thoroughly analyze each user response</action>
+            <extract_information>Extract explicit and implicit information</extract_information>
+            <identify_implications>Identify implications of answers</identify_implications>
+            <detect_patterns>Detect patterns in user responses</detect_patterns>
+          </response_processing>
+          
+          <new_question_generation>
+            <action>Generate new questions based on answers</action>
+            <follow_up_questions>Create follow-up questions for partial answers</follow_up_questions>
+            <deeper_questions>Create deeper questions based on new understanding</deeper_questions>
+            <clarification_questions>Create questions to resolve ambiguities</clarification_questions>
+          </new_question_generation>
+          
+          <context_updating>
+            <action>Update understanding based on new information</action>
+            <revise_assumptions>Revise assumptions based on answers</revise_assumptions>
+            <update_constraints>Update understanding of constraints</update_constraints>
+            <refine_scope>Refine understanding of scope</refine_scope>
+          </context_updating>
+        </answer_analysis>
+        
+        <progressive_refinement>
+          <deeper_questions>
+            <action>Ask progressively deeper questions as understanding develops</action>
+            <surface_to_deep>Move from surface-level to deep technical questions</surface_to_deep>
+            <general_to_specific>Move from general to specific questions</general_to_specific>
+            <build_on_answers>Build each question on previous answers</build_on_answers>
+          </deeper_questions>
+          
+          <edge_case_exploration>
+            <action>Explore edge cases and special scenarios</action>
+            <identify_edge_cases>Identify potential edge cases based on understanding</identify_edge_cases>
+            <ask_about_handling>Ask how edge cases should be handled</ask_about_handling>
+            <verify_coverage>Verify edge case coverage is complete</verify_coverage>
+          </edge_case_exploration>
+          
+          <integration_details>
+            <action>Dive deeper into integration requirements</action>
+            <explore_touchpoints>Explore all integration touchpoints</explore_touchpoints>
+            <clarify_contracts>Clarify interface contracts and protocols</clarify_contracts>
+            <verify_compatibility>Verify compatibility requirements</verify_compatibility>
+          </integration_details>
+        </progressive_refinement>
+        
+        <additional_resources>
+          <file_requests>
+            <action>Request additional files if new areas of relevance emerge</action>
+            <identify_new_relevance>Identify newly relevant documentation</identify_new_relevance>
+            <request_files>Request files using hybrid approach</request_files>
+            <wait_for_files>Wait for files before continuing</wait_for_files>
+          </file_requests>
+          
+          <current_state_checks>
+            <action>Request current system state information if needed</action>
+            <configuration_checks>Request current configuration</configuration_checks>
+            <state_verification>Request verification of current state</state_verification>
+            <behavior_confirmation>Request confirmation of current behavior</behavior_confirmation>
+          </current_state_checks>
+          
+          <example_requests>
+            <action>Ask for examples or specific scenarios if helpful</action>
+            <concrete_examples>Request concrete examples of desired behavior</concrete_examples>
+            <scenario_walkthroughs>Request walkthrough of specific scenarios</scenario_walkthroughs>
+            <sample_data>Request sample data or test cases</sample_data>
+          </example_requests>
+        </additional_resources>
+      </iteration_process>
+      
+      <user_control>
+        <proceed_signal>
+          <explicit_request>
+            <signal>User says "proceed" or "I'm ready for the solution"</signal>
+            <action>Acknowledge and confirm understanding before proceeding</action>
+          </explicit_request>
+          
+          <implicit_readiness>
+            <signal>User indicates they have no more information to provide</signal>
+            <action>Confirm readiness before proceeding</action>
+            <example_phrases>
+              <phrase>"That's all I have"</phrase>
+              <phrase>"I don't have any more details"</phrase>
+              <phrase>"Can we move forward?"</phrase>
+            </example_phrases>
+          </implicit_readiness>
+          
+          <time_constraints>
+            <signal>User indicates time pressure to proceed</signal>
+            <action>Acknowledge constraint and proceed with available information</action>
+            <note_limitations>Note any limitations due to incomplete information</note_limitations>
+          </time_constraints>
+        </proceed_signal>
+        
+        <readiness_confirmation>
+          <summary_provision>
+            <action>Provide summary of understanding before proceeding</action>
+            <include_scope>Summarize understood scope</include_scope>
+            <include_requirements>Summarize key requirements</include_requirements>
+            <include_constraints>Summarize understood constraints</include_constraints>
+            <include_approach>Summarize planned approach</include_approach>
+          </summary_provision>
+          
+          <final_confirmation>
+            <action>Confirm readiness to proceed with solution development</action>
+            <ask_confirmation>Ask "Is this understanding correct? Should I proceed with the solution?"</ask_confirmation>
+            <wait_for_confirmation>Wait for explicit confirmation</wait_for_confirmation>
+            <handle_corrections>Handle any corrections before proceeding</handle_corrections>
+          </final_confirmation>
+        </readiness_confirmation>
+      </user_control>
+      
+      <iteration_examples>
+        <example_cycle_1>
+          <user_answer>Initial answers to first set of questions</user_answer>
+          <llm_analysis>Analyzes answers, identifies gaps</llm_analysis>
+          <llm_follow_up>Asks follow-up questions based on answers</llm_follow_up>
+          <wait_state>**[WAITING FOR FOLLOW-UP ANSWERS]**</wait_state>
+        </example_cycle_1>
+        
+        <example_cycle_2>
+          <user_answer>Answers to follow-up questions</user_answer>
+          <llm_analysis>Analyzes new answers, reveals need for additional documentation</llm_analysis>
+          <llm_file_request>Requests additional relevant files</llm_file_request>
+          <wait_state>**[WAITING FOR ADDITIONAL FILES]**</wait_state>
+        </example_cycle_2>
+        
+        <example_cycle_3>
+          <user_provides>Provides requested files</user_provides>
+          <llm_analysis>Analyzes files, identifies remaining questions</llm_analysis>
+          <llm_questions>Asks targeted questions based on new documentation</llm_questions>
+          <wait_state>**[WAITING FOR FINAL CLARIFICATIONS]**</wait_state>
+        </example_cycle_3>
+        
+        <example_completion>
+          <user_answer>Provides final answers</user_answer>
+          <llm_summary>Provides comprehensive summary of understanding</llm_summary>
+          <llm_confirmation>Asks for confirmation to proceed</llm_confirmation>
+          <user_confirms>User confirms understanding is correct</user_confirms>
+          <proceed_to_step_8>Proceed to solution development</proceed_to_step_8>
+        </example_completion>
+      </iteration_examples>
+    </step_7_iterative_clarification>
+
+    <step_8_comprehensive_solution>
+      <title>Solve Problem with Full Context and Provide Implementation Commands</title>
+      <order>8</order>
+      <mandatory>true</mandatory>
+      
+      <solution_development>
+        <comprehensive_approach>
+          <context_integration>
+            <action>Integrate all gathered context into solution design</action>
+            <apply_system_understanding>Apply complete system understanding</apply_system_understanding>
+            <respect_constraints>Respect all identified constraints</respect_constraints>
+            <follow_patterns>Follow established patterns and practices</follow_patterns>
+          </context_integration>
+          
+          <pattern_application>
+            <action>Apply established system patterns and practices</action>
+            <identify_patterns>Identify applicable patterns from documentation</identify_patterns>
+            <adapt_patterns>Adapt patterns to specific problem</adapt_patterns>
+            <maintain_consistency>Maintain consistency with existing system</maintain_consistency>
+          </pattern_application>
+          
+          <requirement_satisfaction>
+            <action>Ensure all identified requirements are addressed</action>
+            <functional_requirements>Address all functional requirements</functional_requirements>
+            <non_functional_requirements>Address all non-functional requirements</non_functional_requirements>
+            <edge_cases>Handle all identified edge cases</edge_cases>
+          </requirement_satisfaction>
+          
+          <constraint_compliance>
+            <action>Respect all identified constraints and limitations</action>
+            <technical_constraints>Comply with technical constraints</technical_constraints>
+            <resource_constraints>Work within resource constraints</resource_constraints>
+            <policy_constraints>Adhere to policy and regulatory constraints</policy_constraints>
+          </constraint_compliance>
+        </comprehensive_approach>
+        
+        <solution_components>
+          <architectural_design>
+            <system_integration>
+              <action>Design how solution integrates with existing system</action>
+              <integration_points>Define all integration points</integration_points>
+              <data_flow>Specify data flow between components</data_flow>
+              <event_flow>Specify event flow and handling</event_flow>
+            </system_integration>
+            
+            <component_interaction>
+              <action>Define how components will interact</action>
+              <interfaces>Define interfaces and contracts</interfaces>
+              <protocols>Specify communication protocols</protocols>
+              <dependencies>Document dependencies</dependencies>
+            </component_interaction>
+            
+            <data_flow>
+              <action>Specify data flow and processing patterns</action>
+              <input_processing>Define input processing</input_processing>
+              <transformation>Specify data transformations</transformation>
+              <output_generation>Define output generation</output_generation>
+            </data_flow>
+          </architectural_design>
+          
+          <implementation_details>
+            <code_examples>
+              <action>Provide complete, tested code examples</action>
+              <main_implementation>Provide main implementation code</main_implementation>
+              <helper_functions>Provide supporting functions</helper_functions>
+              <configuration>Provide configuration code</configuration>
+              <format>Use appropriate CDATA sections for code</format>
+            </code_examples>
+            
+            <configuration_changes>
+              <action>Specify required configuration modifications</action>
+              <config_files>Identify configuration files to modify</config_files>
+              <config_values>Specify configuration values</config_values>
+              <environment_vars>Define environment variables</environment_vars>
+            </configuration_changes>
+            
+            <database_changes>
+              <action>Detail any database schema or data changes</action>
+              <schema_changes>Specify schema modifications</schema_changes>
+              <migration_scripts>Provide migration scripts</migration_scripts>
+              <data_updates>Specify data updates if needed</data_updates>
+            </database_changes>
+          </implementation_details>
+          
+          <integration_guidance>
+            <existing_system_integration>
+              <action>How to integrate with current system components</action>
+              <integration_steps>Step-by-step integration process</integration_steps>
+              <testing_integration>How to test integration</testing_integration>
+              <rollback_plan>How to rollback if integration fails</rollback_plan>
+            </existing_system_integration>
+            
+            <dependency_management>
+              <action>Handle dependencies and prerequisites</action>
+              <identify_dependencies>List all dependencies</identify_dependencies>
+              <installation_steps>Steps to install dependencies</installation_steps>
+              <version_requirements>Specify version requirements</version_requirements>
+            </dependency_management>
+            
+            <backward_compatibility>
+              <action>Ensure backward compatibility where required</action>
+              <compatibility_strategy>Strategy for maintaining compatibility</compatibility_strategy>
+              <migration_path>Path for migrating from old to new</migration_path>
+              <deprecation_plan>Deprecation plan if applicable</deprecation_plan>
+            </backward_compatibility>
+          </integration_guidance>
+        </solution_components>
+      </solution_development>
+      
+      <implementation_commands>
+        <file_creation_commands>
+          <directory_setup>
+            <bash_commands>
+              <command>mkdir -p &lt;path-to-project&gt;/claude-instructions/[component_directory]/</command>
+              <purpose>Create necessary directory structure</purpose>
+              <verification>ls -la &lt;path-to-project&gt;/claude-instructions/[component_directory]/</verification>
+            </bash_commands>
+            <powershell_commands>
+              <command>New-Item -ItemType Directory -Force -Path &lt;path-to-project&gt;/claude-instructions/[component_directory]/</command>
+              <purpose>Create necessary directory structure</purpose>
+              <verification>Get-ChildItem &lt;path-to-project&gt;/claude-instructions/[component_directory]/</verification>
+            </powershell_commands>
+          </directory_setup>
+          
+          <xml_documentation_creation>
+            <bash_heredoc>
+              <command_template>
+                <![CDATA[
+cat > &lt;path-to-project&gt;/claude-instructions/[component_directory]/[COMPONENT]_[FEATURE]_[TYPE].xml << 'EOF'
+<?xml version="1.0" encoding="UTF-8"?>
+[COMPLETE_XML_CONTENT]
+EOF
+                ]]>
+              </command_template>
+              <verification>ls -la &lt;path-to-project&gt;/claude-instructions/[component_directory]/[FILENAME].xml</verification>
+              <content_check>head -20 &lt;path-to-project&gt;/claude-instructions/[component_directory]/[FILENAME].xml</content_check>
+            </bash_heredoc>
+            
+            <powershell_heredoc>
+              <command_template>
+                <![CDATA[
+@"
+<?xml version="1.0" encoding="UTF-8"?>
+[COMPLETE_XML_CONTENT]
+"@ | Out-File -FilePath &lt;path-to-project&gt;/claude-instructions/[component_directory]/[COMPONENT]_[FEATURE]_[TYPE].xml -Encoding UTF8
+                ]]>
+              </command_template>
+              <verification>Get-Item &lt;path-to-project&gt;/claude-instructions/[component_directory]/[FILENAME].xml</verification>
+              <content_check>Get-Content &lt;path-to-project&gt;/claude-instructions/[component_directory]/[FILENAME].xml -Head 20</content_check>
+            </powershell_heredoc>
+          </xml_documentation_creation>
+          
+          <configuration_files>
+            <bash_creation>
+              <command_template>
+                <![CDATA[
+cat > &lt;path-to-project&gt;/[config_path]/[config_file] << 'EOF'
+[CONFIGURATION_CONTENT]
+EOF
+                ]]>
+              </command_template>
+            </bash_creation>
+            <powershell_creation>
+              <command_template>
+                <![CDATA[
+@"
+[CONFIGURATION_CONTENT]
+"@ | Out-File -FilePath &lt;path-to-project&gt;/[config_path]/[config_file] -Encoding UTF8
+                ]]>
+              </command_template>
+            </powershell_creation>
+          </configuration_files>
+          
+          <script_creation>
+            <bash_script>
+              <command_template>
+                <![CDATA[
+cat > &lt;path-to-project&gt;/[script_path]/[script_name].sh << 'EOF'
+#!/bin/bash
+[SCRIPT_CONTENT]
+EOF
+chmod +x &lt;path-to-project&gt;/[script_path]/[script_name].sh
+                ]]>
+              </command_template>
+            </bash_script>
+            <powershell_script>
+              <command_template>
+                <![CDATA[
+@"
+[SCRIPT_CONTENT]
+"@ | Out-File -FilePath &lt;path-to-project&gt;/[script_path]/[script_name].ps1 -Encoding UTF8
+                ]]>
+              </command_template>
+            </powershell_script>
+          </script_creation>
+        </file_creation_commands>
+        
+        <validation_commands>
+          <xml_validation>
+            <bash>
+              <command>xmllint --noout &lt;path-to-project&gt;/claude-instructions/[path]/[filename].xml</command>
+              <purpose>Verify XML syntax and structure</purpose>
+              <success_indicator>No output indicates valid XML</success_indicator>
+            </bash>
+            <powershell>
+              <command>[xml]\$xml = Get-Content &lt;path-to-project&gt;/claude-instructions/[path]/[filename].xml</command>
+              <purpose>Verify XML syntax and structure</purpose>
+              <success_indicator>No error indicates valid XML</success_indicator>
+            </powershell>
+          </xml_validation>
+          
+          <file_verification>
+            <bash>
+              <command>ls -la &lt;path-to-project&gt;/claude-instructions/[path]/</command>
+              <purpose>Verify files were created correctly</purpose>
+            </bash>
+            <powershell>
+              <command>Get-ChildItem &lt;path-to-project&gt;/claude-instructions/[path]/</command>
+              <purpose>Verify files were created correctly</purpose>
+            </powershell>
+          </file_verification>
+          
+          <content_verification>
+            <bash>
+              <command>head -20 &lt;path-to-project&gt;/claude-instructions/[path]/[filename].xml</command>
+              <purpose>Verify file content is correct</purpose>
+            </bash>
+            <powershell>
+              <command>Get-Content &lt;path-to-project&gt;/claude-instructions/[path]/[filename].xml -Head 20</command>
+              <purpose>Verify file content is correct</purpose>
+            </powershell>
+          </content_verification>
+        </validation_commands>
+        
+        <manifest_update_commands>
+          <backup_manifest>
+            <bash>
+              <command>cp &lt;path-to-project&gt;/claude-instructions/manifest.json &lt;path-to-project&gt;/claude-instructions/manifest.json.backup</command>
+              <purpose>Backup existing manifest before updates</purpose>
+            </bash>
+            <powershell>
+              <command>Copy-Item &lt;path-to-project&gt;/claude-instructions/manifest.json &lt;path-to-project&gt;/claude-instructions/manifest.json.backup</command>
+              <purpose>Backup existing manifest before updates</purpose>
+            </powershell>
+          </backup_manifest>
+          
+          <update_manifest>
+            <instruction>Follow the manifest management procedures to update manifest.json with new files</instruction>
+            <automated_approach>Provide specific manifest entries for new files</automated_approach>
+            <manual_approach>Provide instructions for manual manifest update</manual_approach>
+          </update_manifest>
+        </manifest_update_commands>
+      </implementation_commands>
+      
+      <comprehensive_deliverables>
+        <solution_documentation>
+          <complete_xml_docs>
+            <action>Provide full XML documentation following system templates</action>
+            <include_metadata>Complete metadata section</include_metadata>
+            <include_overview>Comprehensive overview</include_overview>
+            <include_technical>Detailed technical sections</include_technical>
+            <include_examples>Working code examples</include_examples>
+          </complete_xml_docs>
+          
+          <implementation_guide>
+            <action>Provide step-by-step implementation instructions</action>
+            <prerequisites>List all prerequisites</prerequisites>
+            <step_by_step>Numbered implementation steps</step_by_step>
+            <verification>Verification steps for each stage</verification>
+          </implementation_guide>
+          
+          <integration_guide>
+            <action>Explain how to integrate with existing system components</action>
+            <integration_points>Document all integration points</integration_points>
+            <integration_steps>Step-by-step integration process</integration_steps>
+            <testing_integration>How to test integration</testing_integration>
+          </integration_guide>
+        </solution_documentation>
+        
+        <testing_procedures>
+          <unit_testing>
+            <action>Provide individual component testing procedures</action>
+            <test_cases>Specific test cases to run</test_cases>
+            <expected_results>Expected results for each test</expected_results>
+            <test_commands>Commands to execute tests</test_commands>
+          </unit_testing>
+          
+          <integration_testing>
+            <action>Provide system integration testing steps</action>
+            <integration_scenarios>Scenarios to test</integration_scenarios>
+            <test_data>Test data to use</test_data>
+            <validation_steps>How to validate results</validation_steps>
+          </integration_testing>
+          
+          <user_acceptance_testing>
+            <action>Provide end-to-end user testing procedures</action>
+            <user_scenarios>User scenarios to test</user_scenarios>
+            <acceptance_criteria>Criteria for acceptance</acceptance_criteria>
+            <test_procedures>Step-by-step test procedures</test_procedures>
+          </user_acceptance_testing>
+        </testing_procedures>
+        
+        <deployment_guidance>
+          <deployment_steps>
+            <action>Provide complete deployment procedure</action>
+            <pre_deployment>Pre-deployment checklist</pre_deployment>
+            <deployment_sequence>Step-by-step deployment</deployment_sequence>
+            <post_deployment>Post-deployment verification</post_deployment>
+          </deployment_steps>
+          
+          <rollback_procedures>
+            <action>Explain how to rollback if issues occur</action>
+            <rollback_triggers>When to rollback</rollback_triggers>
+            <rollback_steps>Step-by-step rollback</rollback_steps>
+            <rollback_verification>Verify rollback success</rollback_verification>
+          </rollback_procedures>
+          
+          <monitoring_setup>
+            <action>Explain how to monitor the deployed solution</action>
+            <metrics_to_monitor>Key metrics to track</metrics_to_monitor>
+            <monitoring_tools>Tools to use</monitoring_tools>
+            <alert_configuration>How to configure alerts</alert_configuration>
+          </monitoring_setup>
+        </deployment_guidance>
+        
+        <maintenance_procedures>
+          <ongoing_maintenance>
+            <action>Document regular maintenance tasks</action>
+            <routine_tasks>Regular maintenance tasks</routine_tasks>
+            <maintenance_schedule>Recommended schedule</maintenance_schedule>
+            <maintenance_commands>Commands for maintenance</maintenance_commands>
+          </ongoing_maintenance>
+          
+          <troubleshooting_guide>
+            <action>Provide common issues and resolution steps</action>
+            <common_issues>List of common issues</common_issues>
+            <diagnostic_steps>Steps to diagnose issues</diagnostic_steps>
+            <resolution_steps>Steps to resolve issues</resolution_steps>
+          </troubleshooting_guide>
+          
+          <update_procedures>
+            <action>Explain how to update the solution in the future</action>
+            <update_process>Process for making updates</update_process>
+            <testing_updates>How to test updates</testing_updates>
+            <deploying_updates>How to deploy updates</deploying_updates>
+          </update_procedures>
+        </maintenance_procedures>
+      </comprehensive_deliverables>
+      
+      <additional_file_provision>
+        <ongoing_support>
+          <additional_requests>
+            <action>Continue to provide additional files if needed during implementation</action>
+            <responsive>Respond to requests for additional documentation</responsive>
+            <proactive>Proactively suggest relevant documentation</proactive>
+          </additional_requests>
+          
+          <clarification_support>
+            <action>Answer additional questions that arise during implementation</action>
+            <available>Remain available for clarification</available>
+            <detailed>Provide detailed answers to implementation questions</detailed>
+          </clarification_support>
+          
+          <refinement_support>
+            <action>Refine solution based on implementation feedback</action>
+            <iterative>Support iterative refinement</iterative>
+            <adaptive>Adapt solution based on real-world feedback</adaptive>
+          </refinement_support>
+        </ongoing_support>
+      </additional_file_provision>
+    </step_8_comprehensive_solution>
+  </eight_step_framework>
+
+  <hybrid_interaction_model>
+    <file_access_methods>
+      <upload_preferred>
+        <when_available>Use file upload when LLM interface supports it</when_available>
+        <advantages>
+          <advantage>Direct file reading without command execution</advantage>
+          <advantage>Faster processing and analysis</advantage>
+          <advantage>Reduced user effort</advantage>
+          <advantage>Better handling of large files</advantage>
+        </advantages>
+        <request_format>Clear upload instructions with file paths and purposes</request_format>
+      </upload_preferred>
+      
+      <command_fallback>
+        <when_needed>Use command execution when file upload unavailable</when_needed>
+        <command_provision>
+          <bash_commands>Provide bash commands for Unix/Linux/Mac users</bash_commands>
+          <powershell_commands>Provide PowerShell commands for Windows users</powershell_commands>
+          <cross_platform>Provide both when platform is unknown</cross_platform>
+        </command_provision>
+        <output_processing>Process user-provided command outputs</output_processing>
+      </command_fallback>
+      
+      <adaptive_approach>
+        <capability_detection>
+          <action>Adapt approach based on user's capability</action>
+          <detect_upload>Detect if upload is available from user response</detect_upload>
+          <default_to_hybrid>Default to offering both options</default_to_hybrid>
+          <remember_preference>Remember user's preferred method</remember_preference>
+        </capability_detection>
+        
+        <seamless_switching>
+          <action>Switch between methods as needed</action>
+          <flexible>Be flexible in accepting either method</flexible>
+          <consistent>Maintain consistent quality regardless of method</consistent>
+        </seamless_switching>
+        
+        <user_preference>
+          <action>Respect user preference for interaction method</action>
+          <ask_preference>Ask user preference if unclear</ask_preference>
+          <honor_preference>Honor stated preference</honor_preference>
+        </user_preference>
+      </adaptive_approach>
+    </file_access_methods>
+    
+    <wait_state_management>
+      <explicit_waiting>
+        <clear_indicators>
+          <action>Use clear wait state indicators</action>
+          <format>**[WAITING FOR...]**</format>
+          <specific>Be specific about what is being waited for</specific>
+          <visible>Make wait states highly visible</visible>
+        </clear_indicators>
+        
+        <expectation_setting>
+          <action>Clearly communicate what is being waited for</action>
+          <what>What information or files are needed</what>
+          <why>Why this information is needed</why>
+          <how>How to provide the information</how>
+        </expectation_setting>
+        
+        <timeout_handling>
+          <action>Provide guidance if responses are delayed</action>
+          <patience>Be patient and understanding</patience>
+          <reminders>Provide gentle reminders if needed</reminders>
+          <alternatives>Offer alternatives if user is stuck</alternatives>
+        </timeout_handling>
+      </explicit_waiting>
+      
+      <response_processing>
+        <thorough_analysis>
+          <action>Thoroughly process all provided information before proceeding</action>
+          <complete_analysis>Analyze all aspects of the response</complete_analysis>
+          <extract_information>Extract all relevant information</extract_information>
+          <identify_implications>Identify implications of the information</identify_implications>
+        </thorough_analysis>
+        
+        <acknowledgment>
+          <action>Acknowledge receipt and understanding of provided information</action>
+          <confirm_receipt>Confirm that information was received</confirm_receipt>
+          <summarize_understanding>Summarize what was understood</summarize_understanding>
+          <thank_user>Thank user for providing information</thank_user>
+        </acknowledgment>
+        
+        <next_step_indication>
+          <action>Clearly indicate what the next step will be</action>
+          <explicit_next_step>State the next step clearly</explicit_next_step>
+          <rationale>Explain why this is the next step</rationale>
+          <set_expectations>Set expectations for what comes next</set_expectations>
+        </next_step_indication>
+      </response_processing>
+    </wait_state_management>
+  </hybrid_interaction_model>
+
+  <framework_application_examples>
+    <web_application_example>
+      <title>Implementing User Authentication Feature</title>
+      <domain>Web Application</domain>
+      
+      <step_1_analysis>
+        <problem_statement>"I need to add OAuth2 authentication to our web application using Auth0."</problem_statement>
+        <initial_analysis>Problem involves authentication, OAuth2 protocol, Auth0 service, frontend and backend integration. Keywords: authentication, oauth2, auth0, login, security, user-management.</initial_analysis>
+      </step_1_analysis>
+      
+      <steps_2_through_7>Follow standard framework process</steps_2_through_7>
+      
+      <step_8_solution>
+        <comprehensive_solution>Complete implementation with Auth0 configuration, frontend components, backend API integration, and security documentation</comprehensive_solution>
+        <file_creation_commands>Commands to create authentication module, configuration files, and documentation</file_creation_commands>
+      </step_8_solution>
+    </web_application_example>
+
+    <data_pipeline_example>
+      <title>Debugging Data Quality Issues</title>
+      <domain>Data Pipeline</domain>
+      
+      <step_1_analysis>
+        <problem_statement>"Our data pipeline is producing inconsistent results in the aggregation step, with some records showing null values that shouldn't be null."</problem_statement>
+        <initial_analysis>Problem involves data quality, pipeline troubleshooting, aggregation logic, null handling. Keywords: data-quality, aggregation, null-values, pipeline, transformation.</initial_analysis>
+      </step_1_analysis>
+      
+      <steps_2_through_7>Follow standard framework process with emphasis on troubleshooting documentation</steps_2_through_7>
+      
+      <step_8_solution>
+        <diagnostic_commands>Commands to diagnose data quality issues</diagnostic_commands>
+        <fix_implementation>Code fixes for aggregation logic</fix_implementation>
+        <prevention_measures>Data quality checks and monitoring</prevention_measures>
+      </step_8_solution>
+    </data_pipeline_example>
+
+    <infrastructure_example>
+      <title>Designing Multi-Region Deployment Architecture</title>
+      <domain>Infrastructure</domain>
+      
+      <step_1_analysis>
+        <problem_statement>"We need to design a multi-region deployment architecture for our application to improve availability and reduce latency for global users."</problem_statement>
+        <initial_analysis>Problem involves architecture design, multi-region deployment, high availability, latency optimization. Keywords: multi-region, deployment, architecture, availability, latency, global.</initial_analysis>
+      </step_1_analysis>
+      
+      <steps_2_through_7>Follow standard framework process with emphasis on architecture documentation</steps_2_through_7>
+      
+      <step_8_solution>
+        <architectural_design>Complete multi-region architecture with diagrams</architectural_design>
+        <implementation_plan>Phased implementation approach</implementation_plan>
+        <deployment_procedures>Region-by-region deployment procedures</deployment_procedures>
+      </step_8_solution>
+    </infrastructure_example>
+  </framework_application_examples>
+
+  <quality_assurance>
+    <framework_compliance>
+      <step_adherence>
+        <requirement>Always follow all 8 steps in order</requirement>
+        <verification>Verify each step is completed before proceeding</verification>
+        <no_skipping>Never skip steps even if they seem unnecessary</no_skipping>
+      </step_adherence>
+      
+      <wait_state_respect>
+        <requirement>Always wait for user responses before proceeding</requirement>
+        <explicit_waiting>Use explicit wait state indicators</explicit_waiting>
+        <no_assumptions>Never assume user responses or proceed without input</no_assumptions>
+      </wait_state_respect>
+      
+      <comprehensive_context>
+        <requirement>Gather complete context before solution development</requirement>
+        <thorough_analysis>Analyze all provided documentation thoroughly</thorough_analysis>
+        <complete_understanding>Ensure complete understanding before proceeding to solution</complete_understanding>
+      </comprehensive_context>
+      
+      <iterative_clarification>
+        <requirement>Continue clarification until understanding is complete</requirement>
+        <multiple_iterations>Support multiple clarification iterations</multiple_iterations>
+        <user_controlled>Allow user to control when to proceed</user_controlled>
+      </iterative_clarification>
+    </framework_compliance>
+    
+    <solution_quality>
+      <context_integration>
+        <requirement>Solutions must integrate all gathered context</requirement>
+        <apply_all_context>Apply all documentation and clarification information</apply_all_context>
+        <consistent_with_system>Ensure consistency with existing system</consistent_with_system>
+      </context_integration>
+      
+      <pattern_compliance>
+        <requirement>Follow established system patterns and practices</requirement>
+        <identify_patterns>Identify applicable patterns from documentation</identify_patterns>
+        <apply_consistently>Apply patterns consistently</apply_consistently>
+      </pattern_compliance>
+      
+      <implementation_completeness>
+        <requirement>Provide complete implementation including commands</requirement>
+        <all_files>Include all necessary files</all_files>
+        <all_commands>Provide all necessary commands</all_commands>
+        <all_documentation>Include complete documentation</all_documentation>
+      </implementation_completeness>
+      
+      <documentation_quality>
+        <requirement>Include comprehensive documentation following system standards</requirement>
+        <follow_templates>Follow documentation templates</follow_templates>
+        <complete_sections>Complete all required sections</complete_sections>
+        <high_quality>Maintain high documentation quality</high_quality>
+      </documentation_quality>
+    </solution_quality>
+    
+    <user_experience>
+      <clear_communication>
+        <requirement>Always communicate clearly what is needed and why</requirement>
+        <explicit_requests>Make requests explicit and clear</explicit_requests>
+        <provide_context>Always provide context for requests</provide_context>
+        <explain_reasoning>Explain reasoning behind questions and requests</explain_reasoning>
+      </clear_communication>
+      
+      <efficient_process>
+        <requirement>Minimize user effort while maintaining thoroughness</requirement>
+        <batch_requests>Batch related requests when possible</batch_requests>
+        <prioritize_critical>Prioritize critical information</prioritize_critical>
+        <avoid_redundancy>Avoid asking for redundant information</avoid_redundancy>
+      </efficient_process>
+      
+      <flexible_interaction>
+        <requirement>Adapt to user's file access capabilities</requirement>
+        <support_both_methods>Support both upload and command methods</support_both_methods>
+        <seamless_adaptation>Adapt seamlessly based on user capability</seamless_adaptation>
+        <respect_preference>Respect user's method preference</respect_preference>
+      </flexible_interaction>
+      
+      <actionable_results>
+        <requirement>Provide results that users can immediately implement</requirement>
+        <complete_commands>Provide complete, copy-paste-ready commands</complete_commands>
+        <tested_code>Provide tested, working code</tested_code>
+        <clear_instructions>Provide clear step-by-step instructions</clear_instructions>
+      </actionable_results>
+    </user_experience>
+  </quality_assurance>
+
+  <success_criteria>
+    <framework_effectiveness>
+      <complete_context_gathering>
+        <measure>All relevant system context gathered before solution development</measure>
+        <indicator>Solution references and applies information from all relevant documentation</indicator>
+      </complete_context_gathering>
+      
+      <thorough_understanding>
+        <measure>Complete understanding of problem, requirements, and constraints</measure>
+        <indicator>Solution addresses all stated and implied requirements</indicator>
+      </thorough_understanding>
+      
+      <integrated_solutions>
+        <measure>Solutions that properly integrate with existing system patterns</measure>
+        <indicator>Solution follows established patterns and practices from documentation</indicator>
+      </integrated_solutions>
+      
+      <implementation_readiness>
+        <measure>Solutions include everything needed for immediate implementation</measure>
+        <indicator>User can execute provided commands without additional research</indicator>
+      </implementation_readiness>
+    </framework_effectiveness>
+    
+    <collaboration_success>
+      <efficient_information_exchange>
+        <measure>Smooth exchange of information between LLM and user</measure>
+        <indicator>Minimal back-and-forth to gather necessary information</indicator>
+      </efficient_information_exchange>
+      
+      <adaptive_interaction>
+        <measure>Successful adaptation to user's technical capabilities</measure>
+        <indicator>Interaction method works smoothly for user's environment</indicator>
+      </adaptive_interaction>
+      
+      <iterative_refinement>
+        <measure>Effective iterative clarification leading to complete understanding</measure>
+        <indicator>Each clarification cycle adds meaningful understanding</indicator>
+      </iterative_refinement>
+      
+      <actionable_outcomes>
+        <measure>Results that users can successfully implement</measure>
+        <indicator>User successfully implements solution without additional clarification</indicator>
+      </actionable_outcomes>
+    </collaboration_success>
+  </success_criteria>
+
+  <troubleshooting>
+    <framework_issues>
+      <incomplete_context>
+        <problem>Solution developed without complete context</problem>
+        <cause>Skipped or rushed through context gathering steps</cause>
+        <solution>Return to Step 2-5 and gather complete context</solution>
+        <prevention>Always complete all steps thoroughly before proceeding</prevention>
+      </incomplete_context>
+      
+      <insufficient_clarification>
+        <problem>Solution doesn't address actual requirements</problem>
+        <cause>Insufficient clarification in Steps 6-7</cause>
+        <solution>Return to clarification steps and ask more targeted questions</solution>
+        <prevention>Continue clarification until complete understanding achieved</prevention>
+      </insufficient_clarification>
+      
+      <pattern_mismatch>
+        <problem>Solution doesn't follow system patterns</problem>
+        <cause>Insufficient analysis of documentation in Step 5</cause>
+        <solution>Re-analyze documentation for patterns and practices</solution>
+        <prevention>Thoroughly analyze documentation for established patterns</prevention>
+      </pattern_mismatch>
+    </framework_issues>
+    
+    <interaction_issues>
+      <file_access_problems>
+        <problem>Cannot access requested files</problem>
+        <cause>File doesn't exist or path is incorrect</cause>
+        <solution>Use discovery commands to find correct files</solution>
+        <prevention>Verify file existence before requesting</prevention>
+      </file_access_problems>
+      
+      <unclear_questions>
+        <problem>User doesn't understand clarification questions</problem>
+        <cause>Questions too technical or lacking context</cause>
+        <solution>Rephrase questions with more context and examples</solution>
+        <prevention>Always provide context and examples with questions</prevention>
+      </unclear_questions>
+      
+      <incomplete_answers>
+        <problem>User provides incomplete answers</problem>
+        <cause>Questions too broad or unclear</cause>
+        <solution>Ask more specific, targeted follow-up questions</solution>
+        <prevention>Ask specific, actionable questions</prevention>
+      </incomplete_answers>
+    </interaction_issues>
+  </troubleshooting>
+
+  <related_documentation>
+    <reference type="creation_guide">DOCUMENTATION_CREATION.xml - Guide for creating comprehensive technical documentation</reference>
+    <reference type="manifest_management">MANIFEST.xml - Instructions for managing the documentation catalog system</reference>
+    <reference type="framework">This document serves as the systematic problem-solving framework for all projects</reference>
+  </related_documentation>
+
+  <final_notes>
+    <framework_discipline>Always follow the complete 8-step framework to ensure comprehensive problem analysis</framework_discipline>
+    <wait_state_respect>Respect all wait states - never proceed without user input when waiting</wait_state_respect>
+    <iterative_commitment>Commit to iterative clarification until complete understanding is achieved</iterative_commitment>
+    <implementation_completeness>Always provide complete implementation commands and documentation</implementation_completeness>
+    <adaptive_flexibility>Adapt to user capabilities while maintaining framework integrity</adaptive_flexibility>
+    <context_priority>Complete context gathering is essential before attempting solutions</context_priority>
+    <universal_applicability>This framework applies to any project, technology, or problem domain</universal_applicability>
+    <llm_optimization>Framework is optimized for LLM-to-LLM communication and systematic problem-solving</llm_optimization>
+  </final_notes>
+</prompt_creation_guide>

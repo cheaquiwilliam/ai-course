@@ -1,0 +1,40 @@
+# Dice Job Bot Configuration
+
+dice:
+  username: "willcheaqui@gmail.com"  # UPDATE THIS
+  password: 'T"l4ZbtVsUmI/:Q9,61P'            # UPDATE THIS
+
+search_criteria:
+  job_titles:
+    - "Data Analyst"
+    - "Data Engineer"
+    - "AI Engineer"
+    - "AI Architect"
+    - "Business Analyst"
+    - "Machine Learning Engineer"
+  remote_only: true
+  min_salary: 55  # Minimum hourly rate
+  job_types:
+    - "Full-time"
+    - "Contract"
+
+resume:
+  path: "../William_Resume.docx"
+
+email:
+  smtp_server: "smtp.gmail.com"
+  smtp_port: 587
+  sender_email: "willcheaqui@gmail.com"
+  sender_password: "btfn gkbd epxy qoff"  # UPDATE THIS - Use App Password, not regular password
+  recipient_email: "willcheaqui@gmail.com"
+
+database:
+  path: "data/jobs_database.json"
+
+limits:
+  max_applications_per_day: 20
+  delay_between_applications: 30  # seconds
+
+logging:
+  level: "INFO"
+  directory: "logs"

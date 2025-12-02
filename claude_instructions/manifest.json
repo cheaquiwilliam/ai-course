@@ -1,0 +1,48 @@
+{
+  "created_at": "2024-12-01T00:00:00Z",
+  "last_updated": "2024-12-01T16:15:00Z",
+  "total_files": 5,
+  "project_name": "AI Course - Job Automation System",
+  "files": [
+    {
+      "key": "PROMPT_CREATION_GUIDE.xml",
+      "title": "Prompt Creation Guide - Systematic Problem-Solving Framework",
+      "description": "Structured 8-step framework for creating effective prompts that ensure comprehensive problem analysis and context-aware solutions",
+      "tags": ["framework", "methodology", "problem-solving", "prompts", "llm-optimization", "documentation"],
+      "content_type": "xml",
+      "updated_at": "2024-12-01T15:06:00Z"
+    },
+    {
+      "key": "MANIFEST_MANAGEMENT_INSTRUCTIONS.xml",
+      "title": "Universal Manifest Management Instructions - Documentation Catalog System",
+      "description": "Instructions for LLM systems to guide users in maintaining and updating the manifest.json file for documentation catalogs",
+      "tags": ["manifest", "documentation", "catalog", "maintenance", "llm-instructions"],
+      "content_type": "xml",
+      "updated_at": "2024-12-01T15:06:00Z"
+    },
+    {
+      "key": "DOCUMENTATION_CREATION_GUIDE.XML",
+      "title": "Documentation Creation Guide - LLM-to-LLM Framework",
+      "description": "Universal framework for creating high-quality technical documentation in XML format optimized for LLM consumption and generation",
+      "tags": ["documentation", "xml", "framework", "templates", "llm-optimization", "quality-standards"],
+      "content_type": "xml",
+      "updated_at": "2024-12-01T15:06:00Z"
+    },
+    {
+      "key": "DICE_BOT_AUTOMATED_JOB_APPLICATION_IMPLEMENTATION.xml",
+      "title": "Dice Bot - Automated Job Application System Implementation",
+      "description": "Complete implementation documentation for Python-based Selenium automation bot that searches, filters, ranks, and applies to jobs on Dice.com with email notifications and duplicate prevention",
+      "tags": ["automation", "selenium", "job-search", "dice", "python", "web-scraping", "implementation", "email-notifications", "resume-matching"],
+      "content_type": "xml",
+      "updated_at": "2024-12-01T00:00:00Z"
+    },
+    {
+      "key": "DICE_BOT_DEPLOYMENT_STATUS_GUIDE.xml",
+      "title": "Dice Bot - Deployment Status and Next Steps Guide",
+      "description": "Complete session documentation including implementation status, resolved issues, testing results, deployment checklist, and operational procedures. Covers what's complete (95%), what's pending, and step-by-step deployment instructions with troubleshooting guide.",
+      "tags": ["dice-bot", "deployment", "session-summary", "troubleshooting", "testing", "configuration", "operational-guide", "status-report", "next-steps"],
+      "content_type": "xml",
+      "updated_at": "2024-12-01T16:15:00Z"
+    }
+  ]
+}
